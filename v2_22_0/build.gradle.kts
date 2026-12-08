@@ -15,6 +15,16 @@ repositories {
     maven {
         url = uri("https://repo.essentialsx.net/snapshots/")
     }
+
+    // AnvilGUI
+    maven {
+        url = uri("https://mvn.wesjd.net/")
+    }
+
+    // FastStats
+    maven {
+        url = uri("https://repo.faststats.dev/releases")
+    }
 }
 
 dependencies {
