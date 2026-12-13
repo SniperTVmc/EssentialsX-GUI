@@ -8,6 +8,13 @@ out/
 .gradle/
 .gradletasknamecache
 
+base/target/
+base/build/
+base/bin/
+base/out/
+base/.gradle/
+base/.gradletasknamecache
+
 # Exceptions to ensure that specific outputs are not ignored when necessary
 !**/src/main/**/target/
 !**/src/test/**/target/

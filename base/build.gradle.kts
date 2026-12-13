@@ -11,7 +11,10 @@ plugins {
 group = "fr.snipertvmc.essentialsxgui"
 version = "1.5.0"
 description = "EssentialsX-GUI"
-java.sourceCompatibility = JavaVersion.VERSION_21
+
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+}
 
 repositories {
     mavenLocal()
@@ -19,7 +22,7 @@ repositories {
     // Adventure
     mavenCentral()
 
-    // SpigotMC, Moshi, HikariCP, XSeries (v13.6.0+26.1)
+    // Paper, Moshi, HikariCP, XSeries
     maven {
         url = uri("https://repo.papermc.io/repository/maven-public/")
     }
@@ -59,7 +62,7 @@ dependencies {
     runtimeOnly(project(":v2_21_2"))
     runtimeOnly(project(":v2_22_0"))
 
-    compileOnly("org.spigotmc:spigot-api:26.2-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
     compileOnly("net.essentialsx:EssentialsX:2.22.0-SNAPSHOT") {
         exclude(group = "io.papermc.paper", module = "paper-api")
     }
@@ -120,7 +123,7 @@ tasks {
         downloadPlugins {
             url("https://github.com/EssentialsX/Essentials/releases/download/2.21.2/EssentialsX-2.21.2.jar")
         }
-        minecraftVersion("1.21.11")
+        minecraftVersion("26.3")
     }
 
     runPaper.folia.registerTask()
