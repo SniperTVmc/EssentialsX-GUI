@@ -8,7 +8,7 @@ author: Sniper_TVmc
 
 
 version: ${version}
-api-version: 1.13
+api-version: '26.3'
 
 
 depend:

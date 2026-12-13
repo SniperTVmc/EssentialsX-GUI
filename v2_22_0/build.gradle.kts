@@ -2,11 +2,13 @@ plugins {
     id("java-library")
 }
 
-java.sourceCompatibility = JavaVersion.VERSION_21
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+}
 
 repositories {
 
-    // SpigotAPI
+    // Paper API
     maven {
         url = uri("https://repo.papermc.io/repository/maven-public/")
     }
@@ -20,7 +22,7 @@ repositories {
 dependencies {
     implementation(project(":base"))
 
-    compileOnly("org.spigotmc:spigot-api:26.2-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
     compileOnly("net.essentialsx:EssentialsX:2.22.0-SNAPSHOT") {
         exclude(group = "io.papermc.paper", module = "paper-api")
     }
