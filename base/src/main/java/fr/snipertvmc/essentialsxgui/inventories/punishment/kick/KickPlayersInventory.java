@@ -42,7 +42,7 @@ public class KickPlayersInventory extends PaginatedFastInv {
 
 		List<Player> kickablePlayers = Bukkit.getOnlinePlayers().stream()
 				.map(p -> (Player) p)
-				.filter(p -> !p.hasPermission("essentials.exempt") || p.hasPermission("essentials.kick.exempt"))
+				.filter(p -> !p.hasPermission("essentials.exempt") && !p.hasPermission("essentials.kick.exempt"))
 				.sorted(Comparator.comparing(Player::getName))
 				.toList();
 
