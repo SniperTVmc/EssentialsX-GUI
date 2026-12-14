@@ -50,6 +50,12 @@ public enum EXGInventory {
 	MUTE_DURATIONS("punishment/mute/muteDurations.yml", "2.0"),
 	MUTE_PLAYERS("punishment/mute/mutePlayers.yml", "2.0"),
 	MUTE_REASONS("punishment/mute/muteReasons.yml", "2.0"),
+	JAIL_CONFIRMATION("punishment/jail/jailConfirmation.yml", "2.0"),
+	JAIL_DURATIONS("punishment/jail/jailDurations.yml", "2.0"),
+	JAIL_EDITING("punishment/jail/jailEditing.yml", "2.0"),
+	JAIL_PLAYER_JAIL("punishment/jail/jailPlayerJail.yml", "2.0"),
+	JAIL_PLAYERS("punishment/jail/jailPlayers.yml", "2.0"),
+	JAILS("punishment/jail/jails.yml", "2.0"),
 
 	CONDENSE("condense.yml", "2.0");
 

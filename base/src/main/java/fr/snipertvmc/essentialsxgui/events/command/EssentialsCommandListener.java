@@ -12,6 +12,8 @@ import fr.snipertvmc.essentialsxgui.inventories.kits.KitsAdminViewInventory;
 import fr.snipertvmc.essentialsxgui.inventories.kits.KitsPlayerViewInventory;
 import fr.snipertvmc.essentialsxgui.inventories.punishment.ban.BanPlayersInventory;
 import fr.snipertvmc.essentialsxgui.inventories.punishment.ban.BanReasonsInventory;
+import fr.snipertvmc.essentialsxgui.inventories.punishment.jail.JailPlayersInventory;
+import fr.snipertvmc.essentialsxgui.inventories.punishment.jail.JailsInventory;
 import fr.snipertvmc.essentialsxgui.inventories.punishment.kick.KickPlayersInventory;
 import fr.snipertvmc.essentialsxgui.inventories.punishment.kick.KickReasonsInventory;
 import fr.snipertvmc.essentialsxgui.inventories.punishment.mute.MutePlayersInventory;
@@ -76,6 +78,10 @@ public class EssentialsCommandListener implements Listener {
 
 			// MUTE
 			"mute", "emute",
+
+			// JAIL
+			"jail", "ejail", "jails", "ejails", "togglejail", "etogglejail", "tjail", "etjail",
+			"jailedplayers", "ejailedplayers", "ejp", "ejailed", "unjail", "eunjail",
 
 			// CONDENSE
 			"condense", "econdense"
@@ -429,6 +435,85 @@ public class EssentialsCommandListener implements Listener {
 
 				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.OPENING_MUTE_INVENTORY));
 				new MutePlayersInventory(player).open(player);
+				SoundsUtils.playSound(player, EXGSound.GUI_OPEN);
+			}
+
+
+			//
+			// JAILS
+			//
+
+			case "jail", "ejail", "jails", "ejails", "togglejail", "etogglejail", "tjail", "etjail" -> {
+
+				if (!player.hasPermission("essentials.togglejail")) return;
+				if (!Main.getInstance().getConfiguration().isPunishmentJailModuleEnabled()) return;
+
+				event.setCancelled(true);
+
+//				if (args.length > 1) {
+//					String jailName = args[1];
+//					boolean jailExists = false;
+//
+//					EXGJail jail = Main.getInstance().getEXGServer().getJails().stream()
+//							.filter(j -> j.getName().equalsIgnoreCase(jailName))
+//							.findFirst()
+//							.orElse(null);
+//
+//					try {
+//						 Main.getInstance().getEssentials().getJails().getJail(jailName);
+//						 jailExists = true;
+//
+//					} catch (Exception ignored) {
+//					}
+//
+//					if (!jailExists || jail == null) {
+//						TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.NO_JAIL_FOUND));
+//						return;
+//					}
+//
+//					if (args.length > 2) {
+//
+//						String targetPlayerName = args[2];
+//						Player targetPlayer = Main.getInstance().getServer().getPlayerExact(targetPlayerName);
+//						if (targetPlayer == null) {
+//							TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.PLAYER_NOT_FOUND, Map.of("player", targetPlayerName)));
+//							return;
+//						}
+//
+//						if (targetPlayer.hasPermission("essentials.exempt")
+//								|| targetPlayer.hasPermission("essentials.jail.exempt")
+//								|| targetPlayer.getName().equals(player.getName())) {
+//							TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.CANT_PUNISH_THIS_PLAYER, Map.of("player", targetPlayerName)));
+//							return;
+//						}
+//
+//						TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.OPENING_JAIL_INVENTORY));
+//						new JailDurationsInventory(player, targetPlayer, jail).open(player);
+//						SoundsUtils.playSound(player, EXGSound.GUI_OPEN);
+//						return;
+//					}
+//
+//					TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.OPENING_JAIL_INVENTORY));
+//					new JailPlayerJailInventory(player, jail).open(player);
+//					SoundsUtils.playSound(player, EXGSound.GUI_OPEN);
+//					return;
+//				}
+
+				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.OPENING_JAIL_INVENTORY, null));
+				new JailsInventory(player, null, null).open(player);
+				SoundsUtils.playSound(player, EXGSound.GUI_OPEN);
+			}
+
+			case "jailedplayers", "ejailedplayers", "ejp", "ejailed", "unjail", "eunjail" -> {
+
+				if (args.length > 1) return;
+				if (!player.hasPermission("essentials.jails")) return;
+				if (!Main.getInstance().getConfiguration().isPunishmentJailModuleEnabled()) return;
+
+				event.setCancelled(true);
+
+				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.OPENING_JAIL_INVENTORY, null));
+				new JailPlayersInventory(player).open(player);
 				SoundsUtils.playSound(player, EXGSound.GUI_OPEN);
 			}
 

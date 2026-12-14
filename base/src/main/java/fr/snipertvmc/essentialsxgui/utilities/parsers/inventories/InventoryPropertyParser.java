@@ -145,6 +145,8 @@ public class InventoryPropertyParser {
 				"banConfirmation",
 				"kickConfirmation",
 				"muteConfirmation",
+				"jailConfirmation",
+				"jailEditing",
 
 				"condense"
 		));

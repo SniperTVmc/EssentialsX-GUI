@@ -13,6 +13,7 @@ import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.punishment
 import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.punishment.ban.ConfigurableBanDurationsInventory;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.punishment.ban.ConfigurableBanPlayersInventory;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.punishment.ban.ConfigurableBanReasonsInventory;
+import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.punishment.jail.*;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.punishment.kick.ConfigurableKickConfirmationInventory;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.punishment.kick.ConfigurableKickPlayersInventory;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.punishment.kick.ConfigurableKickReasonsInventory;
@@ -90,6 +91,13 @@ public class InventoriesManager {
 		inventories.put(EXGInventory.MUTE_DURATIONS, new ConfigurableMuteDurationsInventory(getInventoryFile(EXGInventory.MUTE_DURATIONS)));
 		inventories.put(EXGInventory.MUTE_PLAYERS, new ConfigurableMutePlayersInventory(getInventoryFile(EXGInventory.MUTE_PLAYERS)));
 		inventories.put(EXGInventory.MUTE_REASONS, new ConfigurableMuteReasonsInventory(getInventoryFile(EXGInventory.MUTE_REASONS)));
+		inventories.put(EXGInventory.JAIL_CONFIRMATION, new ConfigurableJailConfirmationInventory(getInventoryFile(EXGInventory.JAIL_CONFIRMATION)));
+		inventories.put(EXGInventory.JAIL_DURATIONS, new ConfigurableJailDurationsInventory(getInventoryFile(EXGInventory.JAIL_DURATIONS)));
+		inventories.put(EXGInventory.JAIL_EDITING, new ConfigurableJailEditingInventory(getInventoryFile(EXGInventory.JAIL_EDITING)));
+		inventories.put(EXGInventory.JAIL_PLAYER_JAIL, new ConfigurableJailPlayerJailInventory(getInventoryFile(EXGInventory.JAIL_PLAYER_JAIL)));
+		inventories.put(EXGInventory.JAIL_PLAYERS, new ConfigurableJailPlayersInventory(getInventoryFile(EXGInventory.JAIL_PLAYERS)));
+		inventories.put(EXGInventory.JAILS, new ConfigurableJailsInventory(getInventoryFile(EXGInventory.JAILS)));
+
 
 		inventories.put(EXGInventory.CONDENSE, new ConfigurableCondenseInventory(getInventoryFile(EXGInventory.CONDENSE)));
 	}

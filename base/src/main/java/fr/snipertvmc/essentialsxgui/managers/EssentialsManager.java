@@ -39,6 +39,12 @@ public interface EssentialsManager {
 	// -------------------------------------------------- //
 
 
+	void createJailWithPlayer(Player player, String jailName) throws Exception;
+
+
+	// -------------------------------------------------- //
+
+
 	List<ItemStack> sellItems(Player player, List<ItemStack> items) throws Exception;
 	BigDecimal customSellItem(final User user, final ItemStack is) throws Exception;
 

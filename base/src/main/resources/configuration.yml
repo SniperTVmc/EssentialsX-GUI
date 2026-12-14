@@ -80,6 +80,8 @@ general:
 
     warpName: "warp_%number%"
 
+    jailName: "jail_%number%"
+
   # Set the width of the dialog buttons in pixels. (This is used for the GUI dialogs that ask for confirmation)
   # Default: 150
   dialogButtonsWidth: 150
@@ -382,6 +384,62 @@ punishment:
     # This will allow players to access the mute GUI.
     # Default: true
     enabled: true
+
+  jail:
+
+    # Set this to true if you want to use the jail features.
+    # This will allow players to access the jail GUI.
+    # Default: true
+    enabled: true
+
+    # Decide how players can create a jail.
+    # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
+    createNewJailEntryType: "CHAT"
+
+    # Decide how players can search for a jail.
+    # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
+    searchJailEntryType: "ANVIL"
+
+    # Decide how players can change the display name of a jail.
+    # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
+    changeJailDisplayNameEntryType: "CHAT"
+
+    # Decide how players can change the icon of a jail.
+    # Ways available: "CHAT", "ANVIL", "GUI", "ITEM_IN_HAND", "DIALOG" (1.21.7+)
+    changeJailIconEntryType: "GUI"
+
+    # If you set the changeJailIconEntryType to "GUI", you must set the materials available in the GUI here.
+    changeJailIconMaterialsList: ["STONE", "COBBLESTONE", "DIRT", "IRON_ORE", "DIAMOND_BLOCK", "SPONGE", "ANVIL",
+                                  "QUARTZ_BLOCK", "COOKED_BEEF", "APPLE", "BREAD", "WHEAT", "BOW", "IRON_SWORD",]
+
+    # Decide which characters are allowed in the display name of a jail.
+    # You can specify a list of allowed characters or use a regex pattern.
+    # Set this to "" if you want to allow all characters.
+    #   => Without regex: Just list the allowed characters in the string. For example, "abc123" will allow only letters a, b, c and numbers 1, 2, 3.
+    #   => With regex, start the string with "regex:" followed by the regex pattern.
+    #      For example, "regex:^[a-zA-Z0-9_ ]+$" will allow only letters, numbers, underscores and spaces.
+    #   => Blank field: If you want to allow all characters, just leave this field blank.
+    changeJailDisplayNameCharactersList: "regex:^[a-zA-Z0-9_ ]+$"
+
+    # Decide how players can delete a jail.
+    # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
+    deleteJailEntryType: "CHAT"
+
+    # Decide precisely where the jails will be displayed in the GUI.
+    # If you don't want a custom order, use "NONE".
+    # If you want a custom order, use a list of jail names in the order you want them to be displayed.
+    # Example: ["jail1", "jail2", "jail3"]
+    # Note: Please refer to 'inventoryScheme' in the 'jails/jails.yml' file to understand how the jails will be displayed in the GUI.
+    #       More help at: https://sniper-tvmc.gitbook.io/essentialsx-gui/configuration/main-configuration/jails#custom-order-of-jails-in-the-gui
+    # Default: "NONE"
+    customJailsOrder: "NONE"
+
+    # Set the default icon for jails when they are created.
+    # If your server is running on Minecraft 1.12 or lower, you can add 'data' field to specify the data value of the item.
+    # (e.g., "material: "WOOL", data: 14" for red wool)
+    defaultJailIcon:
+      material: "IRON_BARS"
+      data: 0
 
 ############################################################
 # +------------------------------------------------------+ #

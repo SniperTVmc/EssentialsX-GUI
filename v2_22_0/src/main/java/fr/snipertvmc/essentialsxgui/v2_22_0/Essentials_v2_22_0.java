@@ -111,6 +111,14 @@ public class Essentials_v2_22_0 implements EssentialsManager {
 	// -------------------------------------------------- //
 
 
+	public void createJailWithPlayer(Player player, String jailName) throws Exception {
+		essentials.getJails().setJail(jailName, player.getLocation());
+	}
+
+
+	// -------------------------------------------------- //
+
+
 	public List<ItemStack> sellItems(Player player, List<ItemStack> items) throws Exception {
 		BigDecimal totalWorth = BigDecimal.ZERO;
 		final User user = essentials.getUser(player);

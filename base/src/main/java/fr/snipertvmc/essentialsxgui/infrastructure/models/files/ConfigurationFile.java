@@ -91,6 +91,9 @@ public class ConfigurationFile extends BaseFile {
 	public boolean isPunishmentMuteModuleEnabled() {
 		return getYamlConfiguration().getBoolean("punishment.mute.enabled", false);
 	}
+	public boolean isPunishmentJailModuleEnabled() {
+		return getYamlConfiguration().getBoolean("punishment.jail.enabled", false);
+	}
 	public boolean isOthersCondenseModuleEnabled() {
 		return getYamlConfiguration().getBoolean("others.condense.enabled", false);
 	}
@@ -195,6 +198,9 @@ public class ConfigurationFile extends BaseFile {
 	public String getInstantCreationDefaultWarpName() {
 		return getYamlConfiguration().getString("general.instantCreationDefaultValues.warpName", "warp_%number%");
 	}
+	public String getInstantCreationDefaultJailName() {
+		return getYamlConfiguration().getString("general.instantCreationDefaultValues.jailName", "jail_%number%");
+	}
 
 
 	public int getDialogButtonsWidth() {
@@ -241,6 +247,14 @@ public class ConfigurationFile extends BaseFile {
 	}
 
 
+	public boolean hasCustomJailsOrder() {
+		return getYamlConfiguration().get("punishment.jail.customJailsOrder") instanceof List<?>;
+	}
+	public List<String> getCustomJailsOrder() {
+		return getYamlConfiguration().getStringList("punishment.jail.customJailsOrder");
+	}
+
+
 	public Pair<XMaterial, Integer> getDefaultHomeIcon() {
 		return getDefaultIcon("homes.defaultHomeIcon", XMaterial.GRASS_BLOCK);
 	}
@@ -251,6 +265,10 @@ public class ConfigurationFile extends BaseFile {
 
 	public Pair<XMaterial, Integer> getDefaultWarpIcon() {
 		return getDefaultIcon("warps.defaultWarpIcon", XMaterial.END_PORTAL_FRAME);
+	}
+
+	public Pair<XMaterial, Integer> getDefaultJailIcon() {
+		return getDefaultIcon("punishment.jail.defaultJailIcon", XMaterial.IRON_BARS);
 	}
 
 	private Pair<XMaterial, Integer> getDefaultIcon(String path, XMaterial fallback) {

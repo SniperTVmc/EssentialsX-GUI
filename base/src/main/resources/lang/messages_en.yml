@@ -123,6 +123,12 @@ errors:
   # Placeholders available: {player}
   cantPunishThisPlayer: "&cYou cannot punish this player."
 
+  jailCreationError: "&cAn error occurred while creating the jail. Please contact the server administrator."
+  jailDeleteError: "&cAn error occurred while deleting the jail. Please contact the server administrator."
+  jailNameAlreadyExists: "&cA jail with this name already exists."
+  noJailFound: "&cNo jail found with that name."
+  noJailAccess: "&cYou can't access this jail."
+
 ############################################################
 # +------------------------------------------------------+ #
 # |                   General Messages                   | #
@@ -166,6 +172,14 @@ general:
   searchWorthInChat: "&ePlease enter first few letters of the &fitem name &ein the chat. &7&oType 'cancel' to cancel the action."
   searchWorth: "Search item worth"
 
+  enterNewJailNameInChat: "&ePlease enter the new &fjail name &ein the chat. &7&oType 'cancel' to cancel the action."
+  enterNewJailName: "Enter new jail name"
+  searchJailInChat: "&ePlease enter first few letters of the &fjail name &ein the chat. &7&oType 'cancel' to cancel the action."
+  searchJail: "Search jail"
+  # Placeholders available: {jailName}
+  confirmDeleteJailInChat: "&6Are you sure you want to delete this jail? ({jailName}) &7Type &f'confirm' &7to confirm or &f'cancel' &7to cancel."
+  confirmDeleteJail: "Type 'confirm' to confirm deletion"
+
 
   actionCanceled: "&6The action has been canceled."
   actionExpired: "&cThe action has expired. Please try again."
@@ -196,6 +210,11 @@ general:
   # Placeholders available: {warpName}
   warpDeleted: "&7The warp &f{warpName} &7has been deleted."
 
+  # Placeholders available: {jailName}
+  jailCreated: "&7The jail &f{jailName} &7has been created."
+  # Placeholders available: {jailName}
+  jailDeleted: "&7The jail &f{jailName} &7has been deleted."
+
 
   openingHomesInventory: "&aOpening homes inventory..."
 
@@ -217,6 +236,7 @@ general:
   openingBanInventory: "&aOpening ban inventory..."
   openingKickInventory: "&aOpening kick inventory..."
   openingMuteInventory: "&aOpening mute inventory..."
+  openingJailInventory: "&aOpening jail inventory..."
 
 
   yes_value: "&aYes"

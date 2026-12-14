@@ -440,6 +440,13 @@ public class ItemPropertyParser {
 				"mutePlayers.items.playerItem",
 				"mutePlayers.items.noPlayersItem",
 				"muteReasons.items.reasonItem",
+				"jails.items.jailItem",
+				"jails.items.noJailsItem",
+				"jails.items.noSearchJailResultsItem",
+				"jailPlayerJail.items.playerItem",
+				"jailPlayerJail.items.noPlayersItem",
+				"jailPlayers.items.playerItem",
+				"jailPlayers.items.noPlayersItem",
 
 				// OTHERS
 				"dataEntryGUI.items.materialIconItem"
@@ -461,7 +468,10 @@ public class ItemPropertyParser {
 				"worthInventory.items.worthItem",
 
 				// OTHERS
-				"dataEntryGUI.items.materialIconItem"
+				"dataEntryGUI.items.materialIconItem",
+
+				// PUNISHMENT - JAIL
+				"jailEditing.items.previewJailItem"
 		));
 	}};
 
@@ -472,7 +482,8 @@ public class ItemPropertyParser {
 				"homes.items.homeItem",
 				"kitsPlayerView.items.kitItem",
 				"kitsAdminView.items.kitItem",
-				"warpsAdminView.items.warpItem"
+				"warpsAdminView.items.warpItem",
+				"jails.items.jailItem"
 		));
 
 		put("extra.updateItemInterval", List.of(
@@ -485,7 +496,8 @@ public class ItemPropertyParser {
 
 				"banDurations.items.durationPlayerItem",
 				"banDurations.items.durationIPItem",
-				"muteDurations.items.durationItem"
+				"muteDurations.items.durationItem",
+				"jailDurations.items.durationItem"
 		));
 	}};
 

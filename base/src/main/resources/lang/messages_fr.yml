@@ -123,6 +123,12 @@ errors:
   # Placeholders available: {player}
   cantPunishThisPlayer: "&cVous ne pouvez pas punir ce joueur."
 
+  jailCreationError: "&cUne erreur est survenue lors de la création de la prison. Veuillez contacter l'administrateur du serveur."
+  jailDeleteError: "&cUne erreur est survenue lors de la suppression de la prison. Veuillez contacter l'administrateur du serveur."
+  jailNameAlreadyExists: "&cUne prison portant ce nom existe déjà."
+  noJailFound: "&cAucune prison trouvée avec ce nom."
+  noJailAccess: "&cVous ne pouvez pas accéder à cette prison."
+
 ############################################################
 # +------------------------------------------------------+ #
 # |                   Messages généraux                  | #
@@ -166,6 +172,14 @@ general:
   searchWorthInChat: "&eVeuillez entrer les premières lettres du &fnom d'objet &edans le chat. &7&oÉcrivez 'cancel' pour annuler l'action."
   searchWorth: "Rechercher la valeur d'un objet"
 
+  enterNewJailNameInChat: "&eVeuillez entrer le nouveau &fnom de prison &edans le chat. &7&oÉcrivez 'cancel' pour annuler l'action."
+  enterNewJailName: "Entrer un nouveau nom de prison"
+  searchJailInChat: "&eVeuillez entrer les premières lettres du &fnom de prison &edans le chat. &7&oÉcrivez 'cancel' pour annuler l'action."
+  searchJail: "Rechercher une prison"
+  # Placeholders disponibles : {jailName}
+  confirmDeleteJailInChat: "&6Voulez-vous vraiment supprimer cette prison ? ({jailName}) &7Tapez &f'confirm' &7pour confirmer ou &f'cancel' &7pour annuler."
+  confirmDeleteJail: "Tapez 'confirm' pour confirmer la suppression"
+
 
   actionCanceled: "&6L'action a été annulée."
   actionExpired: "&cL'action a expiré. Veuillez réessayer."
@@ -196,6 +210,11 @@ general:
   # Placeholders disponibles : {warpName}
   warpDeleted: "&7Le warp &f{warpName} &7a été supprimé."
 
+  # Placeholders disponibles : {jailName}
+  jailCreated: "&7La prison &f{jailName} &7a été créée."
+  # Placeholders disponibles : {jailName}
+  jailDeleted: "&7La prison &f{jailName} &7a été supprimée."
+
 
   openingHomesInventory: "&aOuverture de l'inventaire des homes..."
 
@@ -217,6 +236,7 @@ general:
   openingBanInventory: "&aOuverture de l'inventaire de ban..."
   openingKickInventory: "&aOuverture de l'inventaire de kick..."
   openingMuteInventory: "&aOuverture de l'inventaire de mute..."
+  openingJailInventory: "&aOuverture de l'inventaire de prison..."
 
 
   yes_value: "&aOui"

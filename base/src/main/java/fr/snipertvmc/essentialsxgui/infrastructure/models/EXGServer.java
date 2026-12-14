@@ -16,6 +16,7 @@ public class EXGServer {
 
 	private Set<EXGKit> kits = new HashSet<>();
 	private Set<EXGWarp> warps = new HashSet<>();
+	private Set<EXGJail> jails = new HashSet<>();
 
 	private final EXGBalanceTop balanceTop = new EXGBalanceTop();
 	private final EXGWorth worth = new EXGWorth();
@@ -37,14 +38,6 @@ public class EXGServer {
 	}
 	public void setKits(Set<EXGKit> kits) {
 		this.kits = kits;
-	}
-
-
-	public EXGKit getKit(String kitName) {
-		return kits.stream()
-				.filter(kit -> kit.getName().equals(kitName))
-				.findFirst()
-				.orElse(null);
 	}
 
 
@@ -105,14 +98,6 @@ public class EXGServer {
 	}
 
 
-	public EXGWarp getWarp(String warpName) {
-		return warps.stream()
-				.filter(warp -> warp.getName().equals(warpName))
-				.findFirst()
-				.orElse(null);
-	}
-
-
 	public Map<String, Object> getWarpsRaw() {
 
 		Map<String, Object> warps = new HashMap<>();
@@ -148,6 +133,63 @@ public class EXGServer {
 			warp.setData(dataObject != null && TypeUtils.isByte(dataString) ? Byte.parseByte(dataString) : 0);
 
 			String serializedItemStack = (String) ((Map<String, Object>) warpData).get("customItemStack");
+			if (serializedItemStack != null && TypeUtils.isBase64(serializedItemStack)) {
+				warp.setCustomItemStack(ItemStackSerializer.deserialize(serializedItemStack)[0]);
+			} else {
+				warp.setCustomItemStack(null);
+			}
+
+			this.warps.add(warp);
+		});
+	}
+
+
+	// -------------------------------------------------- //
+
+
+	public Set<EXGJail> getJails() {
+		return jails;
+	}
+	public void setJails(Set<EXGJail> jails) {
+		this.jails = jails;
+	}
+
+
+	public Map<String, Object> getJailsRaw() {
+
+		Map<String, Object> jails = new HashMap<>();
+
+		this.jails.forEach(jail -> {
+			jails.put(jail.getName(), new HashMap<>() {{
+				put("displayName", jail.getDisplayName());
+				put("material", jail.getMaterial().toString());
+				put("data", jail.getData());
+			}});
+
+			if (jail.getCustomItemStack() != null) {
+				((Map<String, Object>) jails.get(jail.getName())).put("customItemStack", ItemStackSerializer.serialize(jail.getCustomItemStack()));
+			}
+		});
+
+		return jails;
+	}
+
+
+	public void setJailsRaw(Map<String, Object> jails) {
+		jails.forEach((jailName, jailData) -> {
+			EXGWarp warp = new EXGWarp(jailName);
+
+			Object displayNameObject = ((Map<String, Object>) jailData).get("displayName");
+			Object materialObject = ((Map<String, Object>) jailData).get("material");
+
+			Object dataObject = ((Map<String, Object>) jailData).get("data");
+			String dataString = dataObject != null ? dataObject.toString() : "0";
+
+			warp.setDisplayName((String) displayNameObject);
+			warp.setMaterial(XMaterial.matchXMaterial((String) materialObject).orElse(XMaterial.GRASS_BLOCK));
+			warp.setData(dataObject != null && TypeUtils.isByte(dataString) ? Byte.parseByte(dataString) : 0);
+
+			String serializedItemStack = (String) ((Map<String, Object>) jailData).get("customItemStack");
 			if (serializedItemStack != null && TypeUtils.isBase64(serializedItemStack)) {
 				warp.setCustomItemStack(ItemStackSerializer.deserialize(serializedItemStack)[0]);
 			} else {

@@ -4,6 +4,7 @@ import fr.snipertvmc.essentialsxgui.Main;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.databases.EXGStorage;
 import fr.snipertvmc.essentialsxgui.managers.database.storages.MySQLStorageManager;
 import fr.snipertvmc.essentialsxgui.managers.database.storages.SQLiteStorageManager;
+import fr.snipertvmc.essentialsxgui.managers.database.tables.JailsTableManager;
 import fr.snipertvmc.essentialsxgui.managers.database.tables.KitsTableManager;
 import fr.snipertvmc.essentialsxgui.managers.database.tables.PlayerHomesTableManager;
 import fr.snipertvmc.essentialsxgui.managers.database.tables.WarpsTableManager;
@@ -99,6 +100,9 @@ public class DatabaseManager {
 	}
 	public WarpsTableManager getWarpsTableManager() {
 		return warpsTableManager;
+	}
+	public JailsTableManager getJailsTableManager() {
+		return new JailsTableManager();
 	}
 
 

@@ -66,6 +66,12 @@ public enum EXGMessage {
 
 	CANT_PUNISH_THIS_PLAYER("errors.cantPunishThisPlayer"),
 
+	JAIL_CREATION_ERROR("errors.jailCreationError"),
+	JAIL_DELETE_ERROR("errors.jailDeleteError"),
+	JAIL_NAME_ALREADY_EXISTS("errors.jailNameAlreadyExists"),
+	NO_JAIL_FOUND("errors.noJailFound"),
+	NO_JAIL_ACCESS("errors.noJailAccess"),
+
 
 	// GENERAL
 	ENTER_NEW_DISPLAY_NAME_CHAT("general.enterNewDisplayNameInChat"),
@@ -100,6 +106,13 @@ public enum EXGMessage {
 	SEARCH_WORTH_CHAT("general.searchWorthInChat"),
 	SEARCH_WORTH("general.searchWorth"),
 
+	ENTER_NEW_JAIL_NAME_CHAT("general.enterNewJailNameInChat"),
+	ENTER_NEW_JAIL_NAME("general.enterNewJailName"),
+	SEARCH_JAIL_CHAT("general.searchJailInChat"),
+	SEARCH_JAIL("general.searchJail"),
+	CONFIRM_DELETE_JAIL_CHAT("general.confirmDeleteJailInChat"),
+	CONFIRM_DELETE_JAIL("general.confirmDeleteJail"),
+
 	ACTION_CANCELED("general.actionCanceled"),
 	ACTION_EXPIRED("general.actionExpired"),
 	ONGOING_ACTION("general.ongoingAction"),
@@ -120,6 +133,9 @@ public enum EXGMessage {
 
 	WARP_CREATED("general.warpCreated"),
 	WARP_DELETED("general.warpDeleted"),
+
+	JAIL_CREATED("general.jailCreated"),
+	JAIL_DELETED("general.jailDeleted"),
 
 
 	OPENING_HOMES_INVENTORY("general.openingHomesInventory"),
@@ -142,6 +158,7 @@ public enum EXGMessage {
 	OPENING_BAN_INVENTORY("general.openingBanInventory"),
 	OPENING_KICK_INVENTORY("general.openingKickInventory"),
 	OPENING_MUTE_INVENTORY("general.openingMuteInventory"),
+	OPENING_JAIL_INVENTORY("general.openingJailInventory"),
 
 
 	YES("general.yes_value"),
