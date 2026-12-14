@@ -37,7 +37,7 @@ muteConfirmation:
 
   items:
 
-    # Placeholders available: {targetName}, {reasonName}, {reasonDescription}
+    # Placeholders available: {targetName}, {reasonName}, {reasonDescription}, {muteDuration}
     confirmItem:
       enabled: true
       slot: 21

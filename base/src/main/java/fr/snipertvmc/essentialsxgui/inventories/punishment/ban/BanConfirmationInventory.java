@@ -2,11 +2,14 @@ package fr.snipertvmc.essentialsxgui.inventories.punishment.ban;
 
 import fr.snipertvmc.essentialsxgui.Main;
 import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGInventory;
+import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGMessage;
 import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGSound;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.punishment.ban.ConfigurableBanConfirmationInventory;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.punishment.EXGPunishment;
 import fr.snipertvmc.essentialsxgui.libraries.fastinv.FastInv;
 import fr.snipertvmc.essentialsxgui.utilities.InventoriesUtils;
+import fr.snipertvmc.essentialsxgui.utilities.MessagesUtils;
+import fr.snipertvmc.essentialsxgui.utilities.data.TimeUtils;
 import fr.snipertvmc.essentialsxgui.utilities.other.SoundsUtils;
 import org.bukkit.entity.Player;
 
@@ -42,7 +45,8 @@ public class BanConfirmationInventory extends FastInv {
 				setItem(config.getConfirmIPItem().getSlot(), config.getConfirmIPItem().build(player, Map.of(
 						"targetIP", targetIP,
 						"reasonName", banReason.getReason(),
-						"reasonDescription", banReason.getDescription()
+						"reasonDescription", banReason.getDescription(),
+						"banDuration", durationSeconds > 0 ? TimeUtils.formatDuration(durationSeconds) : MessagesUtils.getString(EXGMessage.PERMANENT)
 				)), e -> {
 
 					if (durationSeconds > 0) {
@@ -61,7 +65,8 @@ public class BanConfirmationInventory extends FastInv {
 				setItem(config.getConfirmPlayerItem().getSlot(), config.getConfirmPlayerItem().build(player, Map.of(
 						"targetName", target.getName(),
 						"reasonName", banReason.getReason(),
-						"reasonDescription", banReason.getDescription()
+						"reasonDescription", banReason.getDescription(),
+						"banDuration", durationSeconds > 0 ? TimeUtils.formatDuration(durationSeconds) : MessagesUtils.getString(EXGMessage.PERMANENT)
 				)), e -> {
 
 					if (durationSeconds > 0) {
