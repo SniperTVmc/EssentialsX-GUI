@@ -2,11 +2,14 @@ package fr.snipertvmc.essentialsxgui.inventories.punishment.mute;
 
 import fr.snipertvmc.essentialsxgui.Main;
 import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGInventory;
+import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGMessage;
 import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGSound;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.punishment.mute.ConfigurableMuteConfirmationInventory;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.punishment.EXGPunishment;
 import fr.snipertvmc.essentialsxgui.libraries.fastinv.FastInv;
 import fr.snipertvmc.essentialsxgui.utilities.InventoriesUtils;
+import fr.snipertvmc.essentialsxgui.utilities.MessagesUtils;
+import fr.snipertvmc.essentialsxgui.utilities.data.TimeUtils;
 import fr.snipertvmc.essentialsxgui.utilities.other.SoundsUtils;
 import org.bukkit.entity.Player;
 
@@ -40,7 +43,8 @@ public class MuteConfirmationInventory extends FastInv {
 			setItem(config.getConfirmItem().getSlot(), config.getConfirmItem().build(player, Map.of(
 					"targetName", target.getName(),
 					"reasonName", muteReason.getReason(),
-					"reasonDescription", muteReason.getDescription()
+					"reasonDescription", muteReason.getDescription(),
+					"muteDuration", durationSeconds > 0 ? TimeUtils.formatDuration(durationSeconds) : MessagesUtils.getString(EXGMessage.PERMANENT)
 			)), e -> {
 
 				if (durationSeconds > 0) {
