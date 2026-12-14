@@ -69,7 +69,7 @@ mutePlayers:
       lore:
         - "&7There are no players online to mute."
         - ""
-        - "&7&oNote: You and players with your ip are not shown in that list."
+        - "&7&oNote: You are not shown in that list."
 
     # Placeholders available: {currentPage}, {previousPage}
     previousPageItem:
