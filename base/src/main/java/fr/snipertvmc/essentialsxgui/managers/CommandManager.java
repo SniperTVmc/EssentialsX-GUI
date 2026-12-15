@@ -1,5 +1,6 @@
 package fr.snipertvmc.essentialsxgui.managers;
 
+import fr.snipertvmc.essentialsxgui.Main;
 import fr.snipertvmc.essentialsxgui.commands.*;
 import fr.snipertvmc.essentialsxgui.commands.economy.CommandBaltop;
 import fr.snipertvmc.essentialsxgui.commands.economy.CommandEco;
@@ -29,10 +30,12 @@ public class CommandManager {
 				new CommandKit(),
 				new CommandWarp(),
 				new CommandWhois(),
+
 				new CommandBaltop(),
 				new CommandWorth(),
 				new CommandEco(),
 				new CommandSell(),
+
 				new CommandKick(),
 				new CommandKickall(),
 				new CommandBan(),
@@ -41,6 +44,7 @@ public class CommandManager {
 				new CommandMute(),
 				new CommandJail(),
 				new CommandJailedplayers(),
+
 				new CommandCondense()
 		));
 	}

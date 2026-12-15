@@ -65,6 +65,7 @@ public class LoadingManager {
 			startUpdateCheckerTask();
 		}
 		checkForPlaceholderAPISupport();
+		checkForVaultSupport();
 		checkForWorldGuardSupport();
 		checkForUpdates(false);
 		if (detailedLoading) ConsoleLogger.console("\t§6EssentialsX-GUI: §7Server configuration analysis §fcompleted§7.");
@@ -454,6 +455,17 @@ public class LoadingManager {
 
 		if (Main.getInstance().getHookManager().getPlaceholderAPIHook().isSupported()) {
 			ConsoleLogger.console("\t§6EssentialsX-GUI: §bPlaceholderAPI found. Placeholder support enabled.");
+		}
+	}
+
+
+	public void checkForVaultSupport() {
+		if (Main.getInstance().getHookManager().getVaultHook().isSupported()) {
+			ConsoleLogger.console("\t§6EssentialsX-GUI: §bVault found. Vault support enabled.");
+
+		} else {
+			ConsoleLogger.console("\t§6EssentialsX-GUI: §cVault not found. Some features will not be available.");
+			ConsoleLogger.console("\t§6EssentialsX-GUI: §cCheck wiki for more information about Vault and how to install it.");
 		}
 	}
 

@@ -44,7 +44,7 @@ repositories {
         url = uri("https://repo.faststats.dev/releases")
     }
 
-    // WorldGuard
+    // WorldGuard, VaultAPI
     maven {
         url = uri("https://maven.enginehub.org/repo/")
     }
@@ -64,6 +64,7 @@ dependencies {
     compileOnly("net.kyori:adventure-text-minimessage:4.26.1")
     compileOnly("net.kyori:adventure-platform-bukkit:4.4.1")
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.17")
+    compileOnly("com.github.MilkBowl:VaultAPI:1.7.1")
 
     implementation("net.wesjd:anvilgui:1.10.13-SNAPSHOT")
     implementation("dev.faststats.metrics:bukkit:0.30.1")

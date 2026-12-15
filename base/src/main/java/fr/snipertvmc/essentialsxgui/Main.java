@@ -79,10 +79,14 @@ public class Main extends JavaPlugin {
 		libraryManager = new LibraryManager();
 
 
+		// HOOK MANAGER INITIALIZATION
+		// Must be done before initializing managers that depend on hooks
+		hookManager = new HookManager();
+
+
 		// MANAGERS INITIALIZATION
 		chatManager = new ChatManager();
 		commandManager = new CommandManager();
-		hookManager = new HookManager();
 		inventoriesManager = new InventoriesManager();
 		filesManager = new FilesManager();
 		loadingManager = new LoadingManager();
