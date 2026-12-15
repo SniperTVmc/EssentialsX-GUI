@@ -426,6 +426,9 @@ public class ItemPropertyParser {
 				"ecoAmount.items.removeItem",
 				"ecoPlayers.items.playerItem",
 				"ecoPlayers.items.noPlayersItem",
+				"payPlayers.items.playerItem",
+				"payPlayers.items.noPlayersItem",
+				"payPlayers.items.allPlayersItem",
 
 				// PUNISHMENT
 				"banPlayers.items.playerItem",

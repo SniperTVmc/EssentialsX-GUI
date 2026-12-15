@@ -2,10 +2,7 @@ package fr.snipertvmc.essentialsxgui.managers;
 
 import fr.snipertvmc.essentialsxgui.Main;
 import fr.snipertvmc.essentialsxgui.commands.*;
-import fr.snipertvmc.essentialsxgui.commands.economy.CommandBaltop;
-import fr.snipertvmc.essentialsxgui.commands.economy.CommandEco;
-import fr.snipertvmc.essentialsxgui.commands.economy.CommandSell;
-import fr.snipertvmc.essentialsxgui.commands.economy.CommandWorth;
+import fr.snipertvmc.essentialsxgui.commands.economy.*;
 import fr.snipertvmc.essentialsxgui.commands.punishment.*;
 
 import java.util.HashMap;
@@ -34,6 +31,7 @@ public class CommandManager {
 				new CommandBaltop(),
 				new CommandWorth(),
 				new CommandEco(),
+				new CommandPay(),
 				new CommandSell(),
 
 				new CommandKick(),

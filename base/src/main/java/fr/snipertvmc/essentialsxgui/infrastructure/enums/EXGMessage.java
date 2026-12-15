@@ -41,6 +41,7 @@ public enum EXGMessage {
 	ONLY_FOR_PLAYERS("errors.onlyForPlayers"),
 	INVALID_NAME("errors.invalidName"),
 	WAIT_BEFORE_NEXT_ACTION("errors.waitBeforeNextAction"),
+	CANNOT_SELECT_YOURSELF("errors.cannotSelectYourself"),
 
 	HOME_DELETE_ERROR("errors.homeDeleteError"),
 	HOME_NAME_ALREADY_EXISTS("errors.homeNameAlreadyExists"),
@@ -63,6 +64,7 @@ public enum EXGMessage {
 	MAX_AMOUNT_LIMIT("errors.maxAmountLimit"),
 	MIN_AMOUNT_LIMIT("errors.minAmountLimit"),
 	CANT_HAVE_NEGATIVE_BALANCE("errors.cantHaveNegativeBalance"),
+	NOT_ENOUGH_MONEY("errors.notEnoughMoney"),
 
 	CANT_PUNISH_THIS_PLAYER("errors.cantPunishThisPlayer"),
 
@@ -151,6 +153,7 @@ public enum EXGMessage {
 	OPENING_BALANCE_TOP_INVENTORY("general.openingBalanceTopInventory"),
 	OPENING_WORTH_INVENTORY("general.openingWorthInventory"),
 	OPENING_ECO_INVENTORY("general.openingEcoInventory"),
+	OPENING_PAY_INVENTORY("general.openingPayInventory"),
 	OPENING_SELL_INVENTORY("general.openingSellInventory"),
 
 	OPENING_CONDENSE_INVENTORY("general.openingCondenseInventory"),

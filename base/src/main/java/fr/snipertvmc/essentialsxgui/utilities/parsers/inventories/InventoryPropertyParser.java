@@ -139,6 +139,7 @@ public class InventoryPropertyParser {
 				"balanceTop",
 				"ecoAction",
 				"ecoAmount",
+				"payAmount",
 				"sell",
 				"worth",
 

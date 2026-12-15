@@ -95,6 +95,7 @@ errors:
   playerNotFound: "{prefix} &cThe player &f{player} &cwas not found."
   invalidName: "&cThe name you entered is invalid. Please try again with a different name. (Allowed characters: a-z, A-Z, 0-9, _, -)"
   waitBeforeNextAction: "&cPlease wait before performing another action."
+  cannotSelectYourself: "&cYou cannot select yourself for this action."
 
   homeDeleteError: "&cAn error occurred while deleting the home. Please contact the server administrator."
   homeNameAlreadyExists: "&cA home with this name already exists."
@@ -119,6 +120,7 @@ errors:
   # Placeholders available: {minAmount}
   minAmountLimit: "&cImpossible to have a balance lower than &f{minAmount}&c."
   cantHaveNegativeBalance: "&cThe target player cannot have a negative balance."
+  notEnoughMoney: "&cYou do not have enough money to perform this action."
 
   # Placeholders available: {player}
   cantPunishThisPlayer: "&cYou cannot punish this player."
@@ -229,6 +231,7 @@ general:
   openingBalanceTopInventory: "&aOpening balance top inventory..."
   openingWorthInventory: "&aOpening worth inventory..."
   openingEcoInventory: "&aOpening economy inventory..."
+  openingPayInventory: "&aOpening pay inventory..."
   openingSellInventory: "&aOpening sell inventory..."
 
   openingCondenseInventory: "&aOpening condense inventory..."

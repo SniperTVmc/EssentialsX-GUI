@@ -14,6 +14,8 @@ public enum EXGInventory {
 	ECO_ACTION("economy/ecoAction.yml", "2.0"),
 	ECO_AMOUNT("economy/ecoAmount.yml", "2.0"),
 	ECO_PLAYERS("economy/ecoPlayers.yml", "2.0"),
+	PAY_AMOUNT("economy/payAmount.yml", "2.0"),
+	PAY_PLAYERS("economy/payPlayers.yml", "2.0"),
 	SELL("economy/sell.yml", "2.0"),
 	WORTH("economy/worth.yml", "2.0"),
 	WORTH_ALL("economy/worthAll.yml", "2.0"),

@@ -57,6 +57,8 @@ public class InventoriesManager {
 		inventories.put(EXGInventory.ECO_ACTION, new ConfigurableEcoActionInventory(getInventoryFile(EXGInventory.ECO_ACTION)));
 		inventories.put(EXGInventory.ECO_AMOUNT, new ConfigurableEcoAmountInventory(getInventoryFile(EXGInventory.ECO_AMOUNT)));
 		inventories.put(EXGInventory.ECO_PLAYERS, new ConfigurableEcoPlayersInventory(getInventoryFile(EXGInventory.ECO_PLAYERS)));
+		inventories.put(EXGInventory.PAY_AMOUNT, new ConfigurablePayAmountInventory(getInventoryFile(EXGInventory.PAY_AMOUNT)));
+		inventories.put(EXGInventory.PAY_PLAYERS, new ConfigurablePayPlayersInventory(getInventoryFile(EXGInventory.PAY_PLAYERS)));
 		inventories.put(EXGInventory.SELL, new ConfigurableSellInventory(getInventoryFile(EXGInventory.SELL)));
 		inventories.put(EXGInventory.WORTH, new ConfigurableWorthInventory(getInventoryFile(EXGInventory.WORTH)));
 		inventories.put(EXGInventory.WORTH_ALL, new ConfigurableWorthAllInventory(getInventoryFile(EXGInventory.WORTH_ALL)));

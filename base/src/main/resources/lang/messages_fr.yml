@@ -95,6 +95,7 @@ errors:
   playerNotFound: "{prefix} &cLe joueur &f{player} &cn'a pas été trouvé."
   invalidName: "&cLe nom que vous avez entré est invalide. Veuillez réessayer avec un autre nom. (Caractères autorisés : a-z, A-Z, 0-9, _, -)"
   waitBeforeNextAction: "&cVeuillez patienter avant d'effectuer une autre action."
+  cannotSelectYourself: "&cVous ne pouvez pas vous sélectionner pour cette action."
 
   homeDeleteError: "&cUne erreur est survenue lors de la suppression du home. Veuillez contacter l'administrateur du serveur."
   homeNameAlreadyExists: "&cUn home portant ce nom existe déjà."
@@ -119,6 +120,7 @@ errors:
   # Placeholders disponibles : {minAmount}
   minAmountLimit: "&cImpossible d'avoir un solde inférieur à &f{minAmount}&c."
   cantHaveNegativeBalance: "&cLe joueur cible ne peut pas avoir un solde négatif."
+  notEnoughMoney: "&cVous n'avez pas assez d'argent pour effectuer cette action."
 
   # Placeholders available: {player}
   cantPunishThisPlayer: "&cVous ne pouvez pas punir ce joueur."
@@ -229,6 +231,7 @@ general:
   openingBalanceTopInventory: "&aOuverture de l'inventaire du classement des soldes..."
   openingWorthInventory: "&aOuverture de l'inventaire des valeurs..."
   openingEcoInventory: "&aOuverture de l'inventaire de l'économie..."
+  openingPayInventory: "&aOuverture de l'inventaire de paiement..."
   openingSellInventory: "&aOuverture de l'inventaire de vente..."
 
   openingCondenseInventory: "&aOuverture de l'inventaire de transformation d'objets..."
