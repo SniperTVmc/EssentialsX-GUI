@@ -5,6 +5,8 @@ import fr.snipertvmc.essentialsxgui.commands.AbstractEssentialsCommand;
 import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGMessage;
 import fr.snipertvmc.essentialsxgui.inventories.punishment.ban.BanPlayersInventory;
 import fr.snipertvmc.essentialsxgui.inventories.punishment.ban.BanReasonsInventory;
+import fr.snipertvmc.essentialsxgui.utilities.MessagesUtils;
+import fr.snipertvmc.essentialsxgui.utilities.TextUtils;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
@@ -42,6 +44,11 @@ public class CommandBanip extends AbstractEssentialsCommand {
 			if (targetPlayer == null) return true;
 			if (isExempt(player, targetPlayer, "essentials.ban.exempt", true)) {
 				sendCannotPunish(player, args[0]);
+				return true;
+			}
+			if (targetPlayer.getName().equals(player.getName())
+					|| targetPlayer.getPlayer().getAddress().getAddress().getHostAddress().equals(player.getAddress().getAddress().getHostAddress())) {
+				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.CANNOT_SELECT_YOURSELF));
 				return true;
 			}
 			openInventory(player, EXGMessage.OPENING_BAN_INVENTORY, () -> new BanReasonsInventory(player, targetPlayer, true).open(player));

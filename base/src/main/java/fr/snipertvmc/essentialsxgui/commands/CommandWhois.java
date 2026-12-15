@@ -39,7 +39,6 @@ public class CommandWhois extends AbstractEssentialsCommand {
 		if (args.length > 0) {
 			OfflinePlayer targetPlayer = findTarget(player, args[0]);
 			if (targetPlayer == null) return true;
-
 			openInventory(player, EXGMessage.OPENING_WHOIS_INVENTORY, () -> new WhoisViewInventory(player, targetPlayer).open(player));
 			return true;
 		}

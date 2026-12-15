@@ -5,6 +5,8 @@ import fr.snipertvmc.essentialsxgui.commands.AbstractEssentialsCommand;
 import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGMessage;
 import fr.snipertvmc.essentialsxgui.inventories.punishment.mute.MutePlayersInventory;
 import fr.snipertvmc.essentialsxgui.inventories.punishment.mute.MuteReasonsInventory;
+import fr.snipertvmc.essentialsxgui.utilities.MessagesUtils;
+import fr.snipertvmc.essentialsxgui.utilities.TextUtils;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
@@ -42,6 +44,10 @@ public class CommandMute extends AbstractEssentialsCommand {
 			if (targetPlayer == null) return true;
 			if (isExempt(player, targetPlayer, "essentials.mute.exempt", false)) {
 				sendCannotPunish(player, args[0]);
+				return true;
+			}
+			if (targetPlayer.getName().equals(player.getName())) {
+				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.CANNOT_SELECT_YOURSELF));
 				return true;
 			}
 			openInventory(player, EXGMessage.OPENING_MUTE_INVENTORY, () -> new MuteReasonsInventory(player, targetPlayer).open(player));

@@ -59,6 +59,10 @@ public class CommandEco extends AbstractEssentialsCommand {
 
 			OfflinePlayer targetPlayer = findTarget(player, args[1]);
 			if (targetPlayer == null) return true;
+			if (targetPlayer.getName().equals(player.getName())) {
+				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.CANNOT_SELECT_YOURSELF));
+				return true;
+			}
 
 			openInventory(player, EXGMessage.OPENING_ECO_INVENTORY, () -> new EcoAmountInventory(player, targetPlayer, ecoAction).open(player));
 			return true;
