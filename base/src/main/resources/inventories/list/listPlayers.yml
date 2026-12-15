@@ -57,7 +57,7 @@ listPlayers:
       data: 3
       displayName: "&b{playerName}"
       extra:
-        skullOwner: "{targetName}"
+        skullOwner: "{playerName}"
 
     # Placeholders available: {currentPage}, {previousPage}
     previousPageItem:

@@ -1,14 +1,16 @@
 package fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.structure.items;
 
 import com.earth2me.essentials.utils.VersionUtil;
+import fr.snipertvmc.essentialsxgui.Main;
 import fr.snipertvmc.essentialsxgui.libraries.fastinv.ItemBuilder;
+import net.skinsrestorer.api.PropertyUtils;
+import net.skinsrestorer.api.property.SkinProperty;
+import org.bukkit.Bukkit;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.meta.SkullMeta;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class ConfigurableExtra {
 
@@ -128,9 +130,36 @@ public class ConfigurableExtra {
 
 
 	private void applySkullOwner(ItemBuilder itemBuilder) {
-		if (skullOwner != null && !skullOwner.isEmpty()) {
-			itemBuilder.meta(SkullMeta.class, skullMeta -> skullMeta.setOwner(skullOwner));
+		if (skullOwner == null || skullOwner.isEmpty()) return;
+
+		itemBuilder.meta(SkullMeta.class, skullMeta -> {
+			if (Main.getInstance().getHookManager().getSkinsRestorerHook().isSupported() && Main.getInstance().getConfiguration().useSkinsRestorerForPlayerHeads()) {
+				Optional<SkinProperty> skinProperty = Main.getInstance().getHookManager().getSkinsRestorerHook().getSkinProperty(skullOwner);
+				if (skinProperty.isPresent()) {
+					applySkinProperty(skullMeta, skullOwner, skinProperty.get());
+					return;
+				}
+			}
+			skullMeta.setOwner(skullOwner);
+		});
+	}
+
+
+	private void applySkinProperty(SkullMeta skullMeta, String ownerName, SkinProperty property) {
+		String textureUrl = PropertyUtils.getSkinTextureUrl(property);
+		if (textureUrl != null && !textureUrl.isEmpty()) {
+			try {
+				org.bukkit.profile.PlayerProfile profile = Bukkit.createPlayerProfile(UUID.randomUUID(), ownerName);
+				org.bukkit.profile.PlayerTextures textures = profile.getTextures();
+				textures.setSkin(new java.net.URL(textureUrl));
+				profile.setTextures(textures);
+				skullMeta.setOwnerProfile(profile);
+				return;
+			} catch (java.net.MalformedURLException ignored) {
+			}
 		}
+
+		skullMeta.setOwner(ownerName);
 	}
 
 

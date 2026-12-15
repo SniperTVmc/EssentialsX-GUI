@@ -54,6 +54,10 @@ public class ConfigurationFile extends BaseFile {
 		return getYamlConfiguration().getBoolean("general.onlinePlayersOnly", false);
 	}
 
+	public boolean useSkinsRestorerForPlayerHeads() {
+		return getYamlConfiguration().getBoolean("general.useSkinsRestorerForPlayerHeads", false);
+	}
+
 
 	// -------------------------------------------------- //
 

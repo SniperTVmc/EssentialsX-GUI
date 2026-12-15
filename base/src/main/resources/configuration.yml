@@ -90,6 +90,15 @@ general:
   # Default: false
   onlinePlayersOnly: false
 
+  # Set this to true if you want to use SkinsRestorer in priority for player heads instead of the default Minecraft API.
+  # This option is useful if you want to use custom heads from SkinsRestorer or if your server is in offline mode and
+  # you want to use SkinsRestorer to get the skin's heads of the players.
+  # Notes: - You must have SkinsRestorer installed on your server for this option to work.
+  #        - Loading player heads from SkinsRestorer may take longer than loading them from the default Minecraft API,
+  #          especially if you have a lot of players on your server. So choose wisely if you want to enable this option.
+  # Default: false
+  useSkinsRestorerForPlayerHeads: false
+
 ############################################################
 # +------------------------------------------------------+ #
 # |                        Homes                         | #
