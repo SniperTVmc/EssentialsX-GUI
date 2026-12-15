@@ -101,6 +101,9 @@ public class ConfigurationFile extends BaseFile {
 	public boolean isOthersCondenseModuleEnabled() {
 		return getYamlConfiguration().getBoolean("others.condense.enabled", false);
 	}
+	public boolean isOthersListModuleEnabled() {
+		return getYamlConfiguration().getBoolean("others.list.enabled", false);
+	}
 
 
 	// -------------------------------------------------- //

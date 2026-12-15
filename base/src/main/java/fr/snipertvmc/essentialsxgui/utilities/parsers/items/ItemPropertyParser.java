@@ -449,7 +449,10 @@ public class ItemPropertyParser {
 				"jailPlayers.items.noPlayersItem",
 
 				// OTHERS
-				"dataEntryGUI.items.materialIconItem"
+				"dataEntryGUI.items.materialIconItem",
+				"listGroups.items.globalItem",
+				"listGroups.items.groupItem",
+				"listPlayers.items.playerItem"
 		));
 
 		put("material", List.of(

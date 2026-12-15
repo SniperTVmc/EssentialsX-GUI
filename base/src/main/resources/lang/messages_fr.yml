@@ -232,6 +232,7 @@ general:
   openingSellInventory: "&aOuverture de l'inventaire de vente..."
 
   openingCondenseInventory: "&aOuverture de l'inventaire de transformation d'objets..."
+  openingListInventory: "&aOuverture de l'inventaire de liste..."
 
   openingBanInventory: "&aOuverture de l'inventaire de ban..."
   openingKickInventory: "&aOuverture de l'inventaire de kick..."

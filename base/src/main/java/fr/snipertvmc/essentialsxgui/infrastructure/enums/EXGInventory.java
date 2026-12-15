@@ -29,6 +29,9 @@ public enum EXGInventory {
 	KITS_ADMIN_VIEW("kits/kitsAdminView.yml", "2.0"),
 	KITS_PLAYER_VIEW("kits/kitsPlayerView.yml", "2.0"),
 
+	LIST_GROUPS("list/listGroups.yml", "2.0"),
+	LIST_PLAYERS("list/listPlayers.yml", "2.0"),
+
 	DATA_ENTRY_GUI("others/dataEntryGUI.yml", "2.0"),
 
 	WARP_EDITING("warps/warpEditing.yml", "2.0"),

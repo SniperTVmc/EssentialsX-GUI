@@ -232,6 +232,7 @@ general:
   openingSellInventory: "&aOpening sell inventory..."
 
   openingCondenseInventory: "&aOpening condense inventory..."
+  openingListInventory: "&aOpening list inventory..."
 
   openingBanInventory: "&aOpening ban inventory..."
   openingKickInventory: "&aOpening kick inventory..."

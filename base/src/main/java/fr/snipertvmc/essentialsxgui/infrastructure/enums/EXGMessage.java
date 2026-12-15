@@ -154,6 +154,7 @@ public enum EXGMessage {
 	OPENING_SELL_INVENTORY("general.openingSellInventory"),
 
 	OPENING_CONDENSE_INVENTORY("general.openingCondenseInventory"),
+	OPENING_LIST_INVENTORY("general.openingListInventory"),
 
 	OPENING_BAN_INVENTORY("general.openingBanInventory"),
 	OPENING_KICK_INVENTORY("general.openingKickInventory"),

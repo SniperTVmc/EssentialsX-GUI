@@ -8,6 +8,8 @@ import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.economy.*;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.homes.ConfigurableHomeEditingInventory;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.homes.ConfigurableHomesInventory;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.kits.*;
+import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.list.ConfigurableListGroupsInventory;
+import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.list.ConfigurableListPlayersInventory;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.others.ConfigurableDataEntryGUI;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.punishment.ban.ConfigurableBanConfirmationInventory;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.punishment.ban.ConfigurableBanDurationsInventory;
@@ -69,6 +71,9 @@ public class InventoriesManager {
 		inventories.put(EXGInventory.KIT_PREVIEW, new ConfigurableKitPreviewInventory(getInventoryFile(EXGInventory.KIT_PREVIEW)));
 		inventories.put(EXGInventory.KITS_ADMIN_VIEW, new ConfigurableKitsAdminViewInventory(getInventoryFile(EXGInventory.KITS_ADMIN_VIEW)));
 		inventories.put(EXGInventory.KITS_PLAYER_VIEW, new ConfigurableKitsPlayerViewInventory(getInventoryFile(EXGInventory.KITS_PLAYER_VIEW)));
+
+		inventories.put(EXGInventory.LIST_GROUPS, new ConfigurableListGroupsInventory(getInventoryFile(EXGInventory.LIST_GROUPS)));
+		inventories.put(EXGInventory.LIST_PLAYERS, new ConfigurableListPlayersInventory(getInventoryFile(EXGInventory.LIST_PLAYERS)));
 
 		inventories.put(EXGInventory.DATA_ENTRY_GUI, new ConfigurableDataEntryGUI(getInventoryFile(EXGInventory.DATA_ENTRY_GUI)));
 

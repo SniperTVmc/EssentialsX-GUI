@@ -460,6 +460,13 @@ others:
     # Default: true
     enabled: true
 
+  list:
+
+    # Set this to true if you want to use the list features.
+    # This will allow players to access the list GUI.
+    # Default: true
+    enabled: true
+
 ############################################################
 # +------------------------------------------------------+ #
 # |                        Sounds                        | #

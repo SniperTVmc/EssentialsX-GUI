@@ -47,6 +47,14 @@ public class CommandManager {
 
 				new CommandCondense()
 		));
+
+
+		// Vault-based commands
+		if (Main.getInstance().getHookManager().getVaultHook().isSupported()) {
+			registerAll(List.of(
+					new CommandList()
+			));
+		}
 	}
 
 
