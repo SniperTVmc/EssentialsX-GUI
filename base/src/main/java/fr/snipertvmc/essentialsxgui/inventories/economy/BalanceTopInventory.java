@@ -39,7 +39,7 @@ public class BalanceTopInventory extends FastInv {
 		super(
 				Main.getInstance().getInventory(EXGInventory.BALANCE_TOP).getRows() * 9,
 				Main.getInstance().getInventory(EXGInventory.BALANCE_TOP).getTitle()
-						.build(player, Map.of("player", player.getName()))
+						.build(player, Map.of("playerName", player.getName()))
 		);
 
 

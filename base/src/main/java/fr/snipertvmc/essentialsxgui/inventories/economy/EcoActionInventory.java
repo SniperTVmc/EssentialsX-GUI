@@ -31,7 +31,7 @@ public class EcoActionInventory extends FastInv {
 		super(
 				Main.getInstance().getInventory(EXGInventory.ECO_ACTION).getRows() * 9,
 				Main.getInstance().getInventory(EXGInventory.ECO_ACTION).getTitle()
-						.build(player, Map.of("target", target.getName()))
+						.build(player, Map.of("targetName", target.getName()))
 		);
 
 

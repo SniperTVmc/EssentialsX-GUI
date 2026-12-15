@@ -112,7 +112,7 @@ rankingRange: "1-28"
 
 balanceTop:
 
-  # Placeholders available: {player}
+  # Placeholders available: {playerName}
   title: "&6Balance Top"
   rows: 6
 
