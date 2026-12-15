@@ -8,6 +8,7 @@ import fr.snipertvmc.essentialsxgui.inventories.economy.EcoAmountInventory;
 import fr.snipertvmc.essentialsxgui.inventories.economy.EcoPlayersInventory;
 import fr.snipertvmc.essentialsxgui.utilities.MessagesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.TextUtils;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 import java.util.Map;
@@ -56,7 +57,7 @@ public class CommandEco extends AbstractEssentialsCommand {
 				return true;
 			}
 
-			Player targetPlayer = findTarget(player, args[1]);
+			OfflinePlayer targetPlayer = findTarget(player, args[1]);
 			if (targetPlayer == null) return true;
 
 			openInventory(player, EXGMessage.OPENING_ECO_INVENTORY, () -> new EcoAmountInventory(player, targetPlayer, ecoAction).open(player));

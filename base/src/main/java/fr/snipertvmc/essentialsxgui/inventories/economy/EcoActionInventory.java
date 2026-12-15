@@ -9,6 +9,7 @@ import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.economy.Co
 import fr.snipertvmc.essentialsxgui.libraries.fastinv.FastInv;
 import fr.snipertvmc.essentialsxgui.utilities.InventoriesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.other.SoundsUtils;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 import java.math.BigDecimal;
@@ -26,7 +27,7 @@ public class EcoActionInventory extends FastInv {
 	// -------------------------------------------------- //
 
 
-	public EcoActionInventory(Player player, Player target) {
+	public EcoActionInventory(Player player, OfflinePlayer target) {
 		super(
 				Main.getInstance().getInventory(EXGInventory.ECO_ACTION).getRows() * 9,
 				Main.getInstance().getInventory(EXGInventory.ECO_ACTION).getTitle()

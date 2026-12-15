@@ -11,6 +11,7 @@ import fr.snipertvmc.essentialsxgui.libraries.fastinv.PaginatedFastInv;
 import fr.snipertvmc.essentialsxgui.utilities.InventoriesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.MessagesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.other.SoundsUtils;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 import java.util.Map;
@@ -27,7 +28,7 @@ public class KickReasonsInventory extends PaginatedFastInv {
 	// -------------------------------------------------- //
 
 
-	public KickReasonsInventory(Player player, Player target) {
+	public KickReasonsInventory(Player player, OfflinePlayer target) {
 		super(
 				Main.getInstance().getInventory(EXGInventory.KICK_REASONS).getRows() * 9,
 				Main.getInstance().getInventory(EXGInventory.KICK_REASONS).getTitle()

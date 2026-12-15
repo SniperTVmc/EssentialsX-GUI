@@ -5,6 +5,7 @@ import fr.snipertvmc.essentialsxgui.commands.AbstractEssentialsCommand;
 import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGMessage;
 import fr.snipertvmc.essentialsxgui.inventories.punishment.mute.MutePlayersInventory;
 import fr.snipertvmc.essentialsxgui.inventories.punishment.mute.MuteReasonsInventory;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 public class CommandMute extends AbstractEssentialsCommand {
@@ -37,7 +38,7 @@ public class CommandMute extends AbstractEssentialsCommand {
 	protected boolean execute(Player player, String label, String[] args) {
 		if (args.length > 1) return false;
 		if (args.length > 0) {
-			Player targetPlayer = findTarget(player, args[0]);
+			OfflinePlayer targetPlayer = findTarget(player, args[0]);
 			if (targetPlayer == null) return true;
 			if (isExempt(player, targetPlayer, "essentials.mute.exempt", false)) {
 				sendCannotPunish(player, args[0]);

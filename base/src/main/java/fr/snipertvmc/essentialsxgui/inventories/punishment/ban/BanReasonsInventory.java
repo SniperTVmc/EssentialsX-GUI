@@ -9,6 +9,7 @@ import fr.snipertvmc.essentialsxgui.infrastructure.models.punishment.EXGPunishme
 import fr.snipertvmc.essentialsxgui.libraries.fastinv.PaginatedFastInv;
 import fr.snipertvmc.essentialsxgui.utilities.InventoriesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.other.SoundsUtils;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 import java.util.Map;
@@ -25,13 +26,13 @@ public class BanReasonsInventory extends PaginatedFastInv {
 	// -------------------------------------------------- //
 
 
-	public BanReasonsInventory(Player player, Player target, boolean isBanIP) {
+	public BanReasonsInventory(Player player, OfflinePlayer target, boolean isBanIP) {
 		super(
 				Main.getInstance().getInventory(EXGInventory.BAN_REASONS).getRows() * 9,
 				Main.getInstance().getInventory(EXGInventory.BAN_REASONS).getTitle()
 						.build(player, Map.of(
 								"targetName", target.getName(),
-								"targetIP", isBanIP ? target.getAddress().getAddress().getHostAddress() : "{targetIP}")
+								"targetIP", isBanIP ? target.getPlayer().getAddress().getAddress().getHostAddress() : "{targetIP}")
 		));
 
 
@@ -49,7 +50,7 @@ public class BanReasonsInventory extends PaginatedFastInv {
 
 				addContent(reasonIPItem.build(player, Map.of(
 						"targetName", target.getName(),
-						"targetIP", target.getAddress().getAddress().getHostAddress(),
+						"targetIP", target.getPlayer().getAddress().getAddress().getHostAddress(),
 						"reasonName", banReason.getReason(),
 						"reasonDescription", banReason.getDescription()
 				)), e -> {

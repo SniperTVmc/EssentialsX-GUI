@@ -31,7 +31,7 @@ public class WhoisViewInventory extends FastInv {
 	// -------------------------------------------------- //
 
 
-	public WhoisViewInventory(Player player, Player target) {
+	public WhoisViewInventory(Player player, OfflinePlayer target) {
 		super(
 				Main.getInstance().getInventory(EXGInventory.WHOIS_VIEW).getRows() * 9,
 				Main.getInstance().getInventory(EXGInventory.WHOIS_VIEW).getTitle()

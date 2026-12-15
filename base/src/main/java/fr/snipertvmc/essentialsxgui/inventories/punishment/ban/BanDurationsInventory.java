@@ -12,6 +12,7 @@ import fr.snipertvmc.essentialsxgui.utilities.InventoriesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.MessagesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.data.TimeUtils;
 import fr.snipertvmc.essentialsxgui.utilities.other.SoundsUtils;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 import java.util.Map;
@@ -29,13 +30,13 @@ public class BanDurationsInventory extends FastInv {
 	// -------------------------------------------------- //
 
 
-	public BanDurationsInventory(Player player, Player target, EXGPunishment banReason, boolean isBanIP) {
+	public BanDurationsInventory(Player player, OfflinePlayer target, EXGPunishment banReason, boolean isBanIP) {
 		super(
 				Main.getInstance().getInventory(EXGInventory.BAN_DURATIONS).getRows() * 9,
 				Main.getInstance().getInventory(EXGInventory.BAN_DURATIONS).getTitle()
 						.build(player, Map.of(
 								"targetName", target.getName(),
-								"targetIP", isBanIP ? target.getAddress().getAddress().getHostAddress() : "{targetIP}"))
+								"targetIP", isBanIP ? target.getPlayer().getAddress().getAddress().getHostAddress() : "{targetIP}"))
 		);
 
 
@@ -49,7 +50,7 @@ public class BanDurationsInventory extends FastInv {
 				setItem(config.getPermanentIPItem().getSlot(), config.getPermanentIPItem().build(player, Map.of(
 						"banDuration", MessagesUtils.getString(EXGMessage.PERMANENT),
 						"targetName", target.getName(),
-						"targetIP", target.getAddress().getAddress().getHostAddress())
+						"targetIP", target.getPlayer().getAddress().getAddress().getHostAddress())
 				), e -> {
 
 					new BanConfirmationInventory(player, target, banReason, -1, true).open(player);
@@ -68,7 +69,7 @@ public class BanDurationsInventory extends FastInv {
 						.build(player, Map.of(
 								"banDuration", duration,
 								"targetName", target.getName(),
-								"targetIP", target.getAddress().getAddress().getHostAddress())
+								"targetIP", target.getPlayer().getAddress().getAddress().getHostAddress())
 						), e -> {
 
 					 new BanConfirmationInventory(player, target, banReason, (long) amountValue, true).open(player);

@@ -11,6 +11,7 @@ import fr.snipertvmc.essentialsxgui.utilities.InventoriesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.MessagesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.data.TimeUtils;
 import fr.snipertvmc.essentialsxgui.utilities.other.SoundsUtils;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 import java.util.Map;
@@ -27,7 +28,7 @@ public class MuteConfirmationInventory extends FastInv {
 	// -------------------------------------------------- //
 
 
-	public MuteConfirmationInventory(Player player, Player target, EXGPunishment muteReason, long durationSeconds) {
+	public MuteConfirmationInventory(Player player, OfflinePlayer target, EXGPunishment muteReason, long durationSeconds) {
 		super(
 				Main.getInstance().getInventory(EXGInventory.MUTE_CONFIRMATION).getRows() * 9,
 				Main.getInstance().getInventory(EXGInventory.MUTE_CONFIRMATION).getTitle()

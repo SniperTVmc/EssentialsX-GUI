@@ -5,6 +5,7 @@ import fr.snipertvmc.essentialsxgui.commands.AbstractEssentialsCommand;
 import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGMessage;
 import fr.snipertvmc.essentialsxgui.inventories.punishment.ban.BanPlayersInventory;
 import fr.snipertvmc.essentialsxgui.inventories.punishment.ban.BanReasonsInventory;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 public class CommandBanip extends AbstractEssentialsCommand {
@@ -37,7 +38,7 @@ public class CommandBanip extends AbstractEssentialsCommand {
 	protected boolean execute(Player player, String label, String[] args) {
 		if (args.length > 1) return false;
 		if (args.length > 0) {
-			Player targetPlayer = findTarget(player, args[0]);
+			OfflinePlayer targetPlayer = findTarget(player, args[0]);
 			if (targetPlayer == null) return true;
 			if (isExempt(player, targetPlayer, "essentials.ban.exempt", true)) {
 				sendCannotPunish(player, args[0]);

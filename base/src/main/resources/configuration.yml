@@ -86,6 +86,10 @@ general:
   # Default: 150
   dialogButtonsWidth: 150
 
+  # Set this to true if you want to only allow players that are online to be used as targets for commands like /whois, /kick, /ban, /mute, etc.
+  # Default: false
+  onlinePlayersOnly: false
+
 ############################################################
 # +------------------------------------------------------+ #
 # |                        Homes                         | #

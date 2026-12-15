@@ -9,6 +9,7 @@ import fr.snipertvmc.essentialsxgui.infrastructure.models.punishment.EXGPunishme
 import fr.snipertvmc.essentialsxgui.libraries.fastinv.PaginatedFastInv;
 import fr.snipertvmc.essentialsxgui.utilities.InventoriesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.other.SoundsUtils;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 import java.util.Map;
@@ -25,7 +26,7 @@ public class MuteReasonsInventory extends PaginatedFastInv {
 	// -------------------------------------------------- //
 
 
-	public MuteReasonsInventory(Player player, Player target) {
+	public MuteReasonsInventory(Player player, OfflinePlayer target) {
 		super(
 				Main.getInstance().getInventory(EXGInventory.MUTE_REASONS).getRows() * 9,
 				Main.getInstance().getInventory(EXGInventory.MUTE_REASONS).getTitle()

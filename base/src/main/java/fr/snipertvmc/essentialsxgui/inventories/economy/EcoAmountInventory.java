@@ -1,5 +1,6 @@
 package fr.snipertvmc.essentialsxgui.inventories.economy;
 
+import com.earth2me.essentials.User;
 import com.earth2me.essentials.utils.NumberUtil;
 import fr.snipertvmc.essentialsxgui.Main;
 import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGEcoAction;
@@ -13,6 +14,7 @@ import fr.snipertvmc.essentialsxgui.utilities.InventoriesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.MessagesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.TextUtils;
 import fr.snipertvmc.essentialsxgui.utilities.other.SoundsUtils;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 import java.math.BigDecimal;
@@ -34,7 +36,7 @@ public class EcoAmountInventory extends FastInv {
 	// -------------------------------------------------- //
 
 
-	public EcoAmountInventory(Player player, Player target, EXGEcoAction ecoAction) {
+	public EcoAmountInventory(Player player, OfflinePlayer target, EXGEcoAction ecoAction) {
 		super(
 				Main.getInstance().getInventory(EXGInventory.ECO_AMOUNT).getRows() * 9,
 				Main.getInstance().getInventory(EXGInventory.ECO_AMOUNT).getTitle()
@@ -72,7 +74,7 @@ public class EcoAmountInventory extends FastInv {
 	// -------------------------------------------------- //
 
 
-	private void addAmountItems(Player player, Player target, EXGEcoAction ecoAction) {
+	private void addAmountItems(Player player, OfflinePlayer target, EXGEcoAction ecoAction) {
 
 		String targetBalance = NumberUtil.displayCurrency(BigDecimal.valueOf(this.targetBalanceValue), Main.getInstance().getEssentials());
 		String targetNewBalance = NumberUtil.displayCurrency(BigDecimal.valueOf(switch (ecoAction) {
@@ -127,7 +129,7 @@ public class EcoAmountInventory extends FastInv {
 	}
 
 
-	private void addConfirmItem(Player player, Player target, EXGEcoAction ecoAction) {
+	private void addConfirmItem(Player player, OfflinePlayer target, EXGEcoAction ecoAction) {
 
 		if (config.getConfirmActionItem().isEnabled()) {
 
@@ -160,7 +162,7 @@ public class EcoAmountInventory extends FastInv {
 	}
 
 
-	private boolean canUpdateTotalAmount(Player player, Player target, EXGEcoAction ecoAction) {
+	private boolean canUpdateTotalAmount(Player player, OfflinePlayer target, EXGEcoAction ecoAction) {
 
 		// Negative amount
 		if (this.totalAmountValue < 0) {
@@ -187,9 +189,10 @@ public class EcoAmountInventory extends FastInv {
 
 
 		// Negative balance without permission 'essentials.eco.loan'
+		User userTarget = Main.getInstance().getEssentials().getOfflineUser(target.getName());
 		if ((ecoAction == EXGEcoAction.TAKE)
 				&& this.targetBalanceValue - this.totalAmountValue < 0
-				&& !target.hasPermission("essentials.eco.loan")) {
+				&& !userTarget.isAuthorized("essentials.eco.loan")) {
 
 			TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.CANT_HAVE_NEGATIVE_BALANCE));
 			SoundsUtils.playSound(player, EXGSound.ACTION_FAILURE);
@@ -215,7 +218,7 @@ public class EcoAmountInventory extends FastInv {
 	}
 
 
-	private void executeAction(Player player, Player target, EXGEcoAction ecoAction) {
+	private void executeAction(Player player, OfflinePlayer target, EXGEcoAction ecoAction) {
 		String command = ecoAction.getCommand(target.getName(), this.totalAmountValue);
 		player.performCommand(command);
 	}

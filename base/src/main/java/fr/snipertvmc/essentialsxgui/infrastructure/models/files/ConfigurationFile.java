@@ -50,6 +50,10 @@ public class ConfigurationFile extends BaseFile {
 		}
 	}
 
+	public boolean isOnlinePlayersOnly() {
+		return getYamlConfiguration().getBoolean("general.onlinePlayersOnly", false);
+	}
+
 
 	// -------------------------------------------------- //
 

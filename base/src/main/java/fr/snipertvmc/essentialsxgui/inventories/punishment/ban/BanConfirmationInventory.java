@@ -11,6 +11,7 @@ import fr.snipertvmc.essentialsxgui.utilities.InventoriesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.MessagesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.data.TimeUtils;
 import fr.snipertvmc.essentialsxgui.utilities.other.SoundsUtils;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 import java.util.Map;
@@ -27,7 +28,7 @@ public class BanConfirmationInventory extends FastInv {
 	// -------------------------------------------------- //
 
 
-	public BanConfirmationInventory(Player player, Player target, EXGPunishment banReason, long durationSeconds, boolean isBanIP) {
+	public BanConfirmationInventory(Player player, OfflinePlayer target, EXGPunishment banReason, long durationSeconds, boolean isBanIP) {
 		super(
 				Main.getInstance().getInventory(EXGInventory.BAN_CONFIRMATION).getRows() * 9,
 				Main.getInstance().getInventory(EXGInventory.BAN_CONFIRMATION).getTitle()
@@ -40,7 +41,7 @@ public class BanConfirmationInventory extends FastInv {
 
 
 		if (isBanIP) {
-			String targetIP = target.getAddress().getAddress().getHostAddress();
+			String targetIP = target.getPlayer().getAddress().getAddress().getHostAddress();
 			if (config.getConfirmIPItem().isEnabled()) {
 				setItem(config.getConfirmIPItem().getSlot(), config.getConfirmIPItem().build(player, Map.of(
 						"targetIP", targetIP,

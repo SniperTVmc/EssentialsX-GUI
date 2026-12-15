@@ -10,6 +10,7 @@ import fr.snipertvmc.essentialsxgui.libraries.fastinv.FastInv;
 import fr.snipertvmc.essentialsxgui.utilities.InventoriesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.MessagesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.other.SoundsUtils;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 import java.util.Map;
@@ -26,7 +27,7 @@ public class KickConfirmationInventory extends FastInv {
 	// -------------------------------------------------- //
 
 
-	public KickConfirmationInventory(Player player, Player target, EXGPunishment kickReason) {
+	public KickConfirmationInventory(Player player, OfflinePlayer target, EXGPunishment kickReason) {
 		super(
 				Main.getInstance().getInventory(EXGInventory.KICK_CONFIRMATION).getRows() * 9,
 				Main.getInstance().getInventory(EXGInventory.KICK_CONFIRMATION).getTitle()
