@@ -17,6 +17,7 @@ softdepend:
   - PlaceholderAPI
   - WorldGuard
   - Vault
+  - SkinsRestorer
 
 
 commands:

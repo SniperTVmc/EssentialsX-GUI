@@ -65,6 +65,7 @@ public class LoadingManager {
 			startUpdateCheckerTask();
 		}
 		checkForPlaceholderAPISupport();
+		checkForSkinsRestorerSupport();
 		checkForVaultSupport();
 		checkForWorldGuardSupport();
 		checkForUpdates(false);
@@ -452,9 +453,15 @@ public class LoadingManager {
 
 
 	public void checkForPlaceholderAPISupport() {
-
 		if (Main.getInstance().getHookManager().getPlaceholderAPIHook().isSupported()) {
 			ConsoleLogger.console("\t§6EssentialsX-GUI: §bPlaceholderAPI found. Placeholder support enabled.");
+		}
+	}
+
+
+	public void checkForSkinsRestorerSupport() {
+		if (Main.getInstance().getHookManager().getSkinsRestorerHook().isSupported()) {
+			ConsoleLogger.console("\t§6EssentialsX-GUI: §bSkinsRestorer found. SkinsRestorer support enabled.");
 		}
 	}
 
@@ -471,7 +478,6 @@ public class LoadingManager {
 
 
 	public void checkForWorldGuardSupport() {
-
 		if (Main.getInstance().getHookManager().getWorldGuardHook().isSupported()) {
 			ConsoleLogger.console("\t§6EssentialsX-GUI: §bWorldGuard found. WorldGuard support enabled.");
 		}
