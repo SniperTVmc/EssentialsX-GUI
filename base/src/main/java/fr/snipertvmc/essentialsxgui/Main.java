@@ -40,6 +40,7 @@ public class Main extends JavaPlugin {
 	private BukkitLibraryManager bukkitLibraryManager;
 
 	private ChatManager chatManager;
+	private CommandManager commandManager;
 	private DatabaseManager databaseManager;
 	private FilesManager filesManager;
 	private HookManager hookManager;
@@ -80,6 +81,7 @@ public class Main extends JavaPlugin {
 
 		// MANAGERS INITIALIZATION
 		chatManager = new ChatManager();
+		commandManager = new CommandManager();
 		hookManager = new HookManager();
 		inventoriesManager = new InventoriesManager();
 		filesManager = new FilesManager();
@@ -165,6 +167,9 @@ public class Main extends JavaPlugin {
 
 	public ChatManager getChatManager() {
 		return chatManager;
+	}
+	public CommandManager getCommandManager() {
+		return commandManager;
 	}
 	public DatabaseManager getDatabaseManager() {
 		return databaseManager;

@@ -98,6 +98,12 @@ public class LoadingManager {
 		if (detailedLoading) ConsoleLogger.console("\t§6EssentialsX-GUI: §7Registration of §f" + registeredEvents + " events§7.");
 
 
+		// ESSENTIALS SUBCOMMANDS REGISTRATION
+		if (detailedLoading) ConsoleLogger.console("\t§6EssentialsX-GUI: §7Registering EssentialsX subcommands...");
+		int registeredEssentialsSubcommands = Main.getInstance().getCommandManager().getRegisteredCommandsCount();
+		if (detailedLoading) ConsoleLogger.console("\t§6EssentialsX-GUI: §7Registration of §f" + registeredEssentialsSubcommands + " EssentialsX subcommands§7.");
+
+
 		// METRICS CHARTS LOADING
 		if (detailedLoading) ConsoleLogger.console("\t§6EssentialsX-GUI: §7Loading metrics charts...");
 		loadMetricsCharts();
