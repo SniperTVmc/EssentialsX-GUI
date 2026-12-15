@@ -50,7 +50,6 @@ whoisPlayers:
 
     # 'slot' value will be ignored in this section. Use the 'inventoryScheme' section to set the slots.
     # Placeholders available: {targetName}
-    # By default, if kitDisplayName is not set, it will use the kit name.
     playerItem:
       enabled: true
       material: "PLAYER_HEAD"
