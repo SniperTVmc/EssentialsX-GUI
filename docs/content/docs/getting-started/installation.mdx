@@ -1,0 +1,58 @@
+---
+title: "📥 Installation"
+description: Deploy the JAR, start the server, and verify a working installation.
+---
+
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+
+<Steps>
+  <Step>
+    ### Stop the server
+    Back up the server and stop it cleanly before adding or replacing plugin JARs.
+  </Step>
+  <Step>
+    ### Install EssentialsX
+    Install EssentialsX and confirm it enables successfully.
+  </Step>
+  <Step>
+    ### Add EssentialsX-GUI
+    Copy `EssentialsX-GUI-<version>.jar` into `plugins/`.
+  </Step>
+  <Step>
+    ### Start the server
+    Start the server and watch the console. The plugin creates its default files under `plugins/EssentialsX-GUI/`.
+  </Step>
+  <Step>
+    ### Verify
+    Run `/essentialsxgui help` and check startup for EssentialsX, database, and theme status.
+  </Step>
+</Steps>
+
+## First startup
+
+The plugin creates missing configuration, language, theme, inventory, and database files. It validates file versions and keeps a timestamped copy in the original directory when a YAML file must be upgraded.
+
+<Callout type="warn">
+Do not edit a backup file in place. Edit the restored/default file after the backup has been created.
+</Callout>
+
+## Reload vs restart
+
+Use `/essentialsxgui reload` to reload YAML files, database configuration, tasks, and data. The reload permission is required.
+
+Use a full server restart after:
+
+- adding or replacing the plugin JAR;
+- changing plugin dependencies;
+- changing Java or server versions;
+- encountering a startup-disable condition.
+
+## Verification checklist
+
+- Console reports a supported EssentialsX 2.22.0+ version.
+- The selected theme loads without compatibility warnings.
+- The database reports a successful connection or an SQLite fallback.
+- `/essentialsxgui about` displays the plugin version.
+- A player with `essentials.home` can run `/home` and open the homes GUI.
+
+📸 **Visual placeholder (Screenshot)**: Capture the startup console lines for EssentialsX detection, theme loading, and database connection.

@@ -1,0 +1,57 @@
+---
+title: "🔌 Integrations"
+description: Required EssentialsX hook and optional PlaceholderAPI, Vault, WorldGuard, and SkinsRestorer support.
+---
+
+## EssentialsX
+
+EssentialsX is a required plugin dependency. The server must load EssentialsX before EssentialsX-GUI.
+
+The plugin:
+
+- checks the EssentialsX version at startup;
+- requires 2.22.0 or newer;
+- loads a version-specific `EssentialsManager`;
+- intercepts selected EssentialsX commands;
+- uses EssentialsX permissions and data for homes, kits, warps, economy, and punishments.
+
+The included module is `v2_22_0`. The hook also contains a historical 2.21.2 class-name branch; because that implementation is not included in the current Gradle modules, `[Verify in code]` it before assuming 2.21.2 compatibility.
+
+## PlaceholderAPI
+
+PlaceholderAPI is optional. When detected, message values can contain `%placeholder%` placeholders.
+
+Example:
+
+```text
+Welcome %player_name%
+```
+
+Plugin-owned placeholders such as `{player}` remain separate and are parsed by specific messages.
+
+## Vault
+
+Vault is optional. The plugin uses Vault's permission provider to:
+
+- resolve a player's primary group;
+- register the GUI list command;
+- expose list groups in the list interface.
+
+The list module remains disabled for list command registration unless Vault's permission class and provider are available.
+
+## WorldGuard
+
+WorldGuard is optional. The plugin checks whether a command is blocked by applicable region `blocked-cmds` flags.
+
+The check is skipped or allowed when WorldGuard is unavailable or no applicable region data exists.
+
+## SkinsRestorer
+
+SkinsRestorer is optional. Set:
+
+```yaml
+general:
+  useSkinsRestorerForPlayerHeads: true
+```
+
+to prefer SkinsRestorer player-head skins. Offline or API fallbacks depend on normal player resolution. Skin lookups can take longer when many heads are loaded.

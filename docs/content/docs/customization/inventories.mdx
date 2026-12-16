@@ -1,0 +1,144 @@
+---
+title: "🧰 Inventory configuration"
+description: Reference for inventory layout YAML, item properties, actions, pagination, and special settings.
+---
+
+Inventory layouts live in the selected theme's YAML files. Keep each file's existing top-level inventory key and filename; EssentialsX-GUI loads a fixed set of known paths.
+
+## File structure and versions
+
+Inventory YAML files normally have this structure:
+
+```yaml
+fileVersion: "2.0"
+
+homes:
+  title: "&a{player}'s Homes"
+  rows: 6
+  inventoryScheme:
+    - "         "
+    - "         "
+    - "  11111  "
+    - "  11111  "
+    - "         "
+    - "         "
+  borderItem:
+    enabled: true
+    slot: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    material: "BLACK_STAINED_GLASS_PANE"
+    displayName: " "
+  items:
+    createHomeItem:
+      enabled: true
+      slot: 0
+      material: "PISTON"
+      displayName: "&aCreate home"
+```
+
+The shipped inventory format is `fileVersion: "2.0"`. Keep this value unless a release's bundled files explicitly require an update; changing it is not a way to opt into new settings. Each inventory's root key, such as `homes`, must match the key in the shipped file.
+
+## Inventory-level settings
+
+| Setting | Meaning and rules |
+| --- | --- |
+| `title` | Inventory title string. Supports placeholders documented for that inventory. |
+| `rows` | Inventory height, from `1` to `6`; each row has nine slots. |
+| `inventoryScheme` | Optional layout for scheme-aware inventories. It must contain exactly one 9-character string per row, using only spaces and `1`. A space is unused; `1` marks a dynamic content slot. |
+| `borderItem` | Optional item configuration repeated across the slot list in `borderItem.slot`. |
+| `items` | Named item configurations for controls and dynamic content. |
+
+Not every inventory uses `inventoryScheme`; some use fixed item slots instead. Inventory implementations may also ignore an item's `slot` when its content is dynamically placed in scheme slots. Check the comments in the specific shipped YAML before changing a slot or scheme.
+
+### Slot numbering
+
+Slots are zero-based, from `0` to `(rows × 9) - 1`. An item's `slot` accepts one number or a list of numbers. The `borderItem.slot` setting is a list of slots.
+
+## Item settings
+
+Named items under `items` support the following properties. Some properties are optional or ignored for specific dynamic items; retain the structure of the matching shipped item.
+
+| Property | Description |
+| --- | --- |
+| `enabled` | Enables or hides the item. |
+| `slot` | One slot number or a list of slots. Must be within the inventory bounds. Dynamic items may ignore it. |
+| `material` | Bukkit/XSeries material name. Some dynamic items use a documented placeholder as a material. |
+| `amount` | Item stack amount, from `1` to `64`. |
+| `data` | Legacy durability/data value (`0`–`15`), used only through Minecraft 1.12.2. |
+| `displayName` | Item name string. |
+| `lore` | List of lore strings. |
+| `enchantments` | List of enchantment names, optionally suffixed with `:<level>`, for example `DURABILITY:1`. |
+| `itemFlags` | List of XSeries item flag names. |
+| `extra` | Additional settings listed below. |
+
+### `extra` settings
+
+| Setting | Description |
+| --- | --- |
+| `skullOwner` | Player name for a `PLAYER_HEAD` item. Can contain variables supplied by that inventory. |
+| `customModelData` | Non-negative custom model data value. |
+| `clickActions` | Map of action identifiers used by that inventory to Bukkit `ClickType` names, such as `LEFT`, `RIGHT`, or `DROP`. Only action identifiers supported by that item have an effect. |
+| `updateItemInterval` | Non-negative update interval used by supported dynamic items. A value of `0` does not enable periodic updates. |
+| `amountValue` | Positive numeric value used by supported amount/duration controls. It can be a number or a list corresponding to a list of slots. |
+
+Some dynamic items require specific `extra` properties. For example, kit items require `clickActions` and an update interval, while amount/duration selector items require `amountValue`. Use the shipped file as the schema for each item rather than copying extras between unrelated inventories.
+
+## Dynamic content and pagination
+
+For scheme-aware inventories, the `1` characters identify slots used to display repeated or paginated content. Dynamic item definitions often have their `slot` ignored and are laid out in those positions. Fixed controls (search, close, back, and page buttons) normally use explicit slots.
+
+Where provided by a file, page controls use item definitions named `previousPageItem`, `nextPageItem`, and `currentPageItem`. The shipped examples use placeholders such as `{currentPage}`, `{previousPage}`, `{nextPage}`, and `{totalPages}`. These placeholders are not universal; use only the placeholders documented in that inventory's comments.
+
+## Special inventory settings
+
+These settings are specific to particular files and are outside the common `title`/`rows`/`items` structure:
+
+### Home bed icons
+
+In `homes/homes.yml`, `bedHomeIcons` defines the materials and display labels used for unset and world-specific bed homes. The default file provides `notSet`, `overworld`, and `nether` entries. The bed-home item uses `{bedHomeWorldMaterial}` and `{bedHomeWorldDisplayName}`.
+
+### Whois placeholders
+
+`whois/whoisView.yml` has a top-level `onlyUsePlaceholderAPI` boolean. When enabled, the view uses PlaceholderAPI placeholders rather than EssentialsX-GUI's built-in placeholders. PlaceholderAPI must be installed for those placeholders to resolve; the shipped file warns that this can be less performant.
+
+### Balance-top ranking
+
+`economy/balanceTop.yml` defines top-level `rankingItems` keyed by inventory slot and `rankingRange` as a `"start-end"` string (for example `"1-28"`). Ranking item names and lore can use `{playerName_#}` and `{playerBalance_#}` placeholders, with `#` replaced by a rank. The bundled config warns that querying a larger range can use more resources.
+
+### Punishment reasons
+
+Reason inventory files such as `punishment/ban/banReasons.yml` define a top-level `reasons` map keyed by numeric reason IDs. Each reason supports:
+
+```yaml
+reasons:
+  1:
+    material: "CLOCK"
+    name: "AFK / Inactive"
+    description: "Idle for too long."
+```
+
+The corresponding `*Reasons` inventory displays these values using `{reasonMaterial}`, `{reasonName}`, and `{reasonDescription}`. Available placeholders can differ between player and IP punishment items.
+
+## Safe editing workflow
+
+1. Back up the theme folder before editing.
+2. Copy the structure of the relevant file from `themes/default/`.
+3. Keep the root key, item names, file path, and `fileVersion` unchanged.
+4. Validate row count, scheme row lengths, allowed scheme characters, and slot bounds.
+5. Keep each item's supported placeholders and click action names from the shipped comments.
+6. Start the server and inspect the console, then test each changed GUI and click path in-game.
+
+## Configuration reference
+
+[![EssentialsX-GUI inventory configuration](../assets/inventory_example.png)](../assets/inventory_example.png)
+
+| Number | YAML Path | Description |
+| --- | --- | --- |
+| 1 | `homes.title` | Inventory title string. |
+| 2 | `homes.items.createHomeItem` | Item configuration for the "Create home" item. |
+| 3 | `homes.items.currentPageItem` | Item configuration for the current page indicator. |
+| 4 | `homes.items.bedHomeItem` | Item configuration for the bed home icon. |
+| 5 | `homes.items.noHomesItem` | Item configuration for the "No homes" item. |
+| 6 | `homes.borderItem` | Item configuration for the border item. |
+| 7 | `homes.items.closeItem` | Item configuration for the close button. |
+
+For theme selection and `theme.yml`, see [Themes](/docs/customization/themes).

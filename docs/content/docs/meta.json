@@ -1,0 +1,13 @@
+{
+  "title": "EssentialsX-GUI",
+  "pages": [
+    "index",
+    "getting-started",
+    "configuration",
+    "customization",
+    "guides",
+    "developers",
+    "credits",
+    "license"
+  ]
+}

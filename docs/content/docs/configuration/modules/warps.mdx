@@ -1,0 +1,40 @@
+---
+title: "🧭 Warps"
+description: Configure warp creation, visibility, ordering, icons, and the admin GUI.
+---
+
+## Overview
+
+`/warp` or `/warps` opens the player view. Players can search and teleport to warps they can access. Staff with the admin permission can create and delete warps or choose a player to teleport.
+
+## Configuration
+
+Set these options in `plugins/EssentialsX-GUI/configuration.yml`:
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `warps.enabled` | `true` | Enables the GUI workflow |
+| `warps.createNewWarpEntryType` | `CHAT` | Input method for a new warp name |
+| `warps.searchWarpEntryType` | `ANVIL` | Search input method |
+| `warps.changeWarpDisplayNameEntryType` | `CHAT` | Input method for the display name |
+| `warps.changeWarpIconEntryType` | `GUI` | Input method for warp icon |
+| `warps.changeWarpIconMaterialsList` | See default config | Selectable materials when method is `GUI` |
+| `warps.changeWarpDisplayNameCharactersList` | `regex:^[a-zA-Z0-9_ ]+$` | Allowed display-name characters |
+| `warps.deleteWarpEntryType` | `CHAT` | Input method for delete confirmation |
+| `warps.openWarpAdminViewByDefault` | `false` | Opens admin view first for authorized players |
+| `warps.warpsVisibleWithoutPermission` | `NONE` | Warps visible without their individual permission |
+| `warps.customWarpsOrder` | `NONE` | Explicit player-view warp order |
+| `warps.defaultWarpIcon.material` | `END_PORTAL_FRAME` | Icon for a newly created warp |
+| `warps.defaultWarpIcon.data` | `0` | Legacy item data for Minecraft 1.12 and lower |
+
+Entry methods for create, search, display name, and delete accept `CHAT`, `ANVIL`, or `DIALOG`; dialogs require Minecraft 1.21.7+. Icon selection additionally accepts `GUI` and `ITEM_IN_HAND`. A `GUI` icon selector uses `changeWarpIconMaterialsList`.
+
+`warpsVisibleWithoutPermission` accepts `ALL`, `NONE`, or a list of warp names. Visibility does not authorize teleporting: EssentialsX's warp permissions still apply. `customWarpsOrder` accepts `NONE` or an ordered list of names. The display-name character setting accepts a literal character list, `regex:<pattern>`, or an empty string.
+
+## Permissions and dependencies
+
+Players need EssentialsX permission `essentials.warp`. Warp administration additionally requires `essentialsxgui.warps.admin` (default: OP). EssentialsX remains responsible for warp definitions and access permissions.
+
+## Theme files
+
+Warp screens are configured in `themes/<theme>/warps/`: `warpsPlayerView.yml`, `warpsAdminView.yml`, `warpEditing.yml`, and `warpPlayerTeleport.yml`. See [Inventory configuration](/docs/customization/inventories).

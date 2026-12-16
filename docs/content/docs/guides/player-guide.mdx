@@ -1,0 +1,72 @@
+---
+title: "🎮 Player guide"
+description: Navigate the plugin GUIs and use homes, kits, warps, economy, and moderation features.
+---
+
+EssentialsX-GUI replaces supported EssentialsX commands with inventory interfaces. Open a feature with its normal EssentialsX command when you have the required permission.
+
+## General navigation
+
+- Click a displayed item to perform its configured action.
+- Use previous/next page items to move through large lists.
+- Use search items to filter homes, kits, warps, worth entries, or jails.
+- Use the close item or normal inventory controls to leave.
+- Right-click or drop actions depend on the inventory theme.
+
+📸 **Visual placeholder (GIF / Screenshot)**: Show opening a GUI, changing pages, searching, selecting an item, and closing.
+
+## Homes
+
+Run `/home` with `essentials.home`. The GUI can:
+
+- create a home;
+- teleport to a home;
+- edit a home name or icon;
+- delete a home;
+- search homes;
+- show a bed-home item when available.
+
+The bed home is based on the world's bed-home configuration. Home creation also follows the plugin's configured EssentialsX home limit.
+
+## Kits
+
+Run `/kit` with `essentials.kit`.
+
+Players can left-click a kit to receive it and right-click to preview it. Kits hidden because of permissions may remain absent depending on `kitsVisibleWithoutPermission`.
+
+With `essentialsxgui.kits.admin`, admins can switch to admin mode, create or delete kits, edit kit contents, preview kits, and give them to a player.
+
+## Warps
+
+Run `/warp` with `essentials.warp`. Players can teleport to accessible warps and use search or pagination.
+
+With `essentialsxgui.warps.admin`, admins can create or delete warps and teleport a selected player to a warp.
+
+## Economy
+
+- `/baltop` opens the balance ranking with `essentials.balancetop`.
+- `/worth` opens item worth search with `essentials.worth`.
+- `/eco` opens economy administration with `essentials.eco`.
+- `/pay` opens player and amount selection with `essentials.pay`.
+- `/sell` opens the sell workflow with `essentials.sell` and `essentials.sell.bulk`.
+
+Target and amount limits follow EssentialsX and plugin validation.
+
+## Who is
+
+Run `/whois` with `essentials.whois`. If no player is supplied, the GUI asks you to select a player. The view separates identification, statistics, world, server, and punishment data.
+
+IP information requires the appropriate EssentialsX permission or authorization.
+
+## Moderation
+
+Ban, mute, kick, and jail commands open player selection, reason/duration, and confirmation interfaces:
+
+- `/kick`
+- `/ban`
+- `/tempban`
+- `/banip`
+- `/mute`
+- `/jail`
+
+Offline targets require the corresponding EssentialsX offline-target permission. Exemption and self-target checks prevent invalid punishments.

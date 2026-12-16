@@ -1,0 +1,52 @@
+---
+title: "🗄️ Storage"
+description: SQLite, MySQL, MariaDB, automatic fallback, and YAML data files.
+---
+
+EssentialsX-GUI stores plugin data such as homes, kits, warps, and related inventory data in SQLite or SQL database storage.
+
+## Storage types
+
+```yaml
+storage:
+  type: "SQLite"
+```
+
+Supported values are `SQLite`, `MySQL`, and `MariaDB`. MariaDB is preferred by the bundled configuration comments when a remote database is available.
+
+## SQLite
+
+SQLite creates `plugins/EssentialsX-GUI/database.sqlite`. It uses HikariCP and is the default and fallback storage.
+
+Use SQLite for simple installations or as a local first-run option.
+
+## MySQL or MariaDB
+
+Configure `storage.mysql` for either remote type:
+
+```yaml
+storage:
+  type: "MariaDB"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "minecraft_database"
+    username: "minecraft_user"
+    password: ""
+    settings: "?useSSL=false&serverTimezone=UTC"
+    tablePrefix: "exg_"
+```
+
+`maximumPoolSize`, `minimumIdle`, `maxLifetime`, `keepaliveTime`, and `connectionTimeout` configure the HikariCP pool.
+
+## Automatic fallback
+
+If a MySQL or MariaDB connection fails, the database manager switches to SQLite and attempts a new connection. If SQLite also fails, the plugin disables itself.
+
+<Callout type="warning">
+Switching storage and migrating existing records are not the same operation. The configuration comments say changing storage migrates data, but migration behavior should be verified against the active release before production use. [Verify in code]
+</Callout>
+
+Back up existing data before changing `storage.type`, even if the UI or console suggests a migration.
+
+The YAML file version and backup behavior are covered in [General configuration](/docs/configuration/general). For startup and runtime problems, see [Troubleshooting](/docs/guides/troubleshooting).

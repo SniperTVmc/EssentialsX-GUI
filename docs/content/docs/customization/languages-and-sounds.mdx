@@ -1,0 +1,61 @@
+---
+title: "🔤 Languages and sounds"
+description: Configure message translations, placeholders, and GUI sounds.
+---
+
+## Languages
+
+Set `general.lang` in `configuration.yml`:
+
+```yaml
+general:
+  lang: "en"
+```
+
+Bundled translations use:
+
+- `lang/messages_en.yml`
+- `lang/messages_fr.yml`
+
+To add a translation, copy `messages_en.yml`, translate its values, and save it as `lang/messages_<code>.yml`. Set `general.lang` to `<code>`.
+
+Keep `fileVersion: "2.0"` unchanged unless the plugin update instructions require a version change. Mismatched versions trigger timestamped backup behavior.
+
+## Message placeholders
+
+Messages use two placeholder styles:
+
+- Plugin placeholders use `{placeholderName}` and are documented beside the relevant message key.
+- PlaceholderAPI placeholders use `%placeholder%` and are parsed in messages when PlaceholderAPI is installed.
+
+Examples of plugin placeholders include `{player}`, `{homeName}`, `{kitName}`, `{warpName}`, `{currentPage}`, and `{totalPages}`. Availability depends on the message key and action.
+
+Do not move plugin placeholders into unrelated message keys; only keys with matching parser support will replace them.
+
+## Text formatting
+
+Message files use legacy Bukkit color codes such as `&e`, `&f`, and `&c`. The prefix key is available through `{prefix}` in many messages.
+
+## Sounds
+
+Enable or disable all plugin sounds:
+
+```yaml
+sounds:
+  enabled: true
+```
+
+Leave an individual sound name blank to disable that action. Available keys include:
+
+| Key | Default |
+| --- | --- |
+| `guiOpen` | `BLOCK_CHEST_OPEN` |
+| `guiClose` | `BLOCK_CHEST_CLOSE` |
+| `guiBack` | `ENTITY_EXPERIENCE_BOTTLE_THROW` |
+| `guiClick` | `ENTITY_CHICKEN_EGG` |
+| `guiPageChange` | `ITEM_BOOK_PAGE_TURN` |
+| `actionSuccess` | `ENTITY_PLAYER_LEVELUP` |
+| `actionCanceled` | `ENTITY_ITEM_BREAK` |
+| `actionFailure` | `ENTITY_VILLAGER_NO` |
+
+Use sound enum names for the server's Minecraft version. Invalid names are not guaranteed to work on older or newer releases.

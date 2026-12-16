@@ -1,0 +1,54 @@
+---
+title: "🎨 Themes"
+description: Select, organize, and maintain an EssentialsX-GUI theme.
+---
+
+A theme controls the look and layout of EssentialsX-GUI's inventories. A theme is a folder under `plugins/EssentialsX-GUI/themes/`, and the selected theme is set in `configuration.yml`:
+
+```yaml
+general:
+  theme: "default"
+```
+
+## Theme folder
+
+Start with the shipped `themes/default/` folder and copy it to a new folder name. Keep the directory structure and filenames intact; the plugin loads known inventory paths rather than discovering arbitrary YAML files.
+
+The theme contains `theme.yml` plus inventory configuration files. You can change only the inventory files you need, keeping all other defaults.
+
+## `theme.yml`
+
+The theme metadata file contains:
+
+| Key | Purpose |
+| --- | --- |
+| `fileVersion` | Theme metadata format version. Leave at the shipped value. |
+| `name` | Human-readable theme name |
+| `description` | Short theme description |
+| `authors` | YAML list of theme authors |
+| `pluginVersion` | EssentialsX-GUI release the theme targets |
+
+Example:
+
+```yaml
+fileVersion: "1.0"
+name: "My theme"
+description: "A custom server theme."
+authors: [ServerTeam]
+pluginVersion: "2.0.0"
+```
+
+The plugin logs a compatibility warning when `pluginVersion` differs from the running plugin version. Check the console after changing plugin releases and compare your custom YAML files with the new shipped defaults; a warning does not automatically migrate custom layout choices.
+
+## Select and test a theme
+
+1. Copy `themes/default/` to `themes/<your-theme>/`.
+2. Update the metadata in `theme.yml`.
+3. Edit the required inventory YAML files without renaming them.
+4. Set `general.theme` to the new folder name.
+5. Restart or use the supported plugin reload flow, then inspect the console for file validation messages.
+6. Open each changed GUI in-game and test the layout and actions.
+
+See [Inventory configuration](/docs/customization/inventories) for the YAML fields and [Troubleshooting](/docs/guides/troubleshooting) if the selected theme does not load.
+
+📸 **Visual placeholder (Screenshot)**: Show the default and custom theme side by side in the same GUI.

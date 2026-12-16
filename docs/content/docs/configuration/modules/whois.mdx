@@ -1,0 +1,26 @@
+---
+title: "🔎 Whois"
+description: Enable and control access to the player information GUI.
+---
+
+## Overview
+
+The whois module replaces the supported `/whois` flow with a player selector or an information view for a chosen player. The view separates identification, statistics, world location, server state, and punishment information.
+
+## Configuration
+
+The module has one setting in `plugins/EssentialsX-GUI/configuration.yml`:
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `whois.enabled` | `true` | Enables the GUI workflow |
+
+There are no additional `whois` module options in the shipped configuration. Target filtering is controlled by the global `general.onlinePlayersOnly` option.
+
+## Permissions and dependencies
+
+The viewer needs EssentialsX permission `essentials.whois`. Use `/whois <player>` for a target or `/whois` to open the player selector. EssentialsX authorization controls sensitive fields such as IP addresses. EssentialsX is required.
+
+## Theme files
+
+Customize the player selector and information view in `themes/<theme>/whois/whoisPlayers.yml` and `whoisView.yml`. The `whoisView.yml` file also has its own `onlyUsePlaceholderAPI` option; see [Inventory configuration](/docs/customization/inventories).

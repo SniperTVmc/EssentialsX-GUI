@@ -1,0 +1,50 @@
+---
+title: "⚖️ Punishments"
+description: Configure the kick, ban, mute, and jail GUI workflows.
+---
+
+## Overview
+
+Punishment modules provide player selection, reason/duration selection where relevant, and confirmation inventories. EssentialsX executes the punishment and continues to enforce its configuration and permissions.
+
+## Configuration
+
+The shipped `punishment` settings are in `plugins/EssentialsX-GUI/configuration.yml`:
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `punishment.kick.enabled` | `true` | Enables kick and kick-all GUI workflows |
+| `punishment.ban.enabled` | `true` | Enables ban, temporary-ban, and IP-ban GUI workflows |
+| `punishment.mute.enabled` | `true` | Enables mute GUI workflow |
+| `punishment.jail.enabled` | `true` | Enables jail and jailed-player GUI workflows |
+| `punishment.jail.createNewJailEntryType` | `CHAT` | Input for creating a jail |
+| `punishment.jail.searchJailEntryType` | `ANVIL` | Search input |
+| `punishment.jail.changeJailDisplayNameEntryType` | `CHAT` | Input for jail display name |
+| `punishment.jail.changeJailIconEntryType` | `GUI` | Input for jail icon |
+| `punishment.jail.changeJailIconMaterialsList` | See default config | Materials for GUI icon selection |
+| `punishment.jail.changeJailDisplayNameCharactersList` | `regex:^[a-zA-Z0-9_ ]+$` | Allowed jail display-name characters |
+| `punishment.jail.deleteJailEntryType` | `CHAT` | Input for delete confirmation |
+| `punishment.jail.customJailsOrder` | `NONE` | Optional ordered jail-name list |
+| `punishment.jail.defaultJailIcon.material` | `IRON_BARS` | Icon for a newly created jail |
+| `punishment.jail.defaultJailIcon.data` | `0` | Legacy item data for Minecraft 1.12 and lower |
+
+Jail text entry accepts `CHAT`, `ANVIL`, or `DIALOG`; dialogs require Minecraft 1.21.7+. Jail icon input also accepts `GUI` and `ITEM_IN_HAND`. The material list is used with `GUI`. Character validation accepts a literal set, `regex:<pattern>`, or an empty string.
+
+## Permissions and dependencies
+
+| Workflow | EssentialsX permission |
+| --- | --- |
+| Kick | `essentials.kick` |
+| Kick all | `essentials.kickall` |
+| Ban / IP ban | `essentials.ban` |
+| Temporary ban | `essentials.tempban` |
+| Temporary IP ban | `essentials.tempbanip` |
+| Mute | `essentials.mute` |
+| Jail | `essentials.togglejail` |
+| Jailed-player management | `essentials.jails` |
+
+Offline targets may require the command's `.offline` permission. The implementation checks exemption permissions such as `essentials.exempt`, `essentials.ban.exempt`, `essentials.tempban.exempt`, and `essentials.mute.exempt`, and prevents self-targeting. EssentialsX is required.
+
+## Theme files
+
+Punishment GUIs are in `themes/<theme>/punishment/`, separated into `ban/`, `kick/`, `mute/`, and `jail/`. Reason choices are configured in each relevant `*Reasons.yml` file. Jail list and editing screens are separate YAML files. See [Inventory configuration](/docs/customization/inventories).

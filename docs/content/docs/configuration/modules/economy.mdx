@@ -1,0 +1,42 @@
+---
+title: "💰 Economy"
+description: Configure balance top, worth, economy administration, payments, and selling.
+---
+
+## Overview
+
+The economy configuration contains five independent GUI workflows: balance top, worth lookup, economy administration, player payments, and selling. Turning one off does not disable the others or change EssentialsX's economy configuration.
+
+## Configuration
+
+All economy options are under `economy` in `plugins/EssentialsX-GUI/configuration.yml`:
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `economy.balanceTop.enabled` | `true` | Enables balance ranking |
+| `economy.balanceTop.updateInterval` | `60` | Refresh delay in seconds; must be positive |
+| `economy.worth.enabled` | `true` | Enables worth lookup |
+| `economy.worth.searchWorthEntryType` | `ANVIL` | Search input: `CHAT`, `ANVIL`, or `DIALOG` |
+| `economy.eco.enabled` | `true` | Enables economy administration GUI |
+| `economy.pay.enabled` | `true` | Enables player payment GUI |
+| `economy.sell.enabled` | `true` | Enables item-selling GUI |
+
+Dialog input requires Minecraft 1.21.7 or newer. A longer balance-top interval means less frequent refreshes; choose an interval appropriate for the server's player-data scale.
+
+The eco, pay, and sell sections currently expose only their `enabled` flags in this file. Economy provider, worth values, command costs, and transaction rules are configured through EssentialsX and the server's economy setup.
+
+## Permissions and dependencies
+
+| Workflow | EssentialsX permission |
+| --- | --- |
+| Balance top | `essentials.balancetop` |
+| Worth | `essentials.worth` |
+| Eco | `essentials.eco` |
+| Pay | `essentials.pay` |
+| Sell | `essentials.sell` and `essentials.sell.bulk` |
+
+EssentialsX is required. Pay's multiple-target and offline-target flows also respect EssentialsX permissions.
+
+## Theme files
+
+Economy inventory layouts are in `themes/<theme>/economy/`: `balanceTop.yml`, `ecoAction.yml`, `ecoAmount.yml`, `ecoPlayers.yml`, `payAmount.yml`, `payPlayers.yml`, `sell.yml`, `worth.yml`, `worthAll.yml`, and `worthInventory.yml`. See [Inventory configuration](/docs/customization/inventories).

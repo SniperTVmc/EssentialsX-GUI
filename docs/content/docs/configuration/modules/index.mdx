@@ -1,0 +1,21 @@
+---
+title: "🧰 Module configuration"
+description: Configure each EssentialsX-GUI feature independently.
+---
+
+Module options live in `plugins/EssentialsX-GUI/configuration.yml`. The provided configuration enables every module by default. Disabling a module disables its EssentialsX-GUI workflow; it does not disable EssentialsX commands or change EssentialsX's own settings.
+
+An EssentialsX permission is still required for each intercepted command. The admin GUI permissions for kits and warps are separate from those feature permissions.
+
+<Cards>
+  <Card title="Homes" href="/docs/configuration/modules/homes">Entry methods, names, icons, and home limits.</Card>
+  <Card title="Kits" href="/docs/configuration/modules/kits">Kit entry methods, visibility, ordering, and admin view.</Card>
+  <Card title="Warps" href="/docs/configuration/modules/warps">Warp entry methods, visibility, ordering, and admin view.</Card>
+  <Card title="Whois" href="/docs/configuration/modules/whois">Player lookup and information display.</Card>
+  <Card title="Economy" href="/docs/configuration/modules/economy">Balance top, worth, eco, pay, and sell controls.</Card>
+  <Card title="List" href="/docs/configuration/modules/list">Player list, permission groups, and Vault support.</Card>
+  <Card title="Condense" href="/docs/configuration/modules/condense">Condense GUI and EssentialsX item behavior.</Card>
+  <Card title="Punishments" href="/docs/configuration/modules/punishments">Kick, ban, mute, and jail configuration.</Card>
+</Cards>
+
+After changing module settings, run `/essentialsxgui reload` with `essentialsxgui.command.essentialsxgui.reload` and check the console. For general settings, see [General configuration](/docs/configuration/general).

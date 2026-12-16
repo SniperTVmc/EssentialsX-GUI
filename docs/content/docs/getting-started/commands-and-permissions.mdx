@@ -1,0 +1,50 @@
+---
+title: "🗣️ Commands and permissions"
+description: The plugin command, intercepted EssentialsX commands, aliases, and feature permissions.
+---
+
+EssentialsX-GUI listens for supported EssentialsX commands and opens a GUI instead of running the normal EssentialsX text workflow when module and permissions match.
+
+## Plugin command
+
+Aliases: `/essentialsxgui`, `/exg`, `/egui`, `/essentialsgui`.
+
+| Argument | Permission | Purpose |
+| --- | --- | --- |
+| `help` | `essentialsxgui.command.essentialsxgui` | Display command help |
+| `about` | `essentialsxgui.command.essentialsxgui` | Display plugin information |
+| `reload` | `essentialsxgui.command.essentialsxgui.reload` | Reload files, database, tasks, and data |
+| `debug` | `essentialsxgui.command.essentialsxgui.debug` | Generate debug information |
+
+All subcommands first require `essentialsxgui.command.essentialsxgui`. The plugin permissions default to operators.
+
+## Intercepted EssentialsX commands
+
+| Feature | Aliases registered by the plugin |
+| --- | --- |
+| Homes | `home`, `homes`, `ehome`, `ehomes` |
+| Kits | `kit`, `kits`, `ekit`, `ekits` |
+| Warps | `warp`, `warps`, `ewarp`, `ewarps` |
+| Whois | `whois`, `ewhois` |
+| Economy | `baltop`, `balancetop`, `ebaltop`, `ebalancetop`; `worth`, `price`, `eworth`, `eprice`; `eco`, `economy`, `eeco`, `eeconomy`; `pay`, `epay`; `sell`, `esell` |
+| Punishments | `kick`, `ekick`; `kickall`, `ekickall`; `ban`, `eban`; `tempban`, `etempban`; `banip`, `ebanip`, `tempbanip`, `etempbanip`; `mute`, `emute`; `jail`, `ejail`, `jails`, `ejails`, `togglejail`, `etogglejail`, `tjail`, `etjail`; `jailedplayers`, `ejailedplayers`, `ejp`, `ejailed`, `unjail`, `eunjail` |
+| Other | `condense`, `econdense`; list aliases when Vault is available |
+
+List aliases include `list`, `elist`, `who`, `ewho`, `plist`, `eplist`, `playerlist`, `eplayerlist`, `online`, and `eonline`.
+
+## Permission behavior
+
+For intercepted EssentialsX commands, the player must have the corresponding EssentialsX permission. Examples include `essentials.home`, `essentials.kit`, `essentials.warp`, `essentials.whois`, `essentials.balancetop`, `essentials.sell`, `essentials.ban`, and `essentials.togglejail`.
+
+Additional plugin permissions:
+
+| Permission | Default | Purpose |
+| --- | --- | --- |
+| `essentialsxgui.admin.update` | OP | Receive update notifications |
+| `essentialsxgui.command.essentialsxgui` | OP | Use `/essentialsxgui` |
+| `essentialsxgui.command.essentialsxgui.reload` | OP | Reload the plugin |
+| `essentialsxgui.command.essentialsxgui.debug` | OP | Generate debug information |
+| `essentialsxgui.kits.admin` | OP | Manage kits in admin mode |
+| `essentialsxgui.warps.admin` | OP | Manage warps in admin mode |
+
+The plugin also respects EssentialsX permissions such as offline-target permissions and exemption checks. See [Modules](/docs/configuration/modules).

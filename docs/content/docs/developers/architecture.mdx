@@ -1,0 +1,77 @@
+---
+title: "🏗️ Architecture"
+description: Module layout, plugin lifecycle, managers, hooks, inventories, reflection, and version isolation.
+---
+
+<Callout type="warning">
+This page can contains some incorrect or outdated information. Just look at the source code for the most accurate information.
+Moreover, the plugin code is mostly easily readable, so you can understand it by reading the source code.
+If you have any questions, please ask in the [Discord](https://discord.gg/fSzK79TAYf) server or open an issue.
+</Callout>
+
+## Gradle modules
+
+The repository is split into two Gradle modules:
+
+- `base`: plugin lifecycle, configuration, commands, inventories, managers, hooks, and shared abstractions.
+- `v2_22_0`: EssentialsX 2.22.0-specific `EssentialsManager` implementation and helpers.
+
+The root project includes both modules. The base module includes the version module as a runtime dependency, and the Shadow JAR is built from `base/build.gradle.kts`.
+
+## Startup lifecycle
+
+`Main` initializes:
+
+1. the library manager;
+2. the hook manager;
+3. chat and command managers;
+4. inventory, file, player, and server managers;
+5. YAML and database configuration.
+
+`LoadingManager.loadPlugin(...)` then:
+
+- verifies EssentialsX and server support;
+- discovers optional hooks;
+- connects databases;
+- registers the FastInv listener;
+- registers annotated plugin commands;
+- registers event listeners;
+- registers intercepted EssentialsX aliases;
+- loads metrics and tasks.
+
+Startup fails when EssentialsX is missing or below 2.22.0, or when both remote and SQLite database connections fail.
+
+## EssentialsX version isolation
+
+`EssentialsManager` declares operations such as home limits, kit contents, item selling, and condensing.
+
+`EssentialsHook` finds an implementation by EssentialsX's plugin description:
+
+- 2.21.2 currently maps to a 2.21.2 class name;
+- other supported versions map to `v2_22_0.Essentials_v2_22_0`.
+
+The implementation is loaded reflectively by class name and constructor. This keeps the base plugin independent from version-specific internal APIs.
+
+<Callout type="warning">
+Do not remove or replace reflective loading for a new EssentialsX API without defining and testing a dedicated module.
+</Callout>
+
+## Managers
+
+Important runtime managers include:
+
+- `LoadingManager`: startup, reload, unload, and compatibility checks.
+- `FilesManager`: YAML extraction, backup, validation, and reload.
+- `DatabaseManager`: SQLite/MySQL/MariaDB selection and fallback.
+- `CommandManager`: map of intercepted EssentialsX aliases.
+- `InventoriesManager`: configurable inventory registration.
+- `HookManager`: EssentialsX and optional hook access.
+- `PlayerManager`, `ServerManager`, and data managers: runtime player/server state.
+
+## Files and registries
+
+Commands in `fr.snipertvmc.essentialsxgui.commands` can use `@EssentialsXGUICommand`. `RegisterUtils` scans the plugin JAR, assigns the Bukkit command executor, and reports missing `plugin.yml` entries.
+
+Events implement Bukkit `Listener`; `RegisterUtils` registers listeners found in the events package.
+
+EssentialsX subcommands are registered in `CommandManager` by alias. They are intercepted through `EssentialsCommandListener` before normal command execution.

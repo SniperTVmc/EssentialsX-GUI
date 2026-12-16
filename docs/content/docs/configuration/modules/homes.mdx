@@ -1,0 +1,42 @@
+---
+title: "🏠 Homes"
+description: Configure home creation, search, editing, icons, and deletion in the homes GUI.
+---
+
+## Overview
+
+The homes GUI opens for `/home` or `/homes` without arguments. Players can create, search, teleport to, edit, and delete homes. The home limit comes from EssentialsX and is not overridden by this module.
+
+## Configuration
+
+Set these options in `plugins/EssentialsX-GUI/configuration.yml`:
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `homes.enabled` | `true` | Enables the GUI workflow |
+| `homes.createNewHomeEntryType` | `CHAT` | Input method for a new home name |
+| `homes.searchHomeEntryType` | `ANVIL` | Input method for a search |
+| `homes.changeHomeDisplayNameEntryType` | `CHAT` | Input method for a display name |
+| `homes.changeHomeIconEntryType` | `GUI` | Input method for an icon |
+| `homes.changeHomeIconMaterialsList` | See default config | Selectable materials when icon method is `GUI` |
+| `homes.changeHomeDisplayNameCharactersList` | `regex:^[a-zA-Z0-9_ ]+$` | Allowed display-name characters |
+| `homes.deleteHomeEntryType` | `CHAT` | Input method for delete confirmation |
+| `homes.defaultHomeIcon.material` | `GRASS_BLOCK` | Icon assigned to a newly created home |
+| `homes.defaultHomeIcon.data` | `0` | Legacy item data for Minecraft 1.12 and lower |
+
+### Input choices
+
+Text-input settings accept `CHAT`, `ANVIL`, or `DIALOG`. Dialog input requires Minecraft 1.21.7 or newer. Icon input additionally accepts:
+
+- `GUI`: choose from `changeHomeIconMaterialsList`.
+- `ITEM_IN_HAND`: use the item held by the player.
+
+Display-name character rules accept a literal set of allowed characters, a `regex:` prefix followed by a regular expression, or an empty string to allow all characters. This applies to display names entered through this GUI, not EssentialsX's internal home names.
+
+## Permissions and dependencies
+
+The command requires EssentialsX permission `essentials.home`. EssentialsX continues to control home ownership, limits, and teleport behavior. EssentialsX itself is required.
+
+## Theme files
+
+Edit `themes/<theme>/homes/homes.yml` for inventory layout and home item appearance. The bed-home item's materials and world labels are configured separately in that file's `bedHomeIcons` section. See [Inventory configuration](/docs/customization/inventories).

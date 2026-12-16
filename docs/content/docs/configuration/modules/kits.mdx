@@ -1,0 +1,43 @@
+---
+title: "🎁 Kits"
+description: Configure kit creation, visibility, ordering, icons, and the admin GUI.
+---
+
+## Overview
+
+`/kit` or `/kits` opens the player kit list. Players can preview and receive accessible kits. Authorized staff can switch to an admin view to create, edit, delete, and give kits.
+
+## Configuration
+
+Set these options in `plugins/EssentialsX-GUI/configuration.yml`:
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `kits.enabled` | `true` | Enables the GUI workflow |
+| `kits.createNewKitNameEntryType` | `CHAT` | Input method for a kit's internal name |
+| `kits.createNewKitDelayEntryType` | `CHAT` | Input method for kit cooldown in seconds |
+| `kits.searchKitEntryType` | `ANVIL` | Search input method |
+| `kits.changeKitDisplayNameEntryType` | `CHAT` | Input method for the GUI display name |
+| `kits.changeKitIconEntryType` | `GUI` | Input method for kit icon |
+| `kits.changeKitIconMaterialsList` | See default config | Selectable materials when method is `GUI` |
+| `kits.changeKitDisplayNameCharactersList` | `regex:^[a-zA-Z0-9_ ]+$` | Allowed display-name characters |
+| `kits.deleteKitEntryType` | `CHAT` | Input method for delete confirmation |
+| `kits.openKitAdminViewByDefault` | `false` | Opens admin view first for authorized players |
+| `kits.kitsVisibleWithoutPermission` | `NONE` | Kits visible without their individual permission |
+| `kits.customKitsOrder` | `NONE` | Explicit player-view kit order |
+| `kits.defaultKitIcon.material` | `CHEST` | Icon for a newly created kit |
+| `kits.defaultKitIcon.data` | `0` | Legacy item data for Minecraft 1.12 and lower |
+
+Entry methods for names, delay, search, display name, and delete accept `CHAT`, `ANVIL`, or `DIALOG`. Dialog input requires Minecraft 1.21.7+. Icon input additionally accepts `GUI` and `ITEM_IN_HAND`. A `GUI` icon selector uses `changeKitIconMaterialsList`.
+
+`kitsVisibleWithoutPermission` accepts `ALL`, `NONE`, or a list of kit names. This changes visibility only: players still need permission to receive each kit. `customKitsOrder` accepts `NONE` or a list of kit names in display order. Ensure the active inventory scheme has enough dynamic kit slots.
+
+The display-name character rule accepts a literal character list, `regex:<pattern>`, or an empty string to allow all display-name characters.
+
+## Permissions and dependencies
+
+The player command requires EssentialsX permission `essentials.kit`. Admin mode additionally requires `essentialsxgui.kits.admin` (default: OP); it does not replace the EssentialsX permission. EssentialsX must remain installed for kit data and cooldown/permission enforcement.
+
+## Theme files
+
+Kit screens are configured in `themes/<theme>/kits/`: `kitsPlayerView.yml`, `kitsAdminView.yml`, `kitEditing.yml`, `kitEditor.yml`, `kitPlayerGive.yml`, and `kitPreview.yml`. See [Inventory configuration](/docs/customization/inventories).

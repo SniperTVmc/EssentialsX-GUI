@@ -1,0 +1,28 @@
+---
+title: "👥 List"
+description: Configure the online-player and permission-group list GUI.
+---
+
+## Overview
+
+The list GUI groups online players and applies EssentialsX visibility rules, including vanished-player visibility. When Vault's permission provider is present, the GUI can show primary permission groups.
+
+## Configuration
+
+Set the module switch in `plugins/EssentialsX-GUI/configuration.yml`:
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `others.list.enabled` | `true` | Enables the list GUI workflow |
+
+There are no further list-specific options in the shipped configuration. Group resolution comes from Vault rather than a list of group names in this file.
+
+## Permissions and dependencies
+
+Viewers need EssentialsX permission `essentials.list`. EssentialsX `essentials.list.hidden` allows the viewer to see vanished players.
+
+Vault is optional for the plugin overall, but its permission API/provider is required for the list command integration and group-based behavior. Without that hook, EssentialsX-GUI does not register its list aliases. EssentialsX remains required.
+
+## Theme files
+
+Customize group and player lists in `themes/<theme>/list/listGroups.yml` and `listPlayers.yml`. See [Inventory configuration](/docs/customization/inventories).

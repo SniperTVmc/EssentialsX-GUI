@@ -1,0 +1,57 @@
+---
+title: "⚙️ General configuration"
+description: Configure loading behavior, language, theme, names, players, and update checks.
+---
+
+The main file is `plugins/EssentialsX-GUI/configuration.yml`. Missing keys use plugin defaults, and invalid values are reported during startup.
+
+## General settings
+
+| Key | Default | Purpose |
+| --- | --- | --- |
+| `general.detailedLoading` | `false` | Print detailed loading and unloading messages |
+| `general.checkForUpdates` | `true` | Check for plugin updates |
+| `general.lang` | `en` | Select `lang/messages_<code>.yml` |
+| `general.theme` | `default` | Select `themes/<name>/theme.yml` |
+| `general.dateTimezone` | `""` | Time zone used for dates; blank uses the server zone |
+| `general.minNameLength` | `3` | Minimum GUI-entered name length |
+| `general.maxNameLength` | `32` | Maximum GUI-entered name length |
+| `general.delayForTypingInChat` | `10` | Seconds allowed for chat input |
+| `general.skipDataEntryProcess` | `false` | Create items immediately with default names |
+| `general.dialogButtonsWidth` | `150` | Dialog confirmation button width |
+| `general.onlinePlayersOnly` | `false` | Restrict targets to online players |
+| `general.useSkinsRestorerForPlayerHeads` | `false` | Prefer SkinsRestorer for player heads |
+
+<Callout type="warning">
+Chat/anvil limits do not prevent players from using default EssentialsX commands. The plugin applies length limits to names entered through its own data-entry flow.
+</Callout>
+
+## Instant creation
+
+When `general.skipDataEntryProcess: true`, new records use `general.instantCreationDefaultValues`:
+
+```yaml
+instantCreationDefaultValues:
+  homeName: "home_%number%"
+  kitName: "kit_%number%"
+  kitDelay: 3600
+  warpName: "warp_%number%"
+  jailName: "jail_%number%"
+```
+
+Use `%number%` to keep automatically generated names unique. Names should follow EssentialsX naming rules and use lowercase letters, numbers, and underscores.
+
+## File validation
+
+The plugin compares `fileVersion` values against built-in versions:
+
+- `configuration.yml`: `2.0`
+- `lang/messages_*.yml`: `2.0`
+- `themes/<name>/theme.yml`: `1.0`
+- each inventory YAML: its built-in version
+
+On a mismatch, the plugin renames the existing file with a timestamp and creates a current default. Inspect the backup before applying custom values again.
+
+## Storage and sounds
+
+Storage settings are documented in [Storage](/docs/configuration/storage). The global `sounds.enabled` switch and individual sound keys are described in [Languages and sounds](/docs/customization/languages-and-sounds).

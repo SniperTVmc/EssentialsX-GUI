@@ -1,0 +1,96 @@
+---
+title: "🛠️ Building and contributing"
+description: Build the plugin with Gradle, inspect tests, and add commands, GUIs, and hooks.
+---
+
+<Callout type="warning">
+This page can contains some incorrect or outdated information. Just look at the source code for the most accurate information.
+Moreover, the plugin code is mostly easily readable, so you can understand it by reading the source code.
+If you have any questions, please ask in the [Discord](https://discord.gg/fSzK79TAYf) server or open an issue.
+</Callout>
+
+## Requirements
+
+- JDK 21
+- Gradle wrapper
+- Network access for Gradle dependencies on a clean build
+- A compatible Paper test server for runtime checks
+
+## Build
+
+From the repository root:
+
+```bash
+./gradlew.bat build
+```
+
+On a non-Windows shell, use `./gradlew build`.
+
+The build:
+
+- compiles Java with UTF-8;
+- builds the Shadow JAR in `base/build/shadow/`;
+- copies the JAR to `build/libs/EssentialsX-GUI-<version>.jar`.
+
+The Gradle build also configures a Paper run task and downloads EssentialsX 2.22.0 for local server testing.
+
+## Tests
+
+No `src/test` sources are currently included in the repository scan. Use the smallest practical runtime verification:
+
+1. Build the JAR.
+2. Start a clean Paper 1.21.11 test server.
+3. Install EssentialsX 2.22.0.
+4. Place the built JAR in `plugins/`.
+5. Verify startup, database connection, `/essentialsxgui help`, and each changed GUI.
+
+## Add a GUI command
+
+1. Add or reuse a module key in `configuration.yml`.
+2. Add a command class extending `AbstractEssentialsCommand`.
+3. Register all EssentialsX aliases in the constructor.
+4. Implement module and permission checks.
+5. Return `false` if arguments are unsupported, so EssentialsX keeps normal handling.
+6. Open a configurable inventory and play the configured GUI sound.
+7. Add the inventory YAML under the default theme.
+8. Add theme enum/parser support if the inventory is new.
+
+Keep command interception in `AbstractEssentialsCommand.tryExecute`: the module must be enabled and the EssentialsX permission must match.
+
+## Add a configurable inventory
+
+1. Add a resource under `themes/<name>/`.
+2. Add or update its enum entry in `EXGInventory`.
+3. Define a configurable inventory model and parser support.
+4. Implement the Bukkit inventory class with fixed and dynamic item slots.
+5. Add pagination only when the data set can exceed one scheme page.
+6. Use `enabled`, `slot`, `material`, `displayName`, `lore`, and `extra.clickActions` consistently.
+
+📸 **Visual placeholder (Screenshot)**: Capture the new inventory in a local test server before submitting a theme or GUI change.
+
+## Add an optional hook
+
+1. Create a hook class in `base/src/main/java/.../hooks`.
+2. Detect optional classes or plugins without making the plugin dependent at startup.
+3. Register the hook in `HookManager`.
+4. Gate every code path behind the hook's support check.
+5. Add soft dependency information to `plugin.yml` only when appropriate.
+
+## Add an EssentialsX version module
+
+1. Confirm the exact EssentialsX API and behavior differences.
+2. Add a Gradle module and include it in `settings.gradle`.
+3. Implement the `EssentialsManager` interface.
+4. Update `EssentialsHook` to select the implementation by version.
+5. Keep reflection failures explicit in console output.
+6. Add runtime checks for the new module.
+
+## Pull request checklist
+
+- Documentation changes stay under `docs/content/docs/`.
+- Source changes remain scoped to the feature.
+- No secrets or credentials are added.
+- YAML keys match parser and resource definitions.
+- Permissions match `plugin.yml` or documented EssentialsX permissions.
+- The plugin builds successfully.
+- Startup and at least one player path are tested.

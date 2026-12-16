@@ -1,13 +1,49 @@
 ---
-title: Hello World
-description: Your first document
+title: "💠 EssentialsX-GUI"
+description: Graphical interfaces for EssentialsX features on Bukkit and Paper servers.
 ---
 
-Welcome to the docs! You can start writing documents in `/content/docs`.
+EssentialsX-GUI is an unofficial addon that replaces supported EssentialsX commands with inventory-based interfaces. It covers homes, kits, warps, economy actions, player information, punishments, list groups, and condensing items.
 
-## What is Next?
+If you have any questions, please check the [FAQ](/docs/guides/faq) or ask in the [Discord](https://discord.gg/fSzK79TAYf).
+
+<Callout type="info">
+EssentialsX-GUI requires EssentialsX. It does not replace EssentialsX or provide the underlying player data, permissions, homes, kits, warps, economy, or punishments.
+</Callout>
+
+## Choose a guide
 
 <Cards>
-  <Card title="Learn more about Next.js" href="https://nextjs.org/docs" />
-  <Card title="Learn more about Fumadocs" href="https://fumadocs.dev" />
+  <Card title="Server administrators" href="/docs/getting-started/installation">
+    Install the plugin, verify startup, and configure modules and storage.
+  </Card>
+  <Card title="Players" href="/docs/guides/player-guide">
+    Open and navigate homes, kits, warps, economy, and moderation GUIs.
+  </Card>
+  <Card title="Theme creators" href="/docs/customization/themes">
+    Customize inventory layouts, items, actions, and pagination.
+  </Card>
+  <Card title="Developers" href="/docs/developers/architecture">
+    Understand modules, lifecycle, hooks, and EssentialsX version isolation.
+  </Card>
 </Cards>
+
+## Supported workflows
+
+- Manage homes, kits, and warps through paginated inventories.
+- Preview and receive kits, edit kit contents, and give kits to players.
+- Use balance top, worth, sell, pay, and economy administration interfaces.
+- Display player details with `/whois`.
+- Ban, mute, kick, and jail players through confirmation and selection GUIs.
+- List players and groups and condense items.
+- And more! See the [Player Guide](/docs/guides/player-guide) for a complete list of supported commands.
+
+## Quick start
+
+1. Confirm that you have Java 21 and a supported EssentialsX installation.
+2. Put the plugin JAR in `plugins/`.
+3. Start or restart the server.
+4. Check the console for the EssentialsX compatibility and database status.
+5. Run `/essentialsxgui help`.
+
+Continue with [Prerequisites and compatibility](/docs/getting-started/prerequisites-and-compatibility).

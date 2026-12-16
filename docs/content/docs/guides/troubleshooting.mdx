@@ -1,0 +1,88 @@
+---
+title: "🩺 Troubleshooting"
+description: Diagnose common startup, command, configuration, theme, and database problems.
+---
+
+Start with the server console: EssentialsX-GUI logs compatibility, YAML validation, hook detection, and database connection information there.
+
+## Plugin does not enable
+
+1. Confirm Java 21 or newer is running the server.
+2. Confirm EssentialsX is installed and enabled before EssentialsX-GUI.
+3. Use EssentialsX 2.22.0 or newer.
+4. Check for database errors. If the configured MySQL/MariaDB connection fails, the plugin attempts SQLite; if that connection also fails, it disables itself.
+5. Review the first error in the console before changing configuration.
+6. Still stuck? Refer to the [Still stuck?](/docs/guides/troubleshooting#still-stuck) section.
+
+See [Prerequisites and compatibility](/docs/getting-started/prerequisites-and-compatibility) and [Storage](/docs/configuration/storage).
+
+## Command runs normally instead of opening a GUI
+
+Check all of the following:
+
+- The matching feature is enabled in `configuration.yml`.
+- The player has the corresponding EssentialsX permission.
+- The command is among the aliases intercepted by EssentialsX-GUI.
+- The command arguments are accepted by the GUI workflow. Unsupported arguments are left for EssentialsX to handle.
+- For the list GUI, Vault's permission API is available.
+
+See [Modules](/docs/configuration/modules) and [Commands and permissions](/docs/getting-started/commands-and-permissions).
+
+## Player cannot use an item shown in a GUI
+
+Display rules do not grant permissions. Check EssentialsX's permission for the command, kit, warp, or punishment action. For offline targets, EssentialsX may also require the relevant `.offline` permission.
+
+## Changes to YAML do not take effect
+
+Run `/essentialsxgui reload` with `essentialsxgui.command.essentialsxgui.reload`, then inspect the reported errors and console output.
+
+If a file's `fileVersion` differs from the built-in version, EssentialsX-GUI may rename the old file with a timestamp and create a fresh default. Compare the backup with the generated file before restoring custom settings; see [General configuration](/docs/configuration/general).
+
+## Theme fails validation or shows unexpected items
+
+Temporarily select `general.theme: "default"` and reload. Confirm the theme's `pluginVersion`, known inventory filenames, YAML structure, row count, scheme, placeholders, and click actions. Theme files are release-sensitive; see [Themes](/docs/customization/themes) and [Inventory configuration](/docs/customization/inventories).
+
+## MySQL/MariaDB fails or SQLite is used unexpectedly
+
+Verify database host, port, name, username, password, network access, and server availability. Check console details to confirm whether the plugin switched to SQLite. Avoid changing storage type until you have backed up existing data.
+
+## An optional integration is not detected
+
+Confirm the integration plugin is enabled and check EssentialsX-GUI's startup hook messages. Optional hooks do not prevent the core plugin from starting when absent.
+
+## "Selected theme is not compatible..." warning
+
+This warning appears when EssentialsX-GUI detects a theme that was built for a different plugin version. Either select the default theme or update the theme's `pluginVersion` and inventory files to match the current EssentialsX-GUI release.
+
+## "EssentialsX is not installed on the server" error
+
+This error occurs when EssentialsX-GUI cannot find EssentialsX on the server. Confirm that EssentialsX is installed and enabled before EssentialsX-GUI, and that the EssentialsX version is 2.22.0 or newer.
+
+## "Current version is not supported." error
+
+This error occurs when the current version of EssentialsX is not supported by the installed version of EssentialsX-GUI. Confirm that EssentialsX is 2.22.0 or newer, and that the EssentialsX-GUI version supports that EssentialsX release.
+
+## "Be careful, the version may be not fully supported or may cause issues" warning
+
+This warning appears when EssentialsX-GUI detects a server software version that is not officially supported. Confirm that the server software is compatible with EssentialsX and EssentialsX-GUI, and that you are using supported versions of both plugins.
+
+## "This server version is outdated and may not be fully supported by EssentialsX-GUI" warning
+
+This warning appears when EssentialsX-GUI detects a server software version that is outdated and may not be fully supported by the plugin. Consider updating the server software to a more recent version that is known to be compatible with EssentialsX and EssentialsX-GUI.
+
+## "Vault not found. Some features will not be available" warning
+
+This warning appears when EssentialsX-GUI detects that Vault is not installed on the server. Some features of EssentialsX-GUI rely on Vault for permission management. To resolve this, install Vault and ensure it is enabled before EssentialsX-GUI.
+Here the list of features that will not be available without Vault:
+- List groups and players in the list GUI.
+
+## Red console errors / Stack traces / "(...) ERROR]: Error occurred while (...) (Is it up to date?)"
+
+1. Be sure to check the first error in the console, as it may indicate the root cause of the issue.
+2. Check if the source of the error is EssentialsX-GUI or another plugin. Look for `fr.snipertvmc.essentiualsxgui` in the first lines.
+3. If the error is from EssentialsX-GUI, check the plugin version and ensure it is compatible with your server software and EssentialsX version.
+4. Still stuck? Refer to the [Still stuck?](/docs/guides/troubleshooting#still-stuck) section.
+
+## Still stuck?
+
+Use `/essentialsxgui debug` to generate debug information. Share relevant console errors and plugin versions when requesting help; redact player IPs, credentials, and other private data.
