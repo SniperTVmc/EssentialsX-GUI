@@ -4,11 +4,11 @@ export const appName = 'EssentialsX-GUI';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 
-// fill this with your actual GitHub info, for example:
+// Repository information used by documentation links.
 export const gitConfig = {
-  user: 'fuma-nama',
-  repo: 'fumadocs',
-  branch: 'main',
+  user: 'SniperTVmc',
+  repo: 'EssentialsX-GUI',
+  branch: 'Main',
 };
 
 const getImageUrl = createGetUrl(docsImageRoute);
