@@ -2,19 +2,13 @@ package fr.snipertvmc.essentialsxgui.commands.economy;
 
 import fr.snipertvmc.essentialsxgui.Main;
 import fr.snipertvmc.essentialsxgui.commands.AbstractEssentialsCommand;
-import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGEcoAction;
 import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGMessage;
-import fr.snipertvmc.essentialsxgui.inventories.economy.EcoAmountInventory;
-import fr.snipertvmc.essentialsxgui.inventories.economy.EcoPlayersInventory;
 import fr.snipertvmc.essentialsxgui.inventories.economy.PayAmountInventory;
 import fr.snipertvmc.essentialsxgui.inventories.economy.PayPlayersInventory;
-import fr.snipertvmc.essentialsxgui.inventories.whois.WhoisViewInventory;
 import fr.snipertvmc.essentialsxgui.utilities.MessagesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.TextUtils;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
-
-import java.util.Map;
 
 public class CommandPay extends AbstractEssentialsCommand {
 

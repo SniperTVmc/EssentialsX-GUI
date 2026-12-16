@@ -51,9 +51,9 @@ public class BanConfirmationInventory extends FastInv {
 				)), e -> {
 
 					if (durationSeconds > 0) {
-						player.performCommand("tempbanip " + targetIP + " " + banReason.getReason() + " " + durationSeconds);
+						player.performCommand("essentials:tempbanip " + targetIP + " " + banReason.getReason() + " " + durationSeconds);
 					} else {
-						player.performCommand("banip " + targetIP + " " + banReason.getReason());
+						player.performCommand("essentials:banip " + targetIP + " " + banReason.getReason());
 					}
 
 					SoundsUtils.playSound(player, EXGSound.GUI_CLICK);
@@ -71,9 +71,9 @@ public class BanConfirmationInventory extends FastInv {
 				)), e -> {
 
 					if (durationSeconds > 0) {
-						player.performCommand("tempban " + target.getName() + " " + durationSeconds  + " " + banReason.getReason());
+						player.performCommand("essentials:tempban " + target.getName() + " " + durationSeconds  + " " + banReason.getReason());
 					} else {
-						player.performCommand("ban " + target.getName() + " " + banReason.getReason());
+						player.performCommand("essentials:ban " + target.getName() + " " + banReason.getReason());
 					}
 
 					SoundsUtils.playSound(player, EXGSound.GUI_CLICK);

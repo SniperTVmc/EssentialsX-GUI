@@ -77,6 +77,11 @@ public class WarpsAdminViewInventory extends PaginatedFastInv {
 			addContent(warpItemStack, e -> {
 
 				if (warpItem.getExtra().isCorrectClick(e.getClick(), "teleportWarp")) {
+					if (!player.hasPermission("essentials.warp.others")) {
+						TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.NO_PERMISSION, null));
+						SoundsUtils.playSound(player, EXGSound.ACTION_FAILURE);
+						return;
+					}
 					new WarpPlayerTeleportInventory(player, warp).open(player);
 
 				} else if (warpItem.getExtra().isCorrectClick(e.getClick(), "editWarp")) {
@@ -183,10 +188,11 @@ public class WarpsAdminViewInventory extends PaginatedFastInv {
 
 			String finalWarpName = instantCreationDefaultWarpName
 					.replace("%number%", String.valueOf(warpNumber))
-					.replace(" ", "_");
+					.replace(" ", "_")
+					.replace("-", "_");
 
 			try {
-				Main.getInstance().getEssentialsManager().createWarpWithPlayer(player, finalWarpName);
+				player.performCommand("essentials:setwarp " + finalWarpName);
 				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.WARP_CREATED, Map.of("warpName", finalWarpName)));
 				new WarpsAdminViewInventory(player, null, null).open(player);
 				SoundsUtils.playSound(player, EXGSound.ACTION_SUCCESS);
@@ -238,7 +244,7 @@ public class WarpsAdminViewInventory extends PaginatedFastInv {
 					}
 
 					try {
-						Main.getInstance().getEssentialsManager().createWarpWithPlayer(player, warpName.replace(" ", "_"));
+						player.performCommand("essentials:setwarp " + warpName);
 						TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.WARP_CREATED, Map.of("warpName", warpName)));
 						new WarpsAdminViewInventory(player, null, null).open(player);
 						SoundsUtils.playSound(player, EXGSound.ACTION_SUCCESS);

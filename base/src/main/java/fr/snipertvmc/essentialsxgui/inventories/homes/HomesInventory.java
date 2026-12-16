@@ -119,14 +119,8 @@ public class HomesInventory extends PaginatedFastInv {
 							"bedHomeWorldDisplayName", getBedHomeWorldDisplayName(player))
 					), e -> {
 
-				if (player.hasPermission("essentials.home.bed")) {
-					e.getWhoClicked().closeInventory();
-					player.performCommand("essentials:home bed");
-					return;
-				}
-
-				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.NO_PERMISSION));
-				SoundsUtils.playSound(player, EXGSound.ACTION_FAILURE);
+				e.getWhoClicked().closeInventory();
+				player.performCommand("essentials:home bed");
 			});
 		}
 	}
@@ -198,7 +192,8 @@ public class HomesInventory extends PaginatedFastInv {
 
 			String finalHomeName = instantCreationDefaultHomeName
 					.replace("%number%", String.valueOf(homeNumber))
-					.replace(" ", "_");
+					.replace(" ", "_")
+					.replace("-", "_");
 
 			Main.getInstance().getEssentials().getUser(player).setHome(finalHomeName, player.getLocation());
 			TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.HOME_CREATED, Map.of("homeName", finalHomeName)));
@@ -252,7 +247,7 @@ public class HomesInventory extends PaginatedFastInv {
 						return;
 					}
 
-					Main.getInstance().getEssentials().getUser(player).setHome(homeName, player.getLocation());
+					player.performCommand("essentials:sethome " + homeName);
 					TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.HOME_CREATED, Map.of("homeName", result.getLeft())));
 					new HomesInventory(player, null, null).open(player);
 					SoundsUtils.playSound(player, EXGSound.ACTION_SUCCESS);

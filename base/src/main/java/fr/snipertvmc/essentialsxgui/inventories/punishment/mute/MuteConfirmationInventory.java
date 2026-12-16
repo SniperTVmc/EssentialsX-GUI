@@ -49,9 +49,9 @@ public class MuteConfirmationInventory extends FastInv {
 			)), e -> {
 
 				if (durationSeconds > 0) {
-					player.performCommand("mute " + target.getName() + " " + durationSeconds + " " + muteReason.getReason());
+					player.performCommand("essentials:mute " + target.getName() + " " + durationSeconds + " " + muteReason.getReason());
 				} else {
-					player.performCommand("mute " + target.getName() + " " + muteReason.getReason());
+					player.performCommand("essentials:mute " + target.getName() + " " + muteReason.getReason());
 				}
 
 				SoundsUtils.playSound(player, EXGSound.GUI_CLICK);

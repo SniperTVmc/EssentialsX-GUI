@@ -86,7 +86,7 @@ public class PayPlayersInventory extends PaginatedFastInv {
 									: MessagesUtils.getString(EXGMessage.NO))
 					), e -> {
 
-				player.performCommand("paytoggle");
+				player.performCommand("essentials:paytoggle");
 				new PayPlayersInventory(player).open(player);
 				SoundsUtils.playSound(player, EXGSound.ACTION_SUCCESS);
 			});

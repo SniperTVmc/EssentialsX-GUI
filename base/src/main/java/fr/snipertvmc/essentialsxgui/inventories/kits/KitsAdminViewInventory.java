@@ -77,6 +77,11 @@ public class KitsAdminViewInventory extends PaginatedFastInv {
 			addContent(kitItemStack, e -> {
 
 				if (kitItem.getExtra().isCorrectClick(e.getClick(), "giveKit")) {
+					if (!player.hasPermission("essentials.kit.others")) {
+						TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.NO_PERMISSION, null));
+						SoundsUtils.playSound(player, EXGSound.ACTION_FAILURE);
+						return;
+					}
 					new KitPlayerGiveInventory(player, kit).open(player);
 
 				} else if (kitItem.getExtra().isCorrectClick(e.getClick(), "editKit")) {
@@ -182,11 +187,12 @@ public class KitsAdminViewInventory extends PaginatedFastInv {
 
 			String finalKitName = instantCreationDefaultKitName
 					.replace("%number%", String.valueOf(kitNumber))
-					.replace(" ", "_");
+					.replace(" ", "_")
+					.replace("-", "_");
 
 			long delay = Main.getInstance().getConfiguration().getInstantCreationDefaultKitDelay();
 
-			player.performCommand("createkit " +  finalKitName + " " + delay);
+			player.performCommand("essentials:createkit " +  finalKitName + " " + delay);
 			TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.KIT_CREATED, Map.of("kitName", finalKitName, "kitDelay", String.valueOf(delay))));
 			new KitsAdminViewInventory(player, null, null).open(player);
 			SoundsUtils.playSound(player, EXGSound.ACTION_SUCCESS);
@@ -261,7 +267,7 @@ public class KitsAdminViewInventory extends PaginatedFastInv {
 
 					long delay = Long.parseLong(result.getLeft());
 
-					player.performCommand("createkit " +  kitName.replace(" ", "_") + " " + delay);
+					player.performCommand("essentials:createkit " +  kitName.replace(" ", "_") + " " + delay);
 					TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.KIT_CREATED, Map.of("kitName", kitName, "kitDelay", String.valueOf(delay))));
 					new KitsAdminViewInventory(player, null, null).open(player);
 					SoundsUtils.playSound(player, EXGSound.ACTION_SUCCESS);

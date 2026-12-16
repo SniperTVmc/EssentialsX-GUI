@@ -35,10 +35,10 @@ public enum EXGEcoAction {
 
 	public String getCommand(String targetName, double amount) {
 		return switch (this) {
-			case GIVE -> "eco give " + targetName + " " + amount;
-			case TAKE -> "eco take " + targetName + " " + amount;
-			case SET -> "eco set " + targetName + " " + amount;
-			case RESET -> "eco set " + targetName + " 0";
+			case GIVE -> "essentials:eco give " + targetName + " " + amount;
+			case TAKE -> "essentials:eco take " + targetName + " " + amount;
+			case SET -> "essentials:eco set " + targetName + " " + amount;
+			case RESET -> "essentials:eco set " + targetName + " 0";
 		};
 	}
 

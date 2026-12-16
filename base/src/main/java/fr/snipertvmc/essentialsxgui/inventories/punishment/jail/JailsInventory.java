@@ -170,10 +170,11 @@ public class JailsInventory extends PaginatedFastInv {
 
 			String finalJailName = instantCreationDefaultJailName
 					.replace("%number%", String.valueOf(jailNumber))
-					.replace(" ", "_");
+					.replace(" ", "_")
+					.replace("-", "_");
 
 			try {
-				Main.getInstance().getEssentialsManager().createJailWithPlayer(player, finalJailName);
+				player.performCommand("essentials:setjail " + finalJailName);
 				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.JAIL_CREATED, Map.of("jailName", finalJailName)));
 				new JailsInventory(player, null, null).open(player);
 				SoundsUtils.playSound(player, EXGSound.ACTION_SUCCESS);
@@ -225,7 +226,7 @@ public class JailsInventory extends PaginatedFastInv {
 					}
 
 					try {
-						Main.getInstance().getEssentialsManager().createJailWithPlayer(player, jailName.replace(" ", "_"));
+						player.performCommand("essentials:setjail " + jailName);
 						TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.JAIL_CREATED, Map.of("jailName", jailName)));
 						new JailsInventory(player, null, null).open(player);
 						SoundsUtils.playSound(player, EXGSound.ACTION_SUCCESS);

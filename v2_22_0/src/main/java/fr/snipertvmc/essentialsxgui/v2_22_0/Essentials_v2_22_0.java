@@ -103,29 +103,17 @@ public class Essentials_v2_22_0 implements EssentialsManager {
 	// -------------------------------------------------- //
 
 
-	public void createWarpWithPlayer(Player player, String warpName) throws Exception {
-		essentials.getWarps().setWarp(warpName, player.getLocation());
-	}
-
-
-	// -------------------------------------------------- //
-
-
-	public void createJailWithPlayer(Player player, String jailName) throws Exception {
-		essentials.getJails().setJail(jailName, player.getLocation());
-	}
-
-
-	// -------------------------------------------------- //
-
-
 	public List<ItemStack> sellItems(Player player, List<ItemStack> items) throws Exception {
 		BigDecimal totalWorth = BigDecimal.ZERO;
 		final User user = essentials.getUser(player);
-		final String commandLabel = "sell";
 
 		if (!user.isAuthorized("essentials.sell.bulk")) {
 			throw new TranslatableException("sellBulkPermission");
+		}
+
+		boolean hasValidItems = items.stream().anyMatch(item -> item != null && item.getType() != Material.AIR && item.getAmount() > 0);
+		if (hasValidItems) {
+			chargeCommandCost(user, "sell");
 		}
 
 		int count = 0;
@@ -179,7 +167,7 @@ public class Essentials_v2_22_0 implements EssentialsManager {
 				}
 			}
 			if (!names.isEmpty()) {
-				essentials.showError(user.getSource(), new TranslatableException("cannotSellTheseNamedItems", String.join(org.bukkit.ChatColor.RESET + ", ", names)), commandLabel);
+				essentials.showError(user.getSource(), new TranslatableException("cannotSellTheseNamedItems", String.join(org.bukkit.ChatColor.RESET + ", ", names)), "sell");
 			}
 		}
 
@@ -235,9 +223,23 @@ public class Essentials_v2_22_0 implements EssentialsManager {
 	public boolean condenseItems(Player player, List<ItemStack> items) {
 		final User user = essentials.getUser(player);
 		try {
+			chargeCommandCost(user, "condense");
 			return condenseUtils.condenseItems(user, items, true);
 		} catch (Exception e) {
 			return false;
+		}
+	}
+
+
+	// -------------------------------------------------- //
+
+
+	private void chargeCommandCost(User user, String commandName) throws Exception {
+		BigDecimal cost = essentials.getSettings().getCommandCost(commandName.toLowerCase(Locale.ENGLISH));
+		if (cost != null && cost.compareTo(BigDecimal.ZERO) > 0) {
+			Trade trade = new Trade(cost, essentials);
+			trade.isAffordableFor(user);
+			trade.charge(user);
 		}
 	}
 
