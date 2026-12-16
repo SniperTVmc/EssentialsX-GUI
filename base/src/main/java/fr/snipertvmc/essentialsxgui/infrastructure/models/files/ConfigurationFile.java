@@ -1,49 +1,64 @@
 package fr.snipertvmc.essentialsxgui.infrastructure.models.files;
 
 import com.cryptomorin.xseries.XMaterial;
+import fr.snipertvmc.essentialsxgui.Main;
 import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGEntryType;
+import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGLang;
 import fr.snipertvmc.essentialsxgui.libraries.exglib.Pair;
 import fr.snipertvmc.essentialsxgui.utilities.ConsoleLogger;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
 
+import java.io.File;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ConfigurationFile {
-
-
-	// -------------------------------------------------- //
-
-
-	private final YamlConfiguration yamlConfiguration;
+public class ConfigurationFile extends BaseFile {
 
 
 	// -------------------------------------------------- //
 
 
 	public ConfigurationFile(YamlConfiguration yamlConfiguration) {
-		this.yamlConfiguration = yamlConfiguration;
+		super(yamlConfiguration, "configuration.yml");
 	}
 
 
 	// -------------------------------------------------- //
 
 
-	public String getConfigVersion() {
-		return yamlConfiguration.getString("general.configVersion", "Config version not found");
-	}
-
 	public boolean isDetailedLoading() {
-		return yamlConfiguration.getBoolean("general.detailedLoading", true);
+		return getYamlConfiguration().getBoolean("general.detailedLoading", true);
 	}
 
 	public boolean checkForUpdates() {
-		return yamlConfiguration.getBoolean("general.checkForUpdates", true);
+		return getYamlConfiguration().getBoolean("general.checkForUpdates", true);
+	}
+
+	public EXGLang getLang() {
+		String langString = getYamlConfiguration().getString("general.lang", EXGLang.ENGLISH.getKey());
+		return EXGLang.getByKey(langString.toLowerCase());
+	}
+
+	public boolean isThemeValid() {
+		String theme = getYamlConfiguration().getString("general.theme");
+		File themeDirectory = new File(Main.getInstance().getDataFolder(), "themes/" + theme);
+		String themePath = "themes/" + theme + "/theme.yml";
+		boolean existsAsResource = Main.getInstance().getResource(themePath) != null;
+		return (themeDirectory.exists() && themeDirectory.isDirectory()) || existsAsResource;
+	}
+
+	public String getTheme() {
+		String theme = getYamlConfiguration().getString("general.theme");
+		if (!isThemeValid()) {
+			return "default";
+		}
+		return theme;
 	}
 
 	public ZoneId getDateTimezone() {
-		String zoneIdString = yamlConfiguration.getString("general.timezone", ZoneId.systemDefault().toString());
+		String zoneIdString = getYamlConfiguration().getString("general.timezone", ZoneId.systemDefault().toString());
 		try {
 			return ZoneId.of(zoneIdString);
 
@@ -53,37 +68,66 @@ public class ConfigurationFile {
 		}
 	}
 
+	public boolean isOnlinePlayersOnly() {
+		return getYamlConfiguration().getBoolean("general.onlinePlayersOnly", false);
+	}
+
+	public boolean useSkinsRestorerForPlayerHeads() {
+		return getYamlConfiguration().getBoolean("general.useSkinsRestorerForPlayerHeads", false);
+	}
+
 
 	// -------------------------------------------------- //
 
 
 	public boolean isHomesModuleEnabled() {
-		return yamlConfiguration.getBoolean("homes.enabled", false);
+		return getYamlConfiguration().getBoolean("homes.enabled", false);
 	}
 
 	public boolean isKitsModuleEnabled() {
-		return yamlConfiguration.getBoolean("kits.enabled", false);
+		return getYamlConfiguration().getBoolean("kits.enabled", false);
 	}
 
 	public boolean isWarpsModuleEnabled() {
-		return yamlConfiguration.getBoolean("warps.enabled", false);
+		return getYamlConfiguration().getBoolean("warps.enabled", false);
 	}
 
 	public boolean isWhoisModuleEnabled() {
-		return yamlConfiguration.getBoolean("whois.enabled", false);
+		return getYamlConfiguration().getBoolean("whois.enabled", false);
 	}
 
 	public boolean isEconomyBalanceTopModuleEnabled() {
-		return yamlConfiguration.getBoolean("economy.balanceTop.enabled", false);
+		return getYamlConfiguration().getBoolean("economy.balanceTop.enabled", false);
 	}
 	public boolean isEconomyWorthModuleEnabled() {
-		return yamlConfiguration.getBoolean("economy.worth.enabled", false);
+		return getYamlConfiguration().getBoolean("economy.worth.enabled", false);
 	}
 	public boolean isEconomyEcoModuleEnabled() {
-		return yamlConfiguration.getBoolean("economy.eco.enabled", false);
+		return getYamlConfiguration().getBoolean("economy.eco.enabled", false);
+	}
+	public boolean isEconomyPayModuleEnabled() {
+		return getYamlConfiguration().getBoolean("economy.pay.enabled", false);
 	}
 	public boolean isEconomySellModuleEnabled() {
-		return yamlConfiguration.getBoolean("economy.sell.enabled", false);
+		return getYamlConfiguration().getBoolean("economy.sell.enabled", false);
+	}
+	public boolean isPunishmentKickModuleEnabled() {
+		return getYamlConfiguration().getBoolean("punishment.kick.enabled", false);
+	}
+	public boolean isPunishmentBanModuleEnabled() {
+		return getYamlConfiguration().getBoolean("punishment.ban.enabled", false);
+	}
+	public boolean isPunishmentMuteModuleEnabled() {
+		return getYamlConfiguration().getBoolean("punishment.mute.enabled", false);
+	}
+	public boolean isPunishmentJailModuleEnabled() {
+		return getYamlConfiguration().getBoolean("punishment.jail.enabled", false);
+	}
+	public boolean isOthersCondenseModuleEnabled() {
+		return getYamlConfiguration().getBoolean("others.condense.enabled", false);
+	}
+	public boolean isOthersListModuleEnabled() {
+		return getYamlConfiguration().getBoolean("others.list.enabled", false);
 	}
 
 
@@ -91,29 +135,40 @@ public class ConfigurationFile {
 
 
 	public EXGEntryType getEntryType(String module, String entry) {
-		String typeString = yamlConfiguration.getString(module + "." + entry, "CHAT");
+		String typeString = getYamlConfiguration().getString(module + "." + entry, "CHAT");
 		try {
-			return EXGEntryType.valueOf(typeString);
+			EXGEntryType entryType = EXGEntryType.valueOf(typeString);
+			if (entryType == EXGEntryType.DIALOG) {
+				try {
+					Class.forName("io.papermc.paper.dialog.Dialog");
+				} catch (ClassNotFoundException e) {
+					ConsoleLogger.warn("Using 'CHAT' entry type instead of 'DIALOG'. This server does not support dialogs.");
+					ConsoleLogger.warn("Please update your server or change the entry type to a supported one in the configuration file.");
+					return EXGEntryType.CHAT;
+				}
+			}
+			return entryType;
+
 		} catch (IllegalArgumentException exception) {
 			ConsoleLogger.warn("The entry type '" + typeString + "' is not valid for the entry '" + entry + "' in the module '" + module + "'. Using the default type 'CHAT' instead.");
 			return EXGEntryType.CHAT;
 		}
 	}
 
-	public List<Pair<XMaterial, Byte>> getMaterialsList(String path) {
+	public List<Pair<XMaterial, Integer>> getMaterialsList(String path) {
 
-		List<String> materialsStringList = yamlConfiguration.getStringList(path);
-		List<Pair<XMaterial, Byte>> materialsList = new ArrayList<>();
+		List<String> materialsStringList = getYamlConfiguration().getStringList(path);
+		List<Pair<XMaterial, Integer>> materialsList = new ArrayList<>();
 
 		for (String materialString : materialsStringList) {
 			String[] parts = materialString.split(":");
 			String materialName = parts[0];
-			byte dataValue = 0;
+			int dataValue = 0;
 			if (parts.length > 1) {
 				try {
-					dataValue = Byte.parseByte(parts[1]);
+					dataValue = Integer.parseInt(parts[1]);
 				} catch (NumberFormatException exception) {
-					ConsoleLogger.warn("The data value '" + parts[1] + "' is not a valid byte for the material '" + materialName + "' in the path '" + path + "'. Using the default data value '0' instead.");
+					ConsoleLogger.warn("The data value '" + parts[1] + "' is not a valid integer for the material '" + materialName + "' in the path '" + path + "'. Using the default data value '0' instead.");
 				}
 			}
 			if (XMaterial.matchXMaterial(materialName).isPresent()) {
@@ -131,7 +186,7 @@ public class ConfigurationFile {
 
 	public String getCharacterList(String path) {
 		if (path == null) return null;
-		return yamlConfiguration.getString(path, "regex:^[a-zA-Z0-9_ ]+$");
+		return getYamlConfiguration().getString(path, "regex:^[a-zA-Z0-9_ ]+$");
 	}
 
 
@@ -139,41 +194,49 @@ public class ConfigurationFile {
 
 
 	public int getMinNameLength() {
-		return yamlConfiguration.getInt("general.minNameLength", 3);
+		return getYamlConfiguration().getInt("general.minNameLength", 3);
 	}
 
 	public int getMaxNameLength() {
-		return yamlConfiguration.getInt("general.maxNameLength", 32);
+		return getYamlConfiguration().getInt("general.maxNameLength", 32);
 	}
 
 	public boolean mustOpenKitAdminViewByDefault() {
-		return yamlConfiguration.getBoolean("general.openKitAdminViewByDefault", false);
+		return getYamlConfiguration().getBoolean("kits.openKitAdminViewByDefault", false);
 	}
 
 	public boolean mustOpenWarpAdminViewByDefault() {
-		return yamlConfiguration.getBoolean("general.openWarpAdminViewByDefault", false);
+		return getYamlConfiguration().getBoolean("warps.openWarpAdminViewByDefault", false);
 	}
 
 
 	public int getDelayForTypingInChat() {
-		return yamlConfiguration.getInt("general.delayForTypingInChat", 10);
+		return getYamlConfiguration().getInt("general.delayForTypingInChat", 10);
 	}
 
 	public boolean skipDataEntryProcess() {
-		return yamlConfiguration.getBoolean("general.skipDataEntryProcess", false);
+		return getYamlConfiguration().getBoolean("general.skipDataEntryProcess", false);
 	}
 
 	public String getInstantCreationDefaultHomeName() {
-		return yamlConfiguration.getString("general.instantCreationDefaultValues.home_name", "home_%number%");
+		return getYamlConfiguration().getString("general.instantCreationDefaultValues.homeName", "home_%number%");
 	}
 	public String getInstantCreationDefaultKitName() {
-		return yamlConfiguration.getString("general.instantCreationDefaultValues.kit_name", "kit_%number%");
+		return getYamlConfiguration().getString("general.instantCreationDefaultValues.kitName", "kit_%number%");
 	}
 	public long getInstantCreationDefaultKitDelay() {
-		return yamlConfiguration.getLong("general.instantCreationDefaultValues.kit_delay", 3600L);
+		return getYamlConfiguration().getLong("general.instantCreationDefaultValues.kitDelay", 3600L);
 	}
 	public String getInstantCreationDefaultWarpName() {
-		return yamlConfiguration.getString("general.instantCreationDefaultValues.warp_name", "warp_%number%");
+		return getYamlConfiguration().getString("general.instantCreationDefaultValues.warpName", "warp_%number%");
+	}
+	public String getInstantCreationDefaultJailName() {
+		return getYamlConfiguration().getString("general.instantCreationDefaultValues.jailName", "jail_%number%");
+	}
+
+
+	public int getDialogButtonsWidth() {
+		return getYamlConfiguration().getInt("general.dialogButtonsWidth", 150);
 	}
 
 
@@ -181,7 +244,71 @@ public class ConfigurationFile {
 
 
 	public int getBalanceTopUpdateInterval() {
-		return yamlConfiguration.getInt("economy.balanceTop.updateInterval", 60);
+		return getYamlConfiguration().getInt("economy.balanceTop.updateInterval", 60);
+	}
+
+
+	public boolean canSeeKit(Player player, String kitName) {
+		return canSeeElement(player, kitName, "kits.kitsVisibleWithoutPermission", "essentials.kits." + kitName);
+	}
+	public boolean canSeeWarp(Player player, String warpName) {
+		return canSeeElement(player, warpName, "warps.warpsVisibleWithoutPermission", "essentials.warps." + warpName);
+	}
+
+	private boolean canSeeElement(Player player, String elementName, String configPath, String permission) {
+		Object visibleWithoutPermission = getYamlConfiguration().get(configPath);
+		if (visibleWithoutPermission instanceof List<?> list) return list.contains(elementName) || player.hasPermission(permission);
+		if (visibleWithoutPermission instanceof String str) return str.equals("ALL") || player.hasPermission(permission);
+		return true;
+	}
+
+
+	public boolean hasCustomKitsOrder() {
+		return getYamlConfiguration().get("kits.customKitsOrder") instanceof List<?>;
+	}
+	public List<String> getCustomKitsOrder() {
+		return getYamlConfiguration().getStringList("kits.customKitsOrder");
+	}
+
+
+	public boolean hasCustomWarpsOrder() {
+		return getYamlConfiguration().get("warps.customWarpsOrder") instanceof List<?>;
+	}
+	public List<String> getCustomWarpsOrder() {
+		return getYamlConfiguration().getStringList("warps.customWarpsOrder");
+	}
+
+
+	public boolean hasCustomJailsOrder() {
+		return getYamlConfiguration().get("punishment.jail.customJailsOrder") instanceof List<?>;
+	}
+	public List<String> getCustomJailsOrder() {
+		return getYamlConfiguration().getStringList("punishment.jail.customJailsOrder");
+	}
+
+
+	public Pair<XMaterial, Integer> getDefaultHomeIcon() {
+		return getDefaultIcon("homes.defaultHomeIcon", XMaterial.GRASS_BLOCK);
+	}
+
+	public Pair<XMaterial, Integer> getDefaultKitIcon() {
+		return getDefaultIcon("kits.defaultKitIcon", XMaterial.CHEST);
+	}
+
+	public Pair<XMaterial, Integer> getDefaultWarpIcon() {
+		return getDefaultIcon("warps.defaultWarpIcon", XMaterial.END_PORTAL_FRAME);
+	}
+
+	public Pair<XMaterial, Integer> getDefaultJailIcon() {
+		return getDefaultIcon("punishment.jail.defaultJailIcon", XMaterial.IRON_BARS);
+	}
+
+	private Pair<XMaterial, Integer> getDefaultIcon(String path, XMaterial fallback) {
+		String materialString = getYamlConfiguration().getString(path + ".material", fallback.name());
+		int data = getYamlConfiguration().getInt(path + ".data", 0);
+		return XMaterial.matchXMaterial(materialString)
+				.map(material -> Pair.of(material, data))
+				.orElseGet(() -> Pair.of(fallback, 0));
 	}
 
 
@@ -189,11 +316,11 @@ public class ConfigurationFile {
 
 
 	public boolean areSoundsEnabled() {
-		return yamlConfiguration.getBoolean("sounds.enabled", true);
+		return getYamlConfiguration().getBoolean("sounds.enabled", true);
 	}
 
 	public String getSound(String path) {
-		return yamlConfiguration.getString("sounds." + path, null);
+		return getYamlConfiguration().getString("sounds." + path, null);
 	}
 
 
@@ -201,44 +328,44 @@ public class ConfigurationFile {
 
 
 	public String getStorageType() {
-		return yamlConfiguration.getString("storage.type", "SQLite");
+		return getYamlConfiguration().getString("storage.type", "SQLite");
 	}
 
 	public String getStorageHost() {
-		return yamlConfiguration.getString("storage.mysql.host", "Host not found");
+		return getYamlConfiguration().getString("storage.mysql.host", "Host not found");
 	}
 	public String getStoragePort() {
-		return yamlConfiguration.getString("storage.mysql.port", "Port not found");
+		return getYamlConfiguration().getString("storage.mysql.port", "Port not found");
 	}
 	public String getStorageDatabase() {
-		return yamlConfiguration.getString("storage.mysql.database", "Database not found");
+		return getYamlConfiguration().getString("storage.mysql.database", "Database not found");
 	}
 	public String getStorageUsername() {
-		return yamlConfiguration.getString("storage.mysql.username", "Username not found");
+		return getYamlConfiguration().getString("storage.mysql.username", "Username not found");
 	}
 	public String getStoragePassword() {
-		return yamlConfiguration.getString("storage.mysql.password", "Password not found");
+		return getYamlConfiguration().getString("storage.mysql.password", "Password not found");
 	}
 	public String getStorageSettings() {
-		return yamlConfiguration.getString("storage.mysql.settings", "Settings not found");
+		return getYamlConfiguration().getString("storage.mysql.settings", "Settings not found");
 	}
 	public long getStorageMaximumPoolSize() {
-		return yamlConfiguration.getLong("storage.mysql.connectionPool.maximumPoolSize", 10L);
+		return getYamlConfiguration().getLong("storage.mysql.connectionPool.maximumPoolSize", 10L);
 	}
 	public long getStorageMinimumIdle() {
-		return yamlConfiguration.getLong("storage.mysql.connectionPool.minimumIdle", 10L);
+		return getYamlConfiguration().getLong("storage.mysql.connectionPool.minimumIdle", 10L);
 	}
 	public long getStorageMaxLifetime() {
-		return yamlConfiguration.getLong("storage.mysql.connectionPool.maxLifetime", 1800000L);
+		return getYamlConfiguration().getLong("storage.mysql.connectionPool.maxLifetime", 1800000L);
 	}
 	public long getStorageKeepaliveTime() {
-		return yamlConfiguration.getLong("storage.mysql.connectionPool.keepaliveTime", 0L);
+		return getYamlConfiguration().getLong("storage.mysql.connectionPool.keepaliveTime", 0L);
 	}
 	public long getStorageConnectionTimeout() {
-		return yamlConfiguration.getLong("storage.mysql.connectionPool.connectionTimeout", 5000L);
+		return getYamlConfiguration().getLong("storage.mysql.connectionPool.connectionTimeout", 5000L);
 	}
 	public String getStorageTablePrefix() {
-		return yamlConfiguration.getString("storage.mysql.tablePrefix", "exg_");
+		return getYamlConfiguration().getString("storage.mysql.tablePrefix", "exg_");
 	}
 
 

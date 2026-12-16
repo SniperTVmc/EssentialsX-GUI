@@ -1,14 +1,11 @@
 package fr.snipertvmc.essentialsxgui.inventories.kits;
 
 import fr.snipertvmc.essentialsxgui.Main;
-import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGEntryType;
-import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGMessage;
-import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGPermission;
-import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGSound;
+import fr.snipertvmc.essentialsxgui.infrastructure.enums.*;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.EXGEntrySettings;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.EXGKit;
-import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.kits.EXGKitsPlayerViewInventoryConfig;
-import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.structure.EXGItemConfig;
+import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.kits.ConfigurableKitsPlayerViewInventory;
+import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.structure.items.ConfigurableItem;
 import fr.snipertvmc.essentialsxgui.libraries.fastinv.PaginatedFastInv;
 import fr.snipertvmc.essentialsxgui.utilities.InventoriesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.MessagesUtils;
@@ -30,7 +27,7 @@ public class KitsPlayerViewInventory extends PaginatedFastInv {
 	// -------------------------------------------------- //
 
 
-	private final EXGKitsPlayerViewInventoryConfig config = Main.getInstance().getInventoriesManager().getKitsPlayerViewInventoryConfig().copy();
+	private final ConfigurableKitsPlayerViewInventory config = (ConfigurableKitsPlayerViewInventory) Main.getInstance().getInventory(EXGInventory.KITS_PLAYER_VIEW);
 
 
 	// -------------------------------------------------- //
@@ -38,16 +35,15 @@ public class KitsPlayerViewInventory extends PaginatedFastInv {
 
 	public KitsPlayerViewInventory(Player player, String kitSearch, Set<EXGKit> definedKits) {
 		super(
-				Main.getInstance().getInventoriesManager().getKitsPlayerViewInventoryConfig().getRows() * 9,
-				Main.getInstance().getInventoriesManager().getKitsPlayerViewInventoryConfig().getEXGTitle()
-						.duplicate()
-						.updateVariables(
-								Map.of("player", player.getName()))
-						.getTitle(player)
+				Main.getInstance().getInventory(EXGInventory.KITS_PLAYER_VIEW).getRows() * 9,
+				Main.getInstance().getInventory(EXGInventory.KITS_PLAYER_VIEW).getTitle()
+						.build(player, Map.of(
+								"player", player.getName()))
 		);
 
 
-		InventoriesUtils.initializeInventoryWithClose(player, config, this, config.getCloseItem());
+		InventoriesUtils.insertBorderItems(player, config, this);
+		InventoriesUtils.insertCloseItem(player, config.getCloseItem(), this);
 		InventoriesUtils.initializePaginatedInventory(player, config, this, config.getInventoryScheme());
 
 
@@ -57,7 +53,7 @@ public class KitsPlayerViewInventory extends PaginatedFastInv {
 
 				Main.getInstance().getEXGServer().getKits()
 						.stream()
-						.filter(kit -> player.hasPermission("essentials.kits." + kit.getName()))
+						.filter(kit -> Main.getInstance().getConfiguration().canSeeKit(player, kit.getName()))
 						.sorted(Comparator.comparing(EXGKit::getName))
 						.collect(Collectors.toCollection(LinkedHashSet::new));
 
@@ -66,8 +62,8 @@ public class KitsPlayerViewInventory extends PaginatedFastInv {
 		defineSwitchToAdminModeItem(player);
 		defineSearchKitItem(player, kitSearch, kits);
 
-		if (config.getKitItem().hasUpdateItemInterval()) {
-			startRefreshTask(config.getKitItem().getUpdateItemInterval() * 20L);
+		if (config.getKitItem().getExtra().hasUpdateItemInterval()) {
+			startRefreshTask(config.getKitItem().getExtra().getUpdateItemInterval() * 20L);
 		}
 	}
 
@@ -77,9 +73,18 @@ public class KitsPlayerViewInventory extends PaginatedFastInv {
 
 	private void defineKitsItems(Player player, String kitSearch, Set<EXGKit> kits) {
 
-		for (EXGKit kit : kits) {
+		List<EXGKit> sortedKits = new ArrayList<>(kits);
+		if (Main.getInstance().getConfiguration().hasCustomKitsOrder()) {
+			List<String> customKitsOrder = Main.getInstance().getConfiguration().getCustomKitsOrder();
+			sortedKits.sort(Comparator.comparingInt(kit -> {
+				int index = customKitsOrder.indexOf(kit.getName());
+				return index != -1 ? index : Integer.MAX_VALUE;
+			}));
+		}
 
-			AtomicReference<EXGItemConfig> atomicKitItemConfig = new AtomicReference<>(config.getKitItem());
+		for (EXGKit kit : sortedKits) {
+
+			AtomicReference<ConfigurableItem> atomicKitItem = new AtomicReference<>(config.getKitItem());
 
 			Supplier<ItemStack> supplierKitItem = () -> {
 
@@ -94,21 +99,23 @@ public class KitsPlayerViewInventory extends PaginatedFastInv {
 					}
 				}
 
-				atomicKitItemConfig.set(config.getKitItem().duplicate().updateVariables(Map.of(
-						"kitDelay", kitDelay
-				)));
-				return InventoriesUtils.getKitItemStack(atomicKitItemConfig.get(), kit, player);
+				ConfigurableItem kitItem = config.getKitItem().get().addVariable("kitDelay", kitDelay);
+				if (!player.hasPermission("essentials.kits." + kit.getName())) {
+					kitItem.setLore(List.of(MessagesUtils.getString(EXGMessage.NO_KIT_ACCESS)));
+				}
+				atomicKitItem.set(kitItem);
+				return InventoriesUtils.getCustomItemStack(atomicKitItem.get(), kit, "kit", player);
 			};
 
-			EXGItemConfig kitItemConfig = atomicKitItemConfig.get();
+			ConfigurableItem kitItem = atomicKitItem.get();
 
 			addDynamicContent(supplierKitItem, e -> {
 
-				if (kitItemConfig.isCorrectClick(e.getClick(), "receiveKit")) {
+				if (kitItem.getExtra().isCorrectClick(e.getClick(), "receiveKit")) {
 					player.performCommand("essentials:kit " + kit.getName());
 					SoundsUtils.playSound(player, EXGSound.GUI_CLICK);
 
-				} else if (kitItemConfig.isCorrectClick(e.getClick(), "previewKit")) {
+				} else if (kitItem.getExtra().isCorrectClick(e.getClick(), "previewKit")) {
 					new KitPreviewInventory(player, kit).open(player);
 					SoundsUtils.playSound(player, EXGSound.GUI_CLICK);
 				}
@@ -123,9 +130,8 @@ public class KitsPlayerViewInventory extends PaginatedFastInv {
 
 			} else {
 				addContent(config.getNoSearchKitResultsItem()
-						.updateVariables(
-								Map.of("kitSearch", kitSearch))
-						.build(player));
+						.build(player, Map.of(
+								"kitSearch", kitSearch)));
 			}
 		}
 	}
@@ -177,14 +183,14 @@ public class KitsPlayerViewInventory extends PaginatedFastInv {
 			return;
 		}
 
-		EXGEntryType entryType = Main.getInstance().getFilesManager().getConfiguration().getEntryType("kits", "searchKitEntryType");
+		EXGEntryType entryType = Main.getInstance().getConfiguration().getEntryType("kits", "searchKitEntryType");
 		if (entryType == EXGEntryType.CHAT) {
 			player.closeInventory();
 			TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.SEARCH_KIT_CHAT));
 		}
 
 		EXGEntrySettings entrySettings = new EXGEntrySettings(entryType)
-				.setAcceptedTypes(List.of(EXGEntryType.CHAT, EXGEntryType.ANVIL))
+				.setAcceptedTypes(List.of(EXGEntryType.CHAT, EXGEntryType.ANVIL, EXGEntryType.DIALOG))
 				.setEntryDisplayName(MessagesUtils.getString(EXGMessage.SEARCH_KIT))
 				.setMinLength(1)
 				.setMaxLength(Main.getInstance().getConfiguration().getMaxNameLength());
@@ -195,7 +201,7 @@ public class KitsPlayerViewInventory extends PaginatedFastInv {
 
 					Set<EXGKit> searchKits = Main.getInstance().getEXGServer().getKits()
 							.stream()
-							.filter(kit -> player.hasPermission("essentials.kits." + kit.getName()))
+							.filter(kit -> Main.getInstance().getConfiguration().canSeeKit(player, kit.getName()))
 							.filter(kit -> kit.getDisplayName().toLowerCase().contains(result.getLeft().toLowerCase()) ||
 									kit.getName().toLowerCase().contains(result.getLeft().toLowerCase()))
 							.sorted(Comparator.comparing(EXGKit::getName))
@@ -221,7 +227,7 @@ public class KitsPlayerViewInventory extends PaginatedFastInv {
 
 	@Override
 	protected void onPageChange(int page) {
-		Player player = this.getInventory().getViewers().isEmpty() ? null : (Player) this.getInventory().getViewers().get(0);
+		Player player = this.getInventory().getViewers().isEmpty() ? null : (Player) this.getInventory().getViewers().getFirst();
 		InventoriesUtils.updateCurrentPageItem(player, config, this);
 		SoundsUtils.playSound(player, EXGSound.GUI_PAGE_CHANGE);
 	}

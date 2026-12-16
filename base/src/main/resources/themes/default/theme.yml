@@ -1,0 +1,31 @@
+############################################################
+# +------------------------------------------------------+ #
+# |                      Information                     | #
+# +------------------------------------------------------+ #
+############################################################
+
+# This is the theme configuration file for EssentialsX-GUI.
+
+# If you need help with the configuration of the GUI,
+# you can join our discord server at: https://discord.gg/fSzK79TAYf
+
+# For more information about how to configure EssentialsX-GUI,
+# check our Wiki at: https://sniper-tvmc.gitbook.io/essentialsx-gui/configuration/inventories
+
+# Please do not change this value as it may cause the file to be reset.
+# Default: "1.0"
+fileVersion: "1.0"
+
+# Name of the theme.
+name: "Default theme"
+
+# Description of the theme.
+description: "This is the default theme for EssentialsX-GUI."
+
+# Authors of the theme.
+authors: [Sniper_TVmc]
+
+# For which version of EssentialsX-GUI this theme was made for.
+# A warning will be displayed in the console if the theme is not the same version as the EssentialsX-GUI plugin.
+# Default: "2.0.0"
+pluginVersion: "2.0.0"

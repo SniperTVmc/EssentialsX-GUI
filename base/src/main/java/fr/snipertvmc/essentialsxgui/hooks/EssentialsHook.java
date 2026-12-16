@@ -1,10 +1,17 @@
 package fr.snipertvmc.essentialsxgui.hooks;
 
 import com.earth2me.essentials.Essentials;
+import com.earth2me.essentials.PlayerList;
+import com.earth2me.essentials.User;
 import fr.snipertvmc.essentialsxgui.Main;
 import fr.snipertvmc.essentialsxgui.managers.EssentialsManager;
 import fr.snipertvmc.essentialsxgui.utilities.ConsoleLogger;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 public class EssentialsHook {
 
@@ -58,7 +65,7 @@ public class EssentialsHook {
 	// -------------------------------------------------- //
 
 
-	private final String minimumVersionRequired = "2.21.2";
+	private final String minimumVersionRequired = "2.22.0";
 
 
 	public String getMinimumVersionRequired() {
@@ -89,6 +96,23 @@ public class EssentialsHook {
 			if (cur < min) return false;
 		}
 		return true;
+	}
+
+
+	// -------------------------------------------------- //
+
+
+	public List<String> getOnlineGroupsName() {
+		Map<String, List<User>> onlineGroupsMap = PlayerList.getPlayerLists(essentials, null, true);
+		return new ArrayList<>(onlineGroupsMap.keySet());
+	}
+
+
+	public boolean isPlayerVisible(Player viewer, Player target) {
+		if (target == null) return false;
+
+		boolean isVanished = Main.getInstance().getEssentials().getUser(target).isVanished();
+		return !isVanished || (viewer != null && viewer.hasPermission("essentials.list.hidden"));
 	}
 
 

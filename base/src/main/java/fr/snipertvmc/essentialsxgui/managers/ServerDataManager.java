@@ -1,9 +1,12 @@
 package fr.snipertvmc.essentialsxgui.managers;
 
+import com.cryptomorin.xseries.XMaterial;
 import fr.snipertvmc.essentialsxgui.Main;
+import fr.snipertvmc.essentialsxgui.infrastructure.models.EXGJail;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.EXGKit;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.EXGServer;
 import fr.snipertvmc.essentialsxgui.infrastructure.models.EXGWarp;
+import fr.snipertvmc.essentialsxgui.libraries.exglib.Pair;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -21,12 +24,13 @@ public class ServerDataManager {
 		Map<String, Object> serverKits = new HashMap<>();
 
 		Set<String> essentialsKits = Main.getInstance().getEssentials().getKits().getKitKeys();
+		Pair<XMaterial, Integer> defaultKitIcon = Main.getInstance().getConfiguration().getDefaultKitIcon();
 
 		for (String kitName : essentialsKits) {
 			serverKits.put(kitName, new HashMap<>() {{
 				put("displayName", kitName);
-				put("material", "CHEST");
-				put("data", "0");
+				put("material", defaultKitIcon.getLeft().name());
+				put("data", defaultKitIcon.getRight());
 				put("customItemStack", null);
 			}});
 
@@ -72,12 +76,13 @@ public class ServerDataManager {
 		Map<String, Object> serverWarps = new HashMap<>();
 
 		Set<String> essentialsWarps = new HashSet<>(Main.getInstance().getEssentials().getWarps().getList());
+		Pair<XMaterial, Integer> defaultWarpIcon = Main.getInstance().getConfiguration().getDefaultWarpIcon();
 
 		for (String warpName : essentialsWarps) {
 			serverWarps.put(warpName, new HashMap<>() {{
 				put("displayName", warpName);
-				put("material", "CHEST");
-				put("data", "0");
+				put("material", defaultWarpIcon.getLeft().name());
+				put("data", defaultWarpIcon.getRight());
 				put("customItemStack", null);
 			}});
 
@@ -112,6 +117,68 @@ public class ServerDataManager {
 		}
 
 		exgServer.setWarps(updatedWarps);
+	}
+
+
+	// -------------------------------------------------- //
+
+
+	public Map<String, Object> generateDefaultJailsData() {
+
+		Map<String, Object> serverJails = new HashMap<>();
+
+		Set<String> essentialsJails;
+		try {
+			essentialsJails = new HashSet<>(Main.getInstance().getEssentials().getJails().getList());
+		} catch (Exception e) {
+			essentialsJails = new HashSet<>();
+		}
+		Pair<XMaterial, Integer> defaultJailIcon = Main.getInstance().getConfiguration().getDefaultJailIcon();
+
+		for (String jailName : essentialsJails) {
+			serverJails.put(jailName, new HashMap<>() {{
+				put("displayName", jailName);
+				put("material", defaultJailIcon.getLeft().name());
+				put("data", defaultJailIcon.getRight());
+				put("customItemStack", null);
+			}});
+
+			if (!Main.getInstance().getDatabaseManager().getJailsTableManager().isJailExists(jailName)) {
+				Main.getInstance().getDatabaseManager().getJailsTableManager().insertJail(jailName, (Map<String, Object>) serverJails.get(jailName));
+			}
+		}
+
+		return serverJails;
+	}
+
+
+	public void updateServerJails() {
+
+		EXGServer exgServer = Main.getInstance().getEXGServer();
+
+		Set<String> essentialsJails;
+		try {
+			essentialsJails = new HashSet<>(Main.getInstance().getEssentials().getJails().getList());
+		} catch (Exception e) {
+			essentialsJails = new HashSet<>();
+		}
+		Set<EXGJail> serverJails = exgServer.getJails();
+
+		Set<EXGJail> updatedJails = new HashSet<>();
+
+		for (EXGJail jail : serverJails) {
+			if (essentialsJails.contains(jail.getName())) {
+				updatedJails.add(jail);
+			}
+		}
+
+		for (String jailName : essentialsJails) {
+			if (serverJails.stream().noneMatch(jail -> jail.getName().equals(jailName))) {
+				updatedJails.add(new EXGJail(jailName));
+			}
+		}
+
+		exgServer.setJails(updatedJails);
 	}
 
 

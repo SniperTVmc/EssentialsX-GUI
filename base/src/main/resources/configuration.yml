@@ -12,6 +12,10 @@
 # For more information about how to configure EssentialsX-GUI,
 # check our Wiki at: https://sniper-tvmc.gitbook.io/essentialsx-gui/configuration/main-configuration
 
+# Please do not change this value as it may cause the file to be reset.
+# Default: "2.0"
+fileVersion: "2.0"
+
 ############################################################
 # +------------------------------------------------------+ #
 # |                        General                       | #
@@ -20,10 +24,6 @@
 
 general:
 
-  # Please do not change this value as it may cause the file to be reset.
-  # Default: "1.8"
-  configVersion: "1.8"
-
   # If you want to see a detailed loading message when the plugin is loading, set this to true. (Also works for unloading)
   # Default: false
   detailedLoading: false
@@ -31,6 +31,24 @@ general:
   # Do you want to check for updates of the plugin?
   # Default: true
   checkForUpdates: true
+
+  # Language used for the plugin messages.
+  # Available translations:
+  # - English (en)
+  # - Français (fr)
+  # You can also create your own translation by copying the 'lang_en.yml' file and translating it into your language,
+  # then changing the 'lang' value below to your language code (e.g., "lang: "fr" for French).
+  # Default: "en"
+  lang: "en"
+
+  # Theme used for the plugin inventories.
+  # Available themes:
+  # - default (1.8+, very simple look but working on all versions)
+  # - modern (1.16+ compatible, similar to the default theme but with a more modern look)
+  # You can also create your own theme by creating copying the 'themes/default' folder and modifying the files inside it.
+  # Then change the 'theme' value below to your theme name (e.g., "theme: "my_theme" for a theme named "my_theme").
+  # Default: "default"
+  theme: "default"
 
   # Time zone ID used for displaying time-related information in the plugin.
   # Leave this blank to use the server's default time zone.
@@ -44,16 +62,6 @@ general:
   # Default: min = 3, max = 32
   minNameLength: 3
   maxNameLength: 32
-
-  # Set this to true if you want to open the kit admin view by default when the /kit command is performed for players
-  # with permission to see the admin view.
-  # Default: false
-  openKitAdminViewByDefault: false
-
-  # Set this to true if you want to open the warp admin view by default when the /warp command is performed for players
-  # with permission to see the admin view.
-  # Default: false
-  openWarpAdminViewByDefault: false
 
   # Delay (in seconds) for typing in chat before the input is canceled.
   # This is used when players are required to type something in chat (like a name).
@@ -74,12 +82,33 @@ general:
   # used as internal names for EssentialsX, so they must follow EssentialsX 'naming rules'. If you don't know
   # what that means, just use simple names like the ones provided by default.
   instantCreationDefaultValues:
-    home_name: "home_%number%"
+    homeName: "home_%number%"
 
-    kit_name: "kit_%number%"
-    kit_delay: 3600
+    kitName: "kit_%number%"
+    kitDelay: 3600
 
-    warp_name: "warp_%number%"
+    warpName: "warp_%number%"
+
+    jailName: "jail_%number%"
+
+  # Set the width of the dialog buttons in pixels. (This is used for the GUI dialogs that ask for confirmation)
+  # Default: 150
+  dialogButtonsWidth: 150
+
+  # Set this to true if you want to only allow players that are online to be used as targets for commands like /whois, /kick, /ban, /mute, etc.
+  # Some commands need to have a permission to be used on offline players, check the EssentialsX permissions for more information :
+  # https://essentialsx.net/permissions
+  # Default: false
+  onlinePlayersOnly: false
+
+  # Set this to true if you want to use SkinsRestorer in priority for player heads instead of the default Minecraft API.
+  # This option is useful if you want to use custom heads from SkinsRestorer or if your server is in offline mode and
+  # you want to use SkinsRestorer to get the skin's heads of the players.
+  # Notes: - You must have SkinsRestorer installed on your server for this option to work.
+  #        - Loading player heads from SkinsRestorer may take longer than loading them from the default Minecraft API,
+  #          especially if you have a lot of players on your server. So choose wisely if you want to enable this option.
+  # Default: false
+  useSkinsRestorerForPlayerHeads: false
 
 ############################################################
 # +------------------------------------------------------+ #
@@ -95,23 +124,23 @@ homes:
   enabled: true
 
   # Decide how players can create a home.
-  # Ways available: "CHAT", "ANVIL"
+  # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
   createNewHomeEntryType: "CHAT"
 
   # Decide how players can search for a home.
-  # Ways available: "CHAT", "ANVIL"
+  # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
   searchHomeEntryType: "ANVIL"
 
   # Decide how players can change the display name of a home.
-  # Ways available: "CHAT", "ANVIL"
+  # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
   changeHomeDisplayNameEntryType: "CHAT"
 
   # Decide how players can change the icon of a home.
-  # Ways available: "CHAT", "ANVIL", "GUI", "ITEM_IN_HAND"
+  # Ways available: "CHAT", "ANVIL", "GUI", "ITEM_IN_HAND", "DIALOG" (1.21.7+)
   changeHomeIconEntryType: "GUI"
 
   # If you set the changeHomeIconEntryType to "GUI", you must set the materials available in the GUI here.
-  changeHomeIconMaterialList: ["STONE", "COBBLESTONE", "DIRT", "IRON_ORE", "DIAMOND_BLOCK", "SPONGE", "ANVIL",
+  changeHomeIconMaterialsList: ["STONE", "COBBLESTONE", "DIRT", "IRON_ORE", "DIAMOND_BLOCK", "SPONGE", "ANVIL",
                                "QUARTZ_BLOCK", "COOKED_BEEF", "APPLE", "BREAD", "WHEAT", "BOW", "IRON_SWORD",]
 
   # Decide which characters are allowed in the display name of a home.
@@ -121,11 +150,18 @@ homes:
   #   => With regex, start the string with "regex:" followed by the regex pattern.
   #      For example, "regex:^[a-zA-Z0-9_ ]+$" will allow only letters, numbers, underscores and spaces.
   #   => Blank field: If you want to allow all characters, just leave this field blank.
-  changeHomeDisplayNameCharacterList: "regex:^[a-zA-Z0-9_ ]+$"
+  changeHomeDisplayNameCharactersList: "regex:^[a-zA-Z0-9_ ]+$"
 
   # Decide how players can delete a home.
-  # Ways available: "CHAT", "ANVIL"
+  # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
   deleteHomeEntryType: "CHAT"
+
+  # Set the default icon for homes when they are created.
+  # If your server is running on Minecraft 1.12 or lower, you can add 'data' field to specify the data value of the item.
+  # (e.g. "material: "WOOL", data: 14" for red wool)
+  defaultHomeIcon:
+    material: "GRASS_BLOCK"
+    data: 0
 
 ############################################################
 # +------------------------------------------------------+ #
@@ -141,27 +177,27 @@ kits:
   enabled: true
 
   # Decide how players can create a kit.
-  # Ways available: "CHAT", "ANVIL"
+  # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
   createNewKitNameEntryType: "CHAT"
 
   # Decide how players can create a kit.
-  # Ways available: "CHAT", "ANVIL"
+  # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
   createNewKitDelayEntryType: "CHAT"
 
   # Decide how players can search for a kit.
-  # Ways available: "CHAT", "ANVIL"
+  # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
   searchKitEntryType: "ANVIL"
 
   # Decide how players can change the display name of a kit.
-  # Ways available: "CHAT", "ANVIL"
+  # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
   changeKitDisplayNameEntryType: "CHAT"
 
   # Decide how players can change the icon of a kit.
-  # Ways available: "CHAT", "ANVIL", "GUI", "ITEM_IN_HAND"
+  # Ways available: "CHAT", "ANVIL", "GUI", "ITEM_IN_HAND", "DIALOG" (1.21.7+)
   changeKitIconEntryType: "GUI"
 
   # If you set the changeKitIconEntryType to "GUI", you must set the materials available in the GUI here.
-  changeKitIconMaterialList: ["STONE", "COBBLESTONE", "DIRT", "IRON_ORE", "DIAMOND_BLOCK", "SPONGE", "ANVIL",
+  changeKitIconMaterialsList: ["STONE", "COBBLESTONE", "DIRT", "IRON_ORE", "DIAMOND_BLOCK", "SPONGE", "ANVIL",
                               "QUARTZ_BLOCK", "COOKED_BEEF", "APPLE", "BREAD", "WHEAT", "BOW", "IRON_SWORD",]
 
   # Decide which characters are allowed in the display name of a kit.
@@ -171,11 +207,41 @@ kits:
   #   => With regex, start the string with "regex:" followed by the regex pattern.
   #      For example, "regex:^[a-zA-Z0-9_ ]+$" will allow only letters, numbers, underscores and spaces.
   #   => Blank field: If you want to allow all characters, just leave this field blank.
-  changeKitDisplayNameCharacterList: "regex:^[a-zA-Z0-9_ ]+$"
+  changeKitDisplayNameCharactersList: "regex:^[a-zA-Z0-9_ ]+$"
 
   # Decide how players can delete a kit.
-  # Ways available: "CHAT", "ANVIL"
+  # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
   deleteKitEntryType: "CHAT"
+
+  # Set this to true if you want to open the kit admin view by default when the /kit command is performed for players
+  # with permission to see the admin view.
+  # Default: false
+  openKitAdminViewByDefault: false
+
+  # Decide which kits are visible to players without permission.
+  # If you want to allow all kits to be visible, use "ALL".
+  # If you want to allow no kits to be visible, use "NONE".
+  # If you want to allow specific kits to be visible, use a list of kit names.
+  # Example: ["kit1", "kit2", "kit3"]
+  # Note: It doesn't give access to the kit, it just makes it visible in the GUI. Players still need permission to use the kit.
+  # Default: "NONE"
+  kitsVisibleWithoutPermission: "NONE"
+
+  # Decide precisely where the kits will be displayed in the GUI.
+  # If you don't want a custom order, use "NONE".
+  # If you want a custom order, use a list of kit names in the order you want them to be displayed.
+  # Example: ["kit1", "kit2", "kit3"]
+  # Note: Please refer to 'inventoryScheme' in the 'kits/kitsPlayerView.yml' file to understand how the kits will be displayed in the GUI.
+  #       More help at: https://sniper-tvmc.gitbook.io/essentialsx-gui/configuration/main-configuration/kits#custom-order-of-kits-in-the-gui
+  # Default: "NONE"
+  customKitsOrder: "NONE"
+
+  # Set the default icon for kits when they are created.
+  # If your server is running on Minecraft 1.12 or lower, you can add 'data' field to specify the data value of the item.
+  # (e.g., "material: "WOOL", data: 14" for red wool)
+  defaultKitIcon:
+    material: "CHEST"
+    data: 0
 
 ############################################################
 # +------------------------------------------------------+ #
@@ -191,23 +257,23 @@ warps:
   enabled: true
 
   # Decide how players can create a warp.
-  # Ways available: "CHAT", "ANVIL"
+  # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
   createNewWarpEntryType: "CHAT"
 
   # Decide how players can search for a warp.
-  # Ways available: "CHAT", "ANVIL"
+  # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
   searchWarpEntryType: "ANVIL"
 
   # Decide how players can change the display name of a warp.
-  # Ways available: "CHAT", "ANVIL"
+  # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
   changeWarpDisplayNameEntryType: "CHAT"
 
   # Decide how players can change the icon of a warp.
-  # Ways available: "CHAT", "ANVIL", "GUI", "ITEM_IN_HAND"
+  # Ways available: "CHAT", "ANVIL", "GUI", "ITEM_IN_HAND", "DIALOG" (1.21.7+)
   changeWarpIconEntryType: "GUI"
 
   # If you set the changeWarpIconEntryType to "GUI", you must set the materials available in the GUI here.
-  changeWarpIconMaterialList: ["STONE", "COBBLESTONE", "DIRT", "IRON_ORE", "DIAMOND_BLOCK", "SPONGE", "ANVIL",
+  changeWarpIconMaterialsList: ["STONE", "COBBLESTONE", "DIRT", "IRON_ORE", "DIAMOND_BLOCK", "SPONGE", "ANVIL",
                                "QUARTZ_BLOCK", "COOKED_BEEF", "APPLE", "BREAD", "WHEAT", "BOW", "IRON_SWORD",]
 
   # Decide which characters are allowed in the display name of a warp.
@@ -217,11 +283,41 @@ warps:
   #   => With regex, start the string with "regex:" followed by the regex pattern.
   #      For example, "regex:^[a-zA-Z0-9_ ]+$" will allow only letters, numbers, underscores and spaces.
   #   => Blank field: If you want to allow all characters, just leave this field blank.
-  changeWarpDisplayNameCharacterList: "regex:^[a-zA-Z0-9_ ]+$"
+  changeWarpDisplayNameCharactersList: "regex:^[a-zA-Z0-9_ ]+$"
 
   # Decide how players can delete a warp.
-  # Ways available: "CHAT", "ANVIL"
+  # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
   deleteWarpEntryType: "CHAT"
+
+  # Set this to true if you want to open the warp admin view by default when the /warp command is performed for players
+  # with permission to see the admin view.
+  # Default: false
+  openWarpAdminViewByDefault: false
+
+  # Decide which warps are visible to players without permission.
+  # If you want to allow all warps to be visible, use "ALL".
+  # If you want to allow no warps to be visible, use "NONE".
+  # If you want to allow specific warps to be visible, use a list of warp names.
+  # Example: ["warp1", "warp2", "warp3"]
+  # Note: It doesn't give access to the warp, it just makes it visible in the GUI. Players still need permission to use the warp.
+  # Default: "NONE"
+  warpsVisibleWithoutPermission: "NONE"
+
+  # Decide precisely where the warps will be displayed in the GUI.
+  # If you don't want a custom order, use "NONE".
+  # If you want a custom order, use a list of warp names in the order you want them to be displayed.
+  # Example: ["warp1", "warp2", "warp3"]
+  # Note: Please refer to 'inventoryScheme' in the 'warps/warpsPlayerView.yml' file to understand how the warps will be displayed in the GUI.
+  #       More help at: https://sniper-tvmc.gitbook.io/essentialsx-gui/configuration/main-configuration/warps#custom-order-of-warps-in-the-gui
+  # Default: "NONE"
+  customWarpsOrder: "NONE"
+
+  # Set the default icon for warps when they are created.
+  # If your server is running on Minecraft 1.12 or lower, you can add 'data' field to specify the data value of the item.
+  # (e.g., "material: "WOOL", data: 14" for red wool)
+  defaultWarpIcon:
+    material: "END_PORTAL_FRAME"
+    data: 0
 
 ############################################################
 # +------------------------------------------------------+ #
@@ -267,7 +363,7 @@ economy:
     enabled: true
 
     # Decide how players can search for a worth.
-    # Ways available: "CHAT", "ANVIL"
+    # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
     searchWorthEntryType: "ANVIL"
 
   eco:
@@ -277,10 +373,124 @@ economy:
     # Default: true
     enabled: true
 
+  pay:
+
+    # Set this to true if you want to use the pay features.
+    # This will allow players to access the pay GUI.
+    # Default: true
+    enabled: true
+
   sell:
 
     # Set this to true if you want to use the sell features.
     # This will allow players to access the sell GUI.
+    # Default: true
+    enabled: true
+
+############################################################
+# +------------------------------------------------------+ #
+# |                      Punishments                      | #
+# +------------------------------------------------------+ #
+############################################################
+
+punishment:
+
+  kick:
+
+    # Set this to true if you want to use the kick features.
+    # This will allow players to access the kick GUI.
+    # Default: true
+    enabled: true
+
+  ban:
+
+    # Set this to true if you want to use the ban features.
+    # This will allow players to access the ban GUI.
+    # Default: true
+    enabled: true
+
+  mute:
+
+    # Set this to true if you want to use the mute features.
+    # This will allow players to access the mute GUI.
+    # Default: true
+    enabled: true
+
+  jail:
+
+    # Set this to true if you want to use the jail features.
+    # This will allow players to access the jail GUI.
+    # Default: true
+    enabled: true
+
+    # Decide how players can create a jail.
+    # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
+    createNewJailEntryType: "CHAT"
+
+    # Decide how players can search for a jail.
+    # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
+    searchJailEntryType: "ANVIL"
+
+    # Decide how players can change the display name of a jail.
+    # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
+    changeJailDisplayNameEntryType: "CHAT"
+
+    # Decide how players can change the icon of a jail.
+    # Ways available: "CHAT", "ANVIL", "GUI", "ITEM_IN_HAND", "DIALOG" (1.21.7+)
+    changeJailIconEntryType: "GUI"
+
+    # If you set the changeJailIconEntryType to "GUI", you must set the materials available in the GUI here.
+    changeJailIconMaterialsList: ["STONE", "COBBLESTONE", "DIRT", "IRON_ORE", "DIAMOND_BLOCK", "SPONGE", "ANVIL",
+                                  "QUARTZ_BLOCK", "COOKED_BEEF", "APPLE", "BREAD", "WHEAT", "BOW", "IRON_SWORD",]
+
+    # Decide which characters are allowed in the display name of a jail.
+    # You can specify a list of allowed characters or use a regex pattern.
+    # Set this to "" if you want to allow all characters.
+    #   => Without regex: Just list the allowed characters in the string. For example, "abc123" will allow only letters a, b, c and numbers 1, 2, 3.
+    #   => With regex, start the string with "regex:" followed by the regex pattern.
+    #      For example, "regex:^[a-zA-Z0-9_ ]+$" will allow only letters, numbers, underscores and spaces.
+    #   => Blank field: If you want to allow all characters, just leave this field blank.
+    changeJailDisplayNameCharactersList: "regex:^[a-zA-Z0-9_ ]+$"
+
+    # Decide how players can delete a jail.
+    # Ways available: "CHAT", "ANVIL", "DIALOG" (1.21.7+)
+    deleteJailEntryType: "CHAT"
+
+    # Decide precisely where the jails will be displayed in the GUI.
+    # If you don't want a custom order, use "NONE".
+    # If you want a custom order, use a list of jail names in the order you want them to be displayed.
+    # Example: ["jail1", "jail2", "jail3"]
+    # Note: Please refer to 'inventoryScheme' in the 'jails/jails.yml' file to understand how the jails will be displayed in the GUI.
+    #       More help at: https://sniper-tvmc.gitbook.io/essentialsx-gui/configuration/main-configuration/jails#custom-order-of-jails-in-the-gui
+    # Default: "NONE"
+    customJailsOrder: "NONE"
+
+    # Set the default icon for jails when they are created.
+    # If your server is running on Minecraft 1.12 or lower, you can add 'data' field to specify the data value of the item.
+    # (e.g., "material: "WOOL", data: 14" for red wool)
+    defaultJailIcon:
+      material: "IRON_BARS"
+      data: 0
+
+############################################################
+# +------------------------------------------------------+ #
+# |                        Others                        | #
+# +------------------------------------------------------+ #
+############################################################
+
+others:
+
+  condense:
+
+    # Set this to true if you want to use the condense features.
+    # This will allow players to access the condense GUI.
+    # Default: true
+    enabled: true
+
+  list:
+
+    # Set this to true if you want to use the list features.
+    # This will allow players to access the list GUI.
     # Default: true
     enabled: true
 
@@ -299,8 +509,8 @@ sounds:
 
 
   # Warning: This section should follow values listed on this website:
-  # - https://helpch.at/docs/1.21.5/org/bukkit/Sound.html
-  # Change '1.21.5' with your current Minecraft version.
+  # - https://helpch.at/docs/26.2/org/bukkit/Sound.html
+  # Change '26.2' with your current Minecraft version.
 
 
   # The sound played when a player opens a GUI.
@@ -388,13 +598,13 @@ storage:
       maximumPoolSize: 10
 
       # The minimum number of idle connections in the pool.
-      minimumIdle: 10
+      minimumIdle: 2
 
       # The maximum lifetime of a connection in the pool (in milliseconds).
       maxLifetime: 1800000
 
       # The idle timeout for connections in the pool (in milliseconds).
-      keepaliveTime: 0
+      keepaliveTime: 30000
 
       # The connection timeout for the pool (in milliseconds).
       connectionTimeout: 5000

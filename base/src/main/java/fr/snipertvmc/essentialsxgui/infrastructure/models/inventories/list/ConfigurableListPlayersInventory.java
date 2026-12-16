@@ -1,0 +1,44 @@
+package fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.list;
+
+import fr.snipertvmc.essentialsxgui.infrastructure.models.files.InventoryFile;
+import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.structure.ConfigurablePaginatedInventory;
+import fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.structure.items.ConfigurableItem;
+
+public class ConfigurableListPlayersInventory extends ConfigurablePaginatedInventory {
+
+
+	// -------------------------------------------------- //
+
+	private final ConfigurableItem playerItem;
+
+	private final ConfigurableItem backItem;
+
+
+	// -------------------------------------------------- //
+
+
+	public ConfigurableListPlayersInventory(InventoryFile inventoryFile) {
+		super(inventoryFile);
+
+
+		// Items
+		this.playerItem = inventoryFile.getItem("playerItem");
+
+		this.backItem = inventoryFile.getItem("backItem");
+	}
+
+
+	// -------------------------------------------------- //
+
+
+	public ConfigurableItem getPlayerItem() {
+		return playerItem;
+	}
+
+	public ConfigurableItem getBackItem() {
+		return backItem;
+	}
+
+
+	// -------------------------------------------------- //
+}

@@ -29,7 +29,7 @@ public class CommandEssentialsXGUI implements CommandExecutor, TabCompleter {
     public boolean onCommand(CommandSender commandSender, Command command, String label, String[] args) {
 
 		if (!commandSender.hasPermission(EXGPermission.CMD_EXG.get())) {
-			TextUtils.sendMessageToCommandSender(commandSender, MessagesUtils.getString(EXGMessage.NO_PERMISSION));
+			sendAboutMessage(commandSender);
 			return true;
 		}
 
@@ -51,7 +51,7 @@ public class CommandEssentialsXGUI implements CommandExecutor, TabCompleter {
 			case "reload" -> reloadPlugin(commandSender);
 
 			// DEBUG ARGUMENT
-			case "debug" -> sendDebugLinkMessage(commandSender);
+			case "debug" -> sendDebugFileMessage(commandSender);
 
 			// NOT FOUND ARGUMENT
 			default -> TextUtils.sendMessageToCommandSender(
@@ -87,14 +87,14 @@ public class CommandEssentialsXGUI implements CommandExecutor, TabCompleter {
 		commandSender.sendMessage("    §8■ §7§oEssentialsX-GUI is an addon for EssentialsX that adds some GUIs to the plugin.");
 		commandSender.sendMessage("");
 		commandSender.sendMessage("    §8■ §7Version: §b" + Main.getInstance().getDescription().getVersion());
-		commandSender.sendMessage("    §8■ §7Discord: §3discord.gg/fSzK79TAYf");
-		commandSender.sendMessage("    §8■ §7Spigot: §6spigotmc.org/resources/127805");
+		commandSender.sendMessage("    §8■ §7Modrinth: §amodrinth.com/plugin/essentialsx-gui");
 		commandSender.sendMessage("    §8■ §7GitHub: §fgithub.com/SniperTVmc/EssentialsX-GUI");
+		commandSender.sendMessage("    §8■ §7Discord: §3discord.gg/fSzK79TAYf");
 		commandSender.sendMessage("");
 	}
 
 
-	public void sendDebugLinkMessage(CommandSender commandSender) {
+	public void sendDebugFileMessage(CommandSender commandSender) {
 
 		if (!commandSender.hasPermission(EXGPermission.CMD_EXG_DEBUG.get())) {
 			TextUtils.sendMessageToCommandSender(commandSender, MessagesUtils.getString(EXGMessage.NO_PERMISSION));
@@ -102,12 +102,12 @@ public class CommandEssentialsXGUI implements CommandExecutor, TabCompleter {
 		}
 
 		if (!(commandSender instanceof Player player)) {
-			TextUtils.sendMessageToCommandSender(commandSender, MessagesUtils.getString(EXGMessage.ONLY_FOR_PLAYERS, null));
+			PluginDebugUtils.generateDebug(null);
 			return;
 		}
 
 		EXGPlayer exgPlayer = Main.getInstance().getPlayerManager().getPlayer(player);
-		PluginDebugUtils.sendDebugToPrivateBin(exgPlayer);
+		PluginDebugUtils.generateDebug(exgPlayer);
 	}
 
 
@@ -132,6 +132,10 @@ public class CommandEssentialsXGUI implements CommandExecutor, TabCompleter {
 	public List<String> onTabComplete(CommandSender commandSender, Command command, String label, String[] args) {
 
 		List<String> options = new ArrayList<>();
+
+		if (!commandSender.hasPermission(EXGPermission.CMD_EXG.get())) {
+			return options;
+		}
 
 		if (args.length == 1) {
 

@@ -19,7 +19,7 @@ repositories {
     // Adventure
     mavenCentral()
 
-    // SpigotMC, Moshi, HikariCP, XSeries (v13.6.0+26.1)
+    // PaperMC, Moshi, HikariCP, XSeries
     maven {
         url = uri("https://repo.papermc.io/repository/maven-public/")
     }
@@ -27,11 +27,6 @@ repositories {
     // EssentialsX
     maven {
         url = uri("https://repo.essentialsx.net/snapshots/")
-    }
-
-    // PrivateBin Java API
-    maven {
-        url = uri("https://jitpack.io/")
     }
 
     // PlaceholderAPI
@@ -49,31 +44,36 @@ repositories {
         url = uri("https://repo.faststats.dev/releases")
     }
 
-    // WorldGuard
+    // WorldGuard, VaultAPI
     maven {
         url = uri("https://maven.enginehub.org/repo/")
+    }
+
+    // SkinsRestorer
+    maven {
+        url = uri("https://repo.codemc.org/repository/maven-public/")
     }
 }
 
 dependencies {
-    runtimeOnly(project(":v2_21_2"))
     runtimeOnly(project(":v2_22_0"))
 
-    compileOnly("org.spigotmc:spigot-api:26.2-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
     compileOnly("net.essentialsx:EssentialsX:2.22.0-SNAPSHOT") {
         exclude(group = "io.papermc.paper", module = "paper-api")
     }
     compileOnly("com.squareup.moshi:moshi:1.15.2")
-    compileOnly("com.zaxxer:HikariCP:7.0.2")
-    compileOnly("com.github.InstantlyMoist:privatebin-java-api:master")
-    compileOnly("me.clip:placeholderapi:2.12.2")
-    compileOnly("com.github.cryptomorin:XSeries:13.7.1")
+    compileOnly("com.zaxxer:HikariCP:7.1.0")
+    compileOnly("me.clip:placeholderapi:2.12.3")
+    compileOnly("com.github.cryptomorin:XSeries:14.0.0")
     compileOnly("net.kyori:adventure-text-minimessage:4.26.1")
     compileOnly("net.kyori:adventure-platform-bukkit:4.4.1")
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.17")
+    compileOnly("com.github.MilkBowl:VaultAPI:1.7.1")
+    compileOnly("net.skinsrestorer:skinsrestorer-api:15.9.3")
 
     implementation("net.wesjd:anvilgui:1.10.13-SNAPSHOT")
-    implementation("dev.faststats.metrics:bukkit:0.22.0")
+    implementation("dev.faststats.metrics:bukkit:0.30.1")
 }
 
 configurations.all {
@@ -118,7 +118,7 @@ val copyJar = tasks.register<Copy>("copyJar") {
 tasks {
     runServer {
         downloadPlugins {
-            url("https://github.com/EssentialsX/Essentials/releases/download/2.21.2/EssentialsX-2.21.2.jar")
+            url("https://github.com/EssentialsX/Essentials/releases/download/2.22.0/EssentialsX-2.22.0.jar")
         }
         minecraftVersion("1.21.11")
     }

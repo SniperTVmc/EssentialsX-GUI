@@ -1,8 +1,9 @@
 package fr.snipertvmc.essentialsxgui.managers;
 
 import com.earth2me.essentials.utils.VersionUtil;
-import dev.faststats.bukkit.BukkitMetrics;
-import dev.faststats.core.data.Metric;
+import dev.faststats.ErrorTracker;
+import dev.faststats.bukkit.BukkitContext;
+import dev.faststats.data.Metric;
 import fr.snipertvmc.essentialsxgui.Main;
 import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGMessage;
 import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGPermission;
@@ -13,6 +14,7 @@ import fr.snipertvmc.essentialsxgui.utilities.MessagesUtils;
 import fr.snipertvmc.essentialsxgui.utilities.RegisterUtils;
 import fr.snipertvmc.essentialsxgui.utilities.TextUtils;
 import fr.snipertvmc.essentialsxgui.utilities.other.UpdateUtils;
+import net.kyori.adventure.platform.bukkit.BukkitAudiences;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -32,6 +34,13 @@ public class LoadingManager {
 	private boolean pluginReady = false;
 	private final long startTimestamp = System.currentTimeMillis();
 
+	private BukkitAudiences bukkitAudiences;
+
+	private Metrics bStatsMetrics;
+
+	private BukkitContext fastStatsBukkitContext;
+	public static final ErrorTracker fastStatsErrorTracker = ErrorTracker.contextAware();
+
 
 	// -------------------------------------------------- //
 
@@ -46,10 +55,6 @@ public class LoadingManager {
 		}
 
 
-		// DATABASES CONNECTION
-		Main.getInstance().getDatabaseManager().connectAllDatabases();
-
-
 		// SERVER CONFIGURATION ANALYSIS
 		ConsoleLogger.console("\t§6EssentialsX-GUI: §7Analyzing server configuration...");
 		if (!isServerReady()) {
@@ -60,9 +65,21 @@ public class LoadingManager {
 			startUpdateCheckerTask();
 		}
 		checkForPlaceholderAPISupport();
+		checkForSkinsRestorerSupport();
+		checkForVaultSupport();
 		checkForWorldGuardSupport();
 		checkForUpdates(false);
 		if (detailedLoading) ConsoleLogger.console("\t§6EssentialsX-GUI: §7Server configuration analysis §fcompleted§7.");
+
+
+		// BUKKIT PLATFORM SUPPORT INITIALIZATION
+		if (!Main.getInstance().getLibraryManager().hasNativeAdventureSupport()) {
+			bukkitAudiences = BukkitAudiences.create(Main.getInstance());
+		}
+
+
+		// DATABASES CONNECTION
+		Main.getInstance().getDatabaseManager().connectAllDatabases();
 
 
 		// GLOBAL DATA INITIALIZATION
@@ -81,6 +98,12 @@ public class LoadingManager {
 		if (detailedLoading) ConsoleLogger.console("\t§6EssentialsX-GUI: §7Registration of events...");
 		int registeredEvents = RegisterUtils.registerEvents("fr.snipertvmc.essentialsxgui.events");
 		if (detailedLoading) ConsoleLogger.console("\t§6EssentialsX-GUI: §7Registration of §f" + registeredEvents + " events§7.");
+
+
+		// ESSENTIALS SUBCOMMANDS REGISTRATION
+		if (detailedLoading) ConsoleLogger.console("\t§6EssentialsX-GUI: §7Registering EssentialsX subcommands...");
+		int registeredEssentialsSubcommands = Main.getInstance().getCommandManager().getRegisteredCommandsCount();
+		if (detailedLoading) ConsoleLogger.console("\t§6EssentialsX-GUI: §7Registration of §f" + registeredEssentialsSubcommands + " EssentialsX subcommands§7.");
 
 
 		// METRICS CHARTS LOADING
@@ -109,6 +132,17 @@ public class LoadingManager {
 		}
 
 
+		// METRICS SHUTDOWN
+		fastStatsBukkitContext.shutdown();
+
+
+		// BUKKIT PLATFORM SUPPORT SHUTDOWN
+		if (this.bukkitAudiences != null) {
+			this.bukkitAudiences.close();
+			this.bukkitAudiences = null;
+		}
+
+
 		// STOP TASKS
 		if (detailedLoading) ConsoleLogger.console("\t§6EssentialsX-GUI: §7Stopping tasks...");
 		stopUpdateCheckerTask();
@@ -122,6 +156,7 @@ public class LoadingManager {
 		if (detailedLoading) ConsoleLogger.console("\t§6EssentialsX-GUI: §7Data saving...");
 		Main.getInstance().getPlayerManager().saveAll();
 		Main.getInstance().getServerManager().save();
+		FastInvManager.closeAll();
 		if (detailedLoading) ConsoleLogger.console("\t§6EssentialsX-GUI: §7Data saving §fcompleted§7.");
 
 
@@ -180,14 +215,14 @@ public class LoadingManager {
 		if (detailedLoading) TextUtils.sendMessageToCommandSender(commandSenders,
 				MessagesUtils.getString(EXGMessage.FILES_RELOADING, null));
 
-		int errors = Main.getInstance().getFilesManager().reloadFiles();
+		int errorsCount = Main.getInstance().getFilesManager().reloadFiles();
 
 		if (detailedLoading) TextUtils.sendMessageToCommandSender(commandSenders,
 				MessagesUtils.getString(EXGMessage.FILES_RELOADED, Map.of(
-						"errors", String.valueOf(errors)))
+						"errors", String.valueOf(errorsCount)))
 		);
 
-		return errors;
+		return errorsCount;
 	}
 
 
@@ -196,7 +231,7 @@ public class LoadingManager {
 				MessagesUtils.getString(EXGMessage.DATABASE_RELOADING, null));
 
 		Main.getInstance().getDatabaseManager().disconnectAllDatabases();
-		Main.getInstance().getDatabaseManager().updateDatabaseStorage();
+		Main.getInstance().getDatabaseManager().updateDatabaseStorage(false);
 		Main.getInstance().getDatabaseManager().connectAllDatabases();
 
 		int errors = Main.getInstance().getDatabaseManager().getStorage().isConnected() ? 0 : 1;
@@ -271,6 +306,7 @@ public class LoadingManager {
 
 		if (!essentialsVersionSupported) {
 			ConsoleLogger.console("\t§6EssentialsX-GUI: §cCurrent version is not supported. §4(Minimum version required: §4" + essentialsVersionRequired + ")");
+			ConsoleLogger.console("\t§6EssentialsX-GUI: §cDownload here: §4https://essentialsx.net/downloads");
 			return false;
 		}
 
@@ -326,6 +362,14 @@ public class LoadingManager {
 		if (currentVersion.contains("-dev") && !dontFlood) {
 			ConsoleLogger.console("\t§6EssentialsX-GUI: §5You are using a development version of EssentialsX-GUI.");
 			ConsoleLogger.console("\t§6EssentialsX-GUI: §dSome features may not work as expected, and bugs may be present.");
+			return;
+		}
+
+		if (currentVersion.contains("-beta") && !dontFlood) {
+			ConsoleLogger.console("\t§6EssentialsX-GUI: §9You are using a beta version of EssentialsX-GUI.");
+			ConsoleLogger.console("\t§6EssentialsX-GUI: §3All features should work as expected, but bugs may be present.");
+			ConsoleLogger.console("\t§6EssentialsX-GUI: §3Please report any bugs you find on the discord server or on the GitHub project.");
+			ConsoleLogger.console("\t§6EssentialsX-GUI: §3Don't forget to install the stable version of the plugin when it is released.");
 			return;
 		}
 
@@ -409,15 +453,31 @@ public class LoadingManager {
 
 
 	public void checkForPlaceholderAPISupport() {
-
 		if (Main.getInstance().getHookManager().getPlaceholderAPIHook().isSupported()) {
 			ConsoleLogger.console("\t§6EssentialsX-GUI: §bPlaceholderAPI found. Placeholder support enabled.");
 		}
 	}
 
 
-	public void checkForWorldGuardSupport() {
+	public void checkForSkinsRestorerSupport() {
+		if (Main.getInstance().getHookManager().getSkinsRestorerHook().isSupported()) {
+			ConsoleLogger.console("\t§6EssentialsX-GUI: §bSkinsRestorer found. SkinsRestorer support enabled.");
+		}
+	}
 
+
+	public void checkForVaultSupport() {
+		if (Main.getInstance().getHookManager().getVaultHook().isSupported()) {
+			ConsoleLogger.console("\t§6EssentialsX-GUI: §bVault found. Vault support enabled.");
+
+		} else {
+			ConsoleLogger.console("\t§6EssentialsX-GUI: §cVault not found. Some features will not be available.");
+			ConsoleLogger.console("\t§6EssentialsX-GUI: §cCheck wiki for more information about Vault and how to install it.");
+		}
+	}
+
+
+	public void checkForWorldGuardSupport() {
 		if (Main.getInstance().getHookManager().getWorldGuardHook().isSupported()) {
 			ConsoleLogger.console("\t§6EssentialsX-GUI: §bWorldGuard found. WorldGuard support enabled.");
 		}
@@ -431,7 +491,6 @@ public class LoadingManager {
 
 
 		// --- Data Metrics --- //
-
 		Callable<String> essentialsVersionData = () -> Main.getInstance().getEssentials() != null ?
 				Main.getInstance().getEssentials().getDescription().getVersion() : "Other";
 
@@ -441,26 +500,31 @@ public class LoadingManager {
 
 
 		// --- bStats Metrics //
+		bStatsMetrics = new Metrics(Main.getInstance(), 26314);
 
 		// EssentialsX Version Chart
-		Main.getInstance().getbStatsMetrics().addCustomChart(new Metrics.SimplePie("essentialsx_version", essentialsVersionData));
+		bStatsMetrics.addCustomChart(new Metrics.SimplePie("essentialsx_version", essentialsVersionData));
 		// Storage Type Chart
-		Main.getInstance().getbStatsMetrics().addCustomChart(new Metrics.SimplePie("storage_type", storageTypeData));
+		bStatsMetrics.addCustomChart(new Metrics.SimplePie("storage_type", storageTypeData));
 
 
 		// -- FastStats Metrics //
+		fastStatsBukkitContext = new BukkitContext.Factory(Main.getInstance(), "1c3f12060cd797a90580e386d61bd7e5")
 
-		Main.getInstance().setFastStatsMetrics(BukkitMetrics.factory()
-				.token("1c3f12060cd797a90580e386d61bd7e5")
+				.errorTrackerService(fastStatsErrorTracker)
 
-				// EssentialsX Version Chart
-				.addMetric(Metric.string("essentialsx_version", essentialsVersionData))
-				// Storage Type Chart
-				.addMetric(Metric.string("storage_type", storageTypeData))
+				.metrics(factory -> factory
 
-				.errorTracker(Main.getInstance().getFastStatsErrorTracker())
+						// EssentialsX Version Chart
+						.addMetric(Metric.string("essentialsx_version", essentialsVersionData))
 
-				.create(Main.getInstance()));
+						// Storage Type Chart
+						.addMetric(Metric.string("storage_type", storageTypeData))
+
+						.create())
+				.create();
+
+		fastStatsBukkitContext.ready();
 	}
 
 
@@ -475,6 +539,10 @@ public class LoadingManager {
 	}
 	public long getUptimeInHours() {
 		return getUptimeInSeconds() / 3600L;
+	}
+
+	public BukkitAudiences getBukkitAudiences() {
+		return bukkitAudiences;
 	}
 
 

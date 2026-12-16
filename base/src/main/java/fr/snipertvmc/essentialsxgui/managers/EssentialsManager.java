@@ -33,14 +33,14 @@ public interface EssentialsManager {
 	// -------------------------------------------------- //
 
 
-	void createWarpWithPlayer(Player player, String warpName) throws Exception;
+	List<ItemStack> sellItems(Player player, List<ItemStack> items) throws Exception;
+	BigDecimal customSellItem(final User user, final ItemStack is) throws Exception;
 
 
 	// -------------------------------------------------- //
 
 
-	List<ItemStack> sellItems(Player player, List<ItemStack> items) throws Exception;
-	BigDecimal customSellItem(final User user, final ItemStack is) throws Exception;
+	boolean condenseItems(final Player player, final List<ItemStack> items);
 
 
 	// -------------------------------------------------- //

@@ -1,15 +1,15 @@
 package fr.snipertvmc.essentialsxgui.utilities;
 
 import fr.snipertvmc.essentialsxgui.Main;
-import me.clip.placeholderapi.PlaceholderAPI;
+import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGMessage;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Player;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class TextUtils {
@@ -26,40 +26,39 @@ public class TextUtils {
 
 	public static void sendMessageToCommandSender(Set<CommandSender> commandSenders, String formattedMessage) {
 		if (formattedMessage == null || formattedMessage.isEmpty() || commandSenders.isEmpty()) return;
-
-		CommandSender firstSender = commandSenders.stream().findFirst().orElse(null);
-		Component component = convertFormattedMessageToComponent(firstSender, formattedMessage);
-
+		Component component = parseAsComponent(formattedMessage);
 		for (CommandSender sender : commandSenders) {
 			getAudience(sender).sendMessage(component);
 		}
 	}
 
 
-	public static String convertFormattedMessageToText(String formattedMessage) {
+	public static String parseAsString(String formattedMessage) {
 		if (formattedMessage == null || formattedMessage.isEmpty()) return "";
-		Component component = convertFormattedMessageToComponent(null, formattedMessage);
-		return LegacyComponentSerializer.legacySection().serialize(component);
+		return LegacyComponentSerializer.legacySection().serialize(parseAsComponent(formattedMessage));
 	}
 
 
-	public static List<String> convertFormattedMessagesToText(List<String> formattedMessages) {
+	public static List<String> parseAsString(List<String> formattedMessages) {
 		if (formattedMessages == null) return List.of();
-		return formattedMessages.stream().map(TextUtils::convertFormattedMessageToText).toList();
+		return formattedMessages.stream().map(TextUtils::parseAsString).toList();
 	}
 
 
-	// -------------------------------------------------- //
+	public static String parseAsString(EXGMessage message) {
+		return parseAsString(MessagesUtils.getString(message));
+	}
 
 
-	private static Component convertFormattedMessageToComponent(CommandSender commandSender, String formattedMessage) {
-		if (Main.getInstance().getHookManager().getPlaceholderAPIHook().isSupported() && commandSender instanceof Player player) {
-			formattedMessage = PlaceholderAPI.setPlaceholders(player, formattedMessage);
-		}
+	public static String parseAsString(EXGMessage message, Map<String, String> variables) {
+		return parseAsString(MessagesUtils.getString(message, variables));
+	}
 
-		if (hasLegacyFormat(formattedMessage)) {
-			String sectionMessage = replaceAmpersand(formattedMessage);
-			return LegacyComponentSerializer.legacySection().deserialize(sectionMessage);
+
+	private static Component parseAsComponent(String formattedMessage) {
+		if (TextUtils.hasLegacyFormat(formattedMessage)) {
+			String convertedDisplayName = TextUtils.replaceAmpersand(formattedMessage);
+			return LegacyComponentSerializer.legacySection().deserialize(convertedDisplayName);
 		} else {
 			return MiniMessage.miniMessage().deserialize(formattedMessage);
 		}
@@ -73,7 +72,7 @@ public class TextUtils {
 		if (Main.getInstance().getLibraryManager().hasNativeAdventureSupport()) {
 			return (Audience) sender;
 		} else {
-			return Main.getInstance().getBukkitAudiences().sender(sender);
+			return Main.getInstance().getLoadingManager().getBukkitAudiences().sender(sender);
 		}
 	}
 
@@ -81,19 +80,16 @@ public class TextUtils {
 	// -------------------------------------------------- //
 
 
-	public static boolean hasLegacyFormat(String message) {
+	private static boolean hasLegacyFormat(String message) {
 		if (message == null || message.isEmpty()) return false;
 		return message.matches(".*[&§][0-9a-fk-orx].*");
 	}
 
 
-	public static String replaceAmpersand(String message) {
+	private static String replaceAmpersand(String message) {
 		if (message == null) return "";
 		return message.replaceAll("(?i)&([0-9a-fk-orx])", "§$1");
 	}
-
-
-	// -------------------------------------------------- //
 
 
 	public static String firstLetterToUpperCase(String string) {

@@ -1,0 +1,83 @@
+############################################################
+# +------------------------------------------------------+ #
+# |                      Information                     | #
+# +------------------------------------------------------+ #
+############################################################
+
+# This is the jail editing inventory file for EssentialsX-GUI.
+
+# If you need help with the configuration of the GUI,
+# you can join our discord server at: https://discord.gg/fSzK79TAYf
+
+# For more information about how to configure EssentialsX-GUI,
+# check our Wiki at: https://sniper-tvmc.gitbook.io/essentialsx-gui/configuration/inventories
+
+# Please do not change this value as it may cause the file to be reset.
+# Default: "2.0"
+fileVersion: "2.0"
+
+############################################################
+# +------------------------------------------------------+ #
+# |                       Inventory                      | #
+# +------------------------------------------------------+ #
+############################################################
+
+jailEditing:
+
+  # Placeholders available: {jailDisplayName}, {jailName}, {jailDisplayName}
+  # By default, if jailDisplayName is not set, it will use the jail name.
+  title: "&6Editing &e{jailName} &6jail"
+  rows: 6
+
+  borderItem:
+    enabled: true
+    slot: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 26, 27, 35, 36, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]
+    material: "BLACK_STAINED_GLASS_PANE"
+    data: 15
+    displayName: "&8- &6&lEssentialsX-GUI"
+
+  items:
+
+    # 'material' value will be ignored in this section. It will use the material of player's jail's.
+    # Placeholders available: {jailDisplayName}, {jailName}
+    # By default, if jailDisplayName is not set, it will use the jail name.
+    previewJailItem:
+      enabled: true
+      slot: 22
+      displayName: "&6{jailDisplayName}"
+      lore: []
+
+    # Placeholders available: {jailName}, {jailDisplayName}
+    changeDisplayNameItem:
+      enabled: true
+      slot: 30
+      material: "NAME_TAG"
+      displayName: "&6Change display name"
+      lore:
+        - "&7Click to change the display name of this jail."
+
+    # Placeholders available: [jailName}
+    changeIconItem:
+      enabled: true
+      slot: 31
+      material: "CHEST"
+      displayName: "&6Change icon"
+      lore:
+        - "&7Click to change the icon of this jail."
+
+    deleteJailItem:
+      enabled: true
+      slot: 32
+      material: "LAVA_BUCKET"
+      displayName: "&cDelete jail"
+      lore:
+        - "&7Click to delete this jail."
+        - "&cThis action cannot be undone!"
+
+    backItem:
+      enabled: true
+      slot: 49
+      material: "ARROW"
+      displayName: "&cBack"
+      lore:
+        - "&7Click to go back to the jails list."

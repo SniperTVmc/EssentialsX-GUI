@@ -2,6 +2,8 @@ package fr.snipertvmc.essentialsxgui.utilities;
 
 import org.bukkit.Bukkit;
 
+import java.util.logging.Level;
+
 public class ConsoleLogger {
 
 
@@ -25,6 +27,11 @@ public class ConsoleLogger {
 
 	public static void error(String message) {
 		Bukkit.getLogger().severe(message);
+	}
+
+
+	public static void exception(Exception e) {
+		Bukkit.getLogger().log(Level.SEVERE, "", e);
 	}
 
 

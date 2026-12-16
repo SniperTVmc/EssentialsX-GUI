@@ -1,0 +1,195 @@
+############################################################
+# +------------------------------------------------------+ #
+# |                      Information                     | #
+# +------------------------------------------------------+ #
+############################################################
+
+# This is the whois view inventory file for EssentialsX-GUI.
+
+# If you need help with the configuration of the GUI,
+# you can join our discord server at: https://discord.gg/fSzK79TAYf
+
+# For more information about how to configure EssentialsX-GUI,
+# check our Wiki at: https://sniper-tvmc.gitbook.io/essentialsx-gui/configuration/inventories
+
+# Please do not change this value as it may cause the file to be reset.
+# Default: "2.0"
+fileVersion: "2.0"
+
+############################################################
+# +------------------------------------------------------+ #
+# |                        General                       | #
+# +------------------------------------------------------+ #
+############################################################
+
+# If true, EssentialsX-GUI will only use PlaceholderAPI placeholders in this inventory.
+# This means that if you have PlaceholderAPI installed, you can use any PlaceholderAPI placeholder instead
+# of the built-in placeholders provided by EssentialsX-GUI.
+# Consequently, performance may be slightly worse when this option is enabled, as PlaceholderAPI placeholders
+# are generally more resource-intensive than built-in placeholders.
+# Default: false
+onlyUsePlaceholderAPI: false
+
+############################################################
+# +------------------------------------------------------+ #
+# |                       Inventory                      | #
+# +------------------------------------------------------+ #
+############################################################
+
+whoisView:
+
+  # Placeholders available: {targetName}
+  title: "&b{targetName}'s Information"
+  rows: 6
+
+  # The inventory scheme defines the layout of the inventory.
+  # " " means an empty slot.
+  # "1" means a slot with an item.
+  # Here "1" is used to indicate where the home items will be placed.
+  inventoryScheme:
+    - "         "
+    - "         "
+    - "  11111  "
+    - "  11111  "
+    - "         "
+    - "         "
+
+  borderItem:
+    enabled: true
+    slot: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 26, 27, 35, 36, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]
+    material: "BLACK_STAINED_GLASS_PANE"
+    data: 15
+    displayName: "&8- &6&lEssentialsX-GUI"
+
+  items:
+
+    # Placeholders available: {targetName}, {targetUUID}, [targetIP}, {targetPlaytime}
+    playerIdentificationItem:
+      enabled: true
+      material: "BEACON"
+      slot: 20
+      displayName: "&f&lIdentification"
+      lore:
+        - ""
+        - "&7Name: &f{targetName}"
+        - "&7UUID: &f{targetUUID}"
+        - "&7IP Address: &f{targetIP}"
+        - "&7Playtime: &f{targetPlaytime}"
+        - ""
+
+    # Placeholders available: {targetName}, {targetHealth}, {targetMaxHealth}, {targetFoodLevel},
+    #                         {targetSaturation}, {targetExperience}, {targetLevel}
+    playerStatisticsItem:
+      enabled: true
+      material: "APPLE"
+      slot: 21
+      displayName: "&f&lPlayer statistics"
+      lore:
+        - ""
+        - "&7Health: &f{targetHealth}/{targetMaxHealth}"
+        - "&7Food Level: &f{targetFoodLevel}/20"
+        - "&7Saturation: &f{targetSaturation}"
+        - "&7Experience: &f{targetExperience}"
+        - "&7Level: &f{targetLevel}"
+        - ""
+
+    # Placeholders available: {targetName}, {targetWorld}, {targetX}, {targetY}, {targetZ},
+    #                         {targetYaw}, {targetPitch}, {targetLocation},
+    playerWorldItem:
+      enabled: true
+      material: "COMPASS"
+      slot: 22
+      displayName: "&f&lPlayer world"
+      lore:
+        - ""
+        - "&7World: &f{targetWorld}"
+        - "&7Coordinates: &fX:{targetX} Y:{targetY} Z:{targetZ}"
+        - "&7Yaw: &f{targetYaw}"
+        - "&7Pitch: &f{targetPitch}"
+        #- "&7Full Location: &f{targetLocation}"
+        - ""
+
+    # Placeholders available: {targetName}, {targetGamemode}, {targetMoney}, {targetIsInGodMode},
+    #                         {targetCanFly}, {targetIsFlying}, {targetWalkSpeed}, {targetFlySpeed},
+    #                         {targetIsWhitelisted}, {targetIsOperator}, {targetIsVanished}, {targetIsNicked}
+    #                         {targetNickname}, {targetIsAfk}, {targetAfkTime}
+    playerServerDataItem:
+      enabled: true
+      material: "REDSTONE"
+      slot: 23
+      displayName: "&f&lPlayer server data"
+      lore:
+        - ""
+        - "&7Gamemode: &f{targetGamemode}"
+        - "&7Money: &f{targetMoney}"
+        - "&7God Mode: &f{targetIsInGodMode}"
+        - "&7Can Fly: &f{targetCanFly}"
+        - "&7Is Flying: &f{targetIsFlying}"
+        - "&7Walk Speed: &f{targetWalkSpeed}"
+        - "&7Fly Speed: &f{targetFlySpeed}"
+        - "&7Whitelisted: &f{targetIsWhitelisted}"
+        - "&7Operator: &f{targetIsOperator}"
+        - "&7Vanished: &f{targetIsVanished}"
+        - "&7Nicked: &f{targetIsNicked}"
+        - "&7Nickname: &f{targetNickname}"
+        - "&7AFK: &f{targetIsAfk}"
+        - "&7AFK Since: &f{targetAfkSince}"
+        - ""
+
+    # Placeholders available: {targetName}, {targetIsJailed}, {targetJailName}, {targetJailExpiry},
+    #                         {targetIsMuted}, {targetMuteReason}, {targetMuteExpiry},
+    #                         {targetIsBanned}, {targetBanReason}, {targetBanExpiry}
+
+    playerPunishmentsItem:
+      enabled: true
+      material: "ANVIL"
+      slot: 24
+      displayName: "&f&lPlayer punishments"
+      lore:
+        - ""
+        - "&7Jailed: &f{targetIsJailed}"
+        - "&7Jail Name: &f{targetJailName}"
+        - "&7Jail Expiry: &f{targetJailExpiry}"
+        - "&7Muted: &f{targetIsMuted}"
+        - "&7Mute Reason: &f{targetMuteReason}"
+        - "&7Mute Expiry: &f{targetMuteExpiry}"
+        - "&7Banned: &f{targetIsBanned}"
+        - "&7Ban Reason: &f{targetBanReason}"
+        - "&7Ban Expiry: &f{targetBanExpiry}"
+        - ""
+
+    # Placeholders available: {currentPage}, {previousPage}
+    previousPageItem:
+      enabled: true
+      slot: 47
+      material: "STONE_BUTTON"
+      displayName: "&6Previous page: &e{previousPage}"
+      lore:
+        - "&7Click to go to the previous page."
+
+    # Placeholders available: {currentPage}, {nextPage}
+    nextPageItem:
+      enabled: true
+      slot: 51
+      material: "STONE_BUTTON"
+      displayName: "&6Next page: &e{nextPage}"
+      lore:
+        - "&7Click to go to the next page."
+
+    # Placeholders available: {currentPage}, {totalPages}
+    currentPageItem:
+      enabled: true
+      slot: 4
+      material: "PAPER"
+      displayName: "&2Page: &a{currentPage}/{totalPages}"
+      lore:
+        - "&7Previous page: &f{previousPage}"
+        - "&7Next page: &f{nextPage}"
+
+    backItem:
+      enabled: true
+      slot: 49
+      material: "ARROW"
+      displayName: "&cBack"
+      lore:
+        - "&7Click to go back to the whois menu."

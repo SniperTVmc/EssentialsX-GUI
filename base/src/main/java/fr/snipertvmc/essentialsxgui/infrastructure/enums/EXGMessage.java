@@ -41,6 +41,7 @@ public enum EXGMessage {
 	ONLY_FOR_PLAYERS("errors.onlyForPlayers"),
 	INVALID_NAME("errors.invalidName"),
 	WAIT_BEFORE_NEXT_ACTION("errors.waitBeforeNextAction"),
+	CANNOT_SELECT_YOURSELF("errors.cannotSelectYourself"),
 
 	HOME_DELETE_ERROR("errors.homeDeleteError"),
 	HOME_NAME_ALREADY_EXISTS("errors.homeNameAlreadyExists"),
@@ -50,17 +51,28 @@ public enum EXGMessage {
 
 	KIT_NAME_ALREADY_EXISTS("errors.kitNameAlreadyExists"),
 	NO_KIT_FOUND("errors.noKitFound"),
+	NO_KIT_ACCESS("errors.noKitAccess"),
 
 	WARP_CREATION_ERROR("errors.warpCreationError"),
 	WARP_DELETE_ERROR("errors.warpDeleteError"),
 	WARP_NAME_ALREADY_EXISTS("errors.warpNameAlreadyExists"),
 	NO_WARP_FOUND("errors.noWarpFound"),
+	NO_WARP_ACCESS("errors.noWarpAccess"),
 
 	NO_WORTH_FOUND("errors.noWorthFound"),
 	AMOUNT_MUST_BE_POSITIVE("errors.amountMustBePositive"),
 	MAX_AMOUNT_LIMIT("errors.maxAmountLimit"),
 	MIN_AMOUNT_LIMIT("errors.minAmountLimit"),
 	CANT_HAVE_NEGATIVE_BALANCE("errors.cantHaveNegativeBalance"),
+	NOT_ENOUGH_MONEY("errors.notEnoughMoney"),
+
+	CANT_PUNISH_THIS_PLAYER("errors.cantPunishThisPlayer"),
+
+	JAIL_CREATION_ERROR("errors.jailCreationError"),
+	JAIL_DELETE_ERROR("errors.jailDeleteError"),
+	JAIL_NAME_ALREADY_EXISTS("errors.jailNameAlreadyExists"),
+	NO_JAIL_FOUND("errors.noJailFound"),
+	NO_JAIL_ACCESS("errors.noJailAccess"),
 
 
 	// GENERAL
@@ -96,9 +108,20 @@ public enum EXGMessage {
 	SEARCH_WORTH_CHAT("general.searchWorthInChat"),
 	SEARCH_WORTH("general.searchWorth"),
 
+	ENTER_NEW_JAIL_NAME_CHAT("general.enterNewJailNameInChat"),
+	ENTER_NEW_JAIL_NAME("general.enterNewJailName"),
+	SEARCH_JAIL_CHAT("general.searchJailInChat"),
+	SEARCH_JAIL("general.searchJail"),
+	CONFIRM_DELETE_JAIL_CHAT("general.confirmDeleteJailInChat"),
+	CONFIRM_DELETE_JAIL("general.confirmDeleteJail"),
+
 	ACTION_CANCELED("general.actionCanceled"),
 	ACTION_EXPIRED("general.actionExpired"),
 	ONGOING_ACTION("general.ongoingAction"),
+	CONFIRM("general.confirm"),
+	CONFIRM_DESCRIPTION("general.confirmDescription"),
+	CANCEL("general.cancel"),
+	CANCEL_DESCRIPTION("general.cancelDescription"),
 
 
 	DISPLAY_NAME_CHANGED("general.displayNameChanged"),
@@ -112,6 +135,9 @@ public enum EXGMessage {
 
 	WARP_CREATED("general.warpCreated"),
 	WARP_DELETED("general.warpDeleted"),
+
+	JAIL_CREATED("general.jailCreated"),
+	JAIL_DELETED("general.jailDeleted"),
 
 
 	OPENING_HOMES_INVENTORY("general.openingHomesInventory"),
@@ -127,7 +153,16 @@ public enum EXGMessage {
 	OPENING_BALANCE_TOP_INVENTORY("general.openingBalanceTopInventory"),
 	OPENING_WORTH_INVENTORY("general.openingWorthInventory"),
 	OPENING_ECO_INVENTORY("general.openingEcoInventory"),
+	OPENING_PAY_INVENTORY("general.openingPayInventory"),
 	OPENING_SELL_INVENTORY("general.openingSellInventory"),
+
+	OPENING_CONDENSE_INVENTORY("general.openingCondenseInventory"),
+	OPENING_LIST_INVENTORY("general.openingListInventory"),
+
+	OPENING_BAN_INVENTORY("general.openingBanInventory"),
+	OPENING_KICK_INVENTORY("general.openingKickInventory"),
+	OPENING_MUTE_INVENTORY("general.openingMuteInventory"),
+	OPENING_JAIL_INVENTORY("general.openingJailInventory"),
 
 
 	YES("general.yes_value"),
@@ -161,6 +196,9 @@ public enum EXGMessage {
 	SET("general.set"),
 	RESET("general.reset"),
 	AVAILABLE("general.available"),
+	WORTH_FORMAT("general.worthFormat"),
+	MULTIPLIER_FORMAT("general.multiplierFormat"),
+	ALL_PLAYERS("general.allPlayers"),
 
 
 	DAYS("general.days"),
