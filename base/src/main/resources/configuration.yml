@@ -10,7 +10,7 @@
 # you can join our discord server at: https://discord.gg/fSzK79TAYf
 
 # For more information about how to configure EssentialsX-GUI,
-# check our Wiki at: https://sniper-tvmc.gitbook.io/essentialsx-gui/configuration/main-configuration
+# check our Wiki at: https://essentialsxgui.mistivia.fr/docs/configuration/general
 
 # Please do not change this value as it may cause the file to be reset.
 # Default: "2.0"
@@ -232,7 +232,7 @@ kits:
   # If you want a custom order, use a list of kit names in the order you want them to be displayed.
   # Example: ["kit1", "kit2", "kit3"]
   # Note: Please refer to 'inventoryScheme' in the 'kits/kitsPlayerView.yml' file to understand how the kits will be displayed in the GUI.
-  #       More help at: https://sniper-tvmc.gitbook.io/essentialsx-gui/configuration/main-configuration/kits#custom-order-of-kits-in-the-gui
+  #       More help at: https://essentialsxgui.mistivia.fr/docs/configuration/modules/kits
   # Default: "NONE"
   customKitsOrder: "NONE"
 
@@ -308,7 +308,7 @@ warps:
   # If you want a custom order, use a list of warp names in the order you want them to be displayed.
   # Example: ["warp1", "warp2", "warp3"]
   # Note: Please refer to 'inventoryScheme' in the 'warps/warpsPlayerView.yml' file to understand how the warps will be displayed in the GUI.
-  #       More help at: https://sniper-tvmc.gitbook.io/essentialsx-gui/configuration/main-configuration/warps#custom-order-of-warps-in-the-gui
+  #       More help at: https://essentialsxgui.mistivia.fr/docs/configuration/modules/warps
   # Default: "NONE"
   customWarpsOrder: "NONE"
 
@@ -461,7 +461,7 @@ punishment:
     # If you want a custom order, use a list of jail names in the order you want them to be displayed.
     # Example: ["jail1", "jail2", "jail3"]
     # Note: Please refer to 'inventoryScheme' in the 'jails/jails.yml' file to understand how the jails will be displayed in the GUI.
-    #       More help at: https://sniper-tvmc.gitbook.io/essentialsx-gui/configuration/main-configuration/jails#custom-order-of-jails-in-the-gui
+    #       More help at: https://essentialsxgui.mistivia.fr/docs/configuration/modules/punishments
     # Default: "NONE"
     customJailsOrder: "NONE"
 
