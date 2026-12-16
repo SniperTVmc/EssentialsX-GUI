@@ -50,6 +50,10 @@ public class CommandBan extends AbstractEssentialsCommand {
 				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.CANNOT_SELECT_YOURSELF));
 				return true;
 			}
+			if (!targetPlayer.isOnline() && !player.hasPermission("essentials.ban.offline")) {
+				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.PLAYER_NOT_FOUND));
+				return true;
+			}
 			openInventory(player, EXGMessage.OPENING_BAN_INVENTORY, () -> new BanReasonsInventory(player, targetPlayer, false).open(player));
 			return true;
 		}

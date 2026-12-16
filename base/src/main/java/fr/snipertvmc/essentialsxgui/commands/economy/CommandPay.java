@@ -54,6 +54,10 @@ public class CommandPay extends AbstractEssentialsCommand {
 				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.CANNOT_SELECT_YOURSELF));
 				return true;
 			}
+			if (!targetPlayer.isOnline() && !player.hasPermission("essentials.pay.offline")) {
+				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.PLAYER_NOT_FOUND));
+				return true;
+			}
 			openInventory(player, EXGMessage.OPENING_PAY_INVENTORY, () -> new PayAmountInventory(player, targetPlayer).open(player));
 			return true;
 		}

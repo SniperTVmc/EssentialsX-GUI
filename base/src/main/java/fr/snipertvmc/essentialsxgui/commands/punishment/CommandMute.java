@@ -50,6 +50,10 @@ public class CommandMute extends AbstractEssentialsCommand {
 				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.CANNOT_SELECT_YOURSELF));
 				return true;
 			}
+			if (!targetPlayer.isOnline() && !player.hasPermission("essentials.mute.offline")) {
+				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.PLAYER_NOT_FOUND));
+				return true;
+			}
 			openInventory(player, EXGMessage.OPENING_MUTE_INVENTORY, () -> new MuteReasonsInventory(player, targetPlayer).open(player));
 			return true;
 		}

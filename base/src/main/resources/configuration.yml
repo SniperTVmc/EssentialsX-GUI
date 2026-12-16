@@ -87,6 +87,8 @@ general:
   dialogButtonsWidth: 150
 
   # Set this to true if you want to only allow players that are online to be used as targets for commands like /whois, /kick, /ban, /mute, etc.
+  # Some commands need to have a permission to be used on offline players, check the EssentialsX permissions for more information :
+  # https://essentialsx.net/permissions
   # Default: false
   onlinePlayersOnly: false
 

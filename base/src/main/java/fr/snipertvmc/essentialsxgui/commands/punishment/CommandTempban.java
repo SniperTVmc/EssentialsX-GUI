@@ -32,7 +32,7 @@ public class CommandTempban extends AbstractEssentialsCommand {
 
 	@Override
 	protected boolean hasPermission(Player player) {
-		return player.hasPermission("essentials.ban");
+		return player.hasPermission("essentials.tempban");
 	}
 
 
@@ -42,12 +42,16 @@ public class CommandTempban extends AbstractEssentialsCommand {
 		if (args.length > 0) {
 			OfflinePlayer targetPlayer = findTarget(player, args[0]);
 			if (targetPlayer == null) return true;
-			if (isExempt(player, targetPlayer, "essentials.ban.exempt", false)) {
+			if (isExempt(player, targetPlayer, "essentials.tempban.exempt", false)) {
 				sendCannotPunish(player, args[0]);
 				return true;
 			}
 			if (targetPlayer.getName().equals(player.getName())) {
 				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.CANNOT_SELECT_YOURSELF));
+				return true;
+			}
+			if (!targetPlayer.isOnline() && !player.hasPermission("essentials.tempban.offline")) {
+				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.PLAYER_NOT_FOUND));
 				return true;
 			}
 			openInventory(player, EXGMessage.OPENING_BAN_INVENTORY, () -> new BanReasonsInventory(player, targetPlayer, false).open(player));

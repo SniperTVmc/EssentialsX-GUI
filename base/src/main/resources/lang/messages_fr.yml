@@ -96,6 +96,7 @@ errors:
   invalidName: "&cLe nom que vous avez entré est invalide. Veuillez réessayer avec un autre nom. (Caractères autorisés : a-z, A-Z, 0-9, _, -)"
   waitBeforeNextAction: "&cVeuillez patienter avant d'effectuer une autre action."
   cannotSelectYourself: "&cVous ne pouvez pas vous sélectionner pour cette action."
+  playerNotOnline: "&cLe joueur n'est pas en ligne."
 
   homeDeleteError: "&cUne erreur est survenue lors de la suppression du home. Veuillez contacter l'administrateur du serveur."
   homeNameAlreadyExists: "&cUn home portant ce nom existe déjà."
