@@ -26,7 +26,7 @@ public class CommandPay extends AbstractEssentialsCommand {
 
 	@Override
 	protected boolean isModuleEnabled() {
-		return Main.getInstance().getConfiguration().isEconomyEcoModuleEnabled();
+		return Main.getInstance().getConfiguration().isEconomyPayModuleEnabled();
 	}
 
 

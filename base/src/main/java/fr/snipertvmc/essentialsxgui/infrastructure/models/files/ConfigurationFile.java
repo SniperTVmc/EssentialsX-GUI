@@ -87,6 +87,9 @@ public class ConfigurationFile extends BaseFile {
 	public boolean isEconomyEcoModuleEnabled() {
 		return getYamlConfiguration().getBoolean("economy.eco.enabled", false);
 	}
+	public boolean isEconomyPayModuleEnabled() {
+		return getYamlConfiguration().getBoolean("economy.pay.enabled", false);
+	}
 	public boolean isEconomySellModuleEnabled() {
 		return getYamlConfiguration().getBoolean("economy.sell.enabled", false);
 	}

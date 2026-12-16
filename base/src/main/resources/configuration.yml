@@ -362,6 +362,13 @@ economy:
     # Default: true
     enabled: true
 
+  pay:
+
+    # Set this to true if you want to use the pay features.
+    # This will allow players to access the pay GUI.
+    # Default: true
+    enabled: true
+
   sell:
 
     # Set this to true if you want to use the sell features.

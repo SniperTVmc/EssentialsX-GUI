@@ -20,10 +20,12 @@ public class OthersConfigurationParser {
 
 		// Get the others sections
 		ConfigurationSection condenseSection = othersModule.getConfigurationSection("condense");
+		ConfigurationSection listSection = othersModule.getConfigurationSection("list");
 
 
 		// Validate the others module properties
 		errorsCount += isCondenseModuleValid(condenseSection, silence);
+		errorsCount += isListModuleValid(listSection, silence);
 		return errorsCount;
 	}
 
@@ -35,6 +37,14 @@ public class OthersConfigurationParser {
 		int errorsCount = 0;
 		if (!ConfigurationPropertyParser.isSectionValid(condenseSection, "others.condense", silence)) return 1;
 		if (!ConfigurationPropertyParser.isBooleanValid(condenseSection.get("enabled"), "others.condense.enabled", silence)) errorsCount++;
+		return errorsCount;
+	}
+
+
+	private static int isListModuleValid(ConfigurationSection listSection, boolean silence) {
+		int errorsCount = 0;
+		if (!ConfigurationPropertyParser.isSectionValid(listSection, "others.list", silence)) return 1;
+		if (!ConfigurationPropertyParser.isBooleanValid(listSection.get("enabled"), "others.list.enabled", silence)) errorsCount++;
 		return errorsCount;
 	}
 

@@ -22,6 +22,7 @@ public class EconomyConfigurationParser {
 		ConfigurationSection balanceTopSection = economySection.getConfigurationSection("balanceTop");
 		ConfigurationSection worthSection = economySection.getConfigurationSection("worth");
 		ConfigurationSection ecoSection = economySection.getConfigurationSection("eco");
+		ConfigurationSection paySection = economySection.getConfigurationSection("pay");
 		ConfigurationSection sellSection = economySection.getConfigurationSection("sell");
 
 
@@ -29,6 +30,7 @@ public class EconomyConfigurationParser {
 		errorsCount += isBalanceTopModuleValid(balanceTopSection, silence);
 		errorsCount += isWorthModuleValid(worthSection, silence);
 		errorsCount += isEcoModuleValid(ecoSection, silence);
+		errorsCount += isPayModuleValid(paySection, silence);
 		errorsCount += isSellModuleValid(sellSection, silence);
 		return errorsCount;
 	}
@@ -62,6 +64,15 @@ public class EconomyConfigurationParser {
 		if (!ConfigurationPropertyParser.isSectionValid(ecoSection, "economy.eco", silence)) return 1;
 		if (!ConfigurationPropertyParser.isBooleanValid(ecoSection.get("enabled"), "economy.eco.enabled", silence)) errorsCount++;
 		if (!Main.getInstance().getConfiguration().isEconomyEcoModuleEnabled()) return 0;
+		return errorsCount;
+	}
+
+
+	private static int isPayModuleValid(ConfigurationSection paySection, boolean silence) {
+		int errorsCount = 0;
+		if (!ConfigurationPropertyParser.isSectionValid(paySection, "economy.pay", silence)) return 1;
+		if (!ConfigurationPropertyParser.isBooleanValid(paySection.get("enabled"), "economy.pay.enabled", silence)) errorsCount++;
+		if (!Main.getInstance().getConfiguration().isEconomyPayModuleEnabled()) return 0;
 		return errorsCount;
 	}
 

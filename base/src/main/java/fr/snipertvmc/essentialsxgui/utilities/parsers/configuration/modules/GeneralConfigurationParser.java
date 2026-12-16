@@ -32,6 +32,8 @@ public class GeneralConfigurationParser {
 		if (!ConfigurationPropertyParser.isBooleanValid(generalSection.get("skipDataEntryProcess"), "general.skipDataEntryProcess", silence)) errorsCount++;
 		errorsCount += areInstantCreationDefaultValuesValid(instantCreationDefaultValuesSection, generalSection.get("skipDataEntryProcess"), silence);
 		if (!ConfigurationPropertyParser.isPositiveValueValid(generalSection.get("dialogButtonsWidth"), "general.dialogButtonsWidth", silence)) errorsCount++;
+		if (!ConfigurationPropertyParser.isBooleanValid(generalSection.get("onlinePlayersOnly"), "general.onlinePlayersOnly", silence)) errorsCount++;
+		if (!ConfigurationPropertyParser.isBooleanValid(generalSection.get("useSkinsRestorerForPlayerHeads"), "general.useSkinsRestorerForPlayerHeads", silence)) errorsCount++;
 		return errorsCount;
 	}
 
@@ -47,6 +49,7 @@ public class GeneralConfigurationParser {
 		if (!isDefaultValueValid(instantCreationDefaultValuesSection.get("kitName"), "general.instantCreationDefaultValues.kitName", silence)) errorsCount++;
 		if (!isDefaultValueValid(instantCreationDefaultValuesSection.get("kitDelay"), "general.instantCreationDefaultValues.kitDelay", silence)) errorsCount++;
 		if (!isDefaultValueValid(instantCreationDefaultValuesSection.get("warpName"), "general.instantCreationDefaultValues.warpName", silence)) errorsCount++;
+		if (!isDefaultValueValid(instantCreationDefaultValuesSection.get("jailName"), "general.instantCreationDefaultValues.jailName", silence)) errorsCount++;
 		return errorsCount;
 	}
 
