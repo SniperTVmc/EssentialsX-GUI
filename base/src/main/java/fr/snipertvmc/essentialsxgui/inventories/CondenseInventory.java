@@ -11,6 +11,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
@@ -126,6 +127,18 @@ public class CondenseInventory extends FastInv {
 		event.setCancelled(false);
 		if (reservedSlots.contains(event.getRawSlot())) {
 			event.setCancelled(true);
+		}
+	}
+
+
+	@Override
+	public void onDrag(InventoryDragEvent event) {
+		event.setCancelled(false);
+		for (Integer slot : event.getRawSlots()) {
+			if (reservedSlots.contains(slot)) {
+				event.setCancelled(true);
+				break;
+			}
 		}
 	}
 
