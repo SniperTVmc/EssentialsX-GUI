@@ -1,6 +1,7 @@
 package fr.snipertvmc.essentialsxgui.infrastructure.models.files;
 
 import com.cryptomorin.xseries.XMaterial;
+import fr.snipertvmc.essentialsxgui.Main;
 import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGEntryType;
 import fr.snipertvmc.essentialsxgui.infrastructure.enums.EXGLang;
 import fr.snipertvmc.essentialsxgui.libraries.exglib.Pair;
@@ -8,6 +9,7 @@ import fr.snipertvmc.essentialsxgui.utilities.ConsoleLogger;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
+import java.io.File;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,6 +39,22 @@ public class ConfigurationFile extends BaseFile {
 	public EXGLang getLang() {
 		String langString = getYamlConfiguration().getString("general.lang", EXGLang.ENGLISH.getKey());
 		return EXGLang.getByKey(langString.toLowerCase());
+	}
+
+	public boolean isThemeValid() {
+		String theme = getYamlConfiguration().getString("general.theme");
+		File themeDirectory = new File(Main.getInstance().getDataFolder(), "themes/" + theme);
+		String themePath = "themes/" + theme + "/theme.yml";
+		boolean existsAsResource = Main.getInstance().getResource(themePath) != null;
+		return (themeDirectory.exists() && themeDirectory.isDirectory()) || existsAsResource;
+	}
+
+	public String getTheme() {
+		String theme = getYamlConfiguration().getString("general.theme");
+		if (!isThemeValid()) {
+			return "default";
+		}
+		return theme;
 	}
 
 	public ZoneId getDateTimezone() {

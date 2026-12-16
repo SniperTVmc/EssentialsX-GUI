@@ -1,8 +1,6 @@
 package fr.snipertvmc.essentialsxgui.infrastructure.enums;
 
 import java.util.Arrays;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 public enum EXGInventory {
 
@@ -79,7 +77,7 @@ public enum EXGInventory {
 
 
 	EXGInventory(String filePath, String fileVersion) {
-		this.filePath = "inventories/" + filePath;
+		this.filePath = filePath;
 		this.fileName = filePath.split("/")[filePath.split("/").length - 1].replace(".yml", "");
 
 		this.fileVersion = fileVersion;
@@ -101,27 +99,12 @@ public enum EXGInventory {
 	}
 
 
-	public static Set<String> getAllPaths() {
-		return Arrays.stream(EXGInventory.values())
-				.map(EXGInventory::getFilePath)
-				.collect(Collectors.toUnmodifiableSet());
-	}
-
-
 	// -------------------------------------------------- //
 
 
 	public static EXGInventory getByPath(String path) {
 		return Arrays.stream(EXGInventory.values())
 				.filter(inventory -> inventory.getFilePath().equalsIgnoreCase(path))
-				.findFirst()
-				.orElse(null);
-	}
-
-
-	public static EXGInventory getByName(String name) {
-		return Arrays.stream(EXGInventory.values())
-				.filter(inventory -> inventory.getFileName().equalsIgnoreCase(name))
 				.findFirst()
 				.orElse(null);
 	}
