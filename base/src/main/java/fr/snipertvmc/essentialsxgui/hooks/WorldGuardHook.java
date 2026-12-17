@@ -20,23 +20,7 @@ public class WorldGuardHook {
 	// -------------------------------------------------- //
 
 
-	public boolean isSupported() {
-		try {
-			Class.forName("com.sk89q.worldguard.WorldGuard");
-			return true;
-
-		} catch (ClassNotFoundException e) {
-			return false;
-		}
-	}
-
-
-	// -------------------------------------------------- //
-
-
 	public List<ProtectedRegion> getPlayerRegions(Player player) {
-
-		if (!isSupported()) return List.of();
 
 		RegionContainer regionContainer =  WorldGuard.getInstance().getPlatform().getRegionContainer();
 		World wgWorld = BukkitAdapter.adapt(player.getWorld());
@@ -52,8 +36,6 @@ public class WorldGuardHook {
 
 
 	public boolean canExecuteCommand(Player player, String command) {
-
-		if (!isSupported()) return true;
 
 		List<ProtectedRegion> regions = getPlayerRegions(player);
 		if (regions == null || regions.isEmpty()) return true;

@@ -1,19 +1,23 @@
 package fr.snipertvmc.essentialsxgui.hooks;
 
+import me.clip.placeholderapi.PlaceholderAPI;
+import org.bukkit.entity.Player;
+
+import java.util.List;
+
 public class PlaceholderAPIHook {
 
 
 	// -------------------------------------------------- //
 
 
-	public boolean isSupported() {
-		try {
-			Class.forName("me.clip.placeholderapi.PlaceholderAPI");
-			return true;
+	public String setPlaceholders(Player player, String text) {
+		return PlaceholderAPI.setPlaceholders(player, text);
+	}
 
-		} catch (ClassNotFoundException e) {
-			return false;
-		}
+
+	public List<String> setPlaceholders(Player player, List<String> text) {
+		return PlaceholderAPI.setPlaceholders(player, text);
 	}
 
 

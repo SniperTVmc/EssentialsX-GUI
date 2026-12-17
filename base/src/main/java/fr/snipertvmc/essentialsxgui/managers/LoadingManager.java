@@ -453,21 +453,21 @@ public class LoadingManager {
 
 
 	public void checkForPlaceholderAPISupport() {
-		if (Main.getInstance().getHookManager().getPlaceholderAPIHook().isSupported()) {
+		if (Main.getInstance().getHookManager().isPlaceholderAPISupported()) {
 			ConsoleLogger.console("\t§6EssentialsX-GUI: §bPlaceholderAPI found. Placeholder support enabled.");
 		}
 	}
 
 
 	public void checkForSkinsRestorerSupport() {
-		if (Main.getInstance().getHookManager().getSkinsRestorerHook().isSupported()) {
+		if (Main.getInstance().getHookManager().isSkinsRestorerSupported()) {
 			ConsoleLogger.console("\t§6EssentialsX-GUI: §bSkinsRestorer found. SkinsRestorer support enabled.");
 		}
 	}
 
 
 	public void checkForVaultSupport() {
-		if (Main.getInstance().getHookManager().getVaultHook().isSupported()) {
+		if (Main.getInstance().getHookManager().isVaultSupported()) {
 			ConsoleLogger.console("\t§6EssentialsX-GUI: §bVault found. Vault support enabled.");
 
 		} else {
@@ -478,7 +478,7 @@ public class LoadingManager {
 
 
 	public void checkForWorldGuardSupport() {
-		if (Main.getInstance().getHookManager().getWorldGuardHook().isSupported()) {
+		if (Main.getInstance().getHookManager().isWorldGuardSupported()) {
 			ConsoleLogger.console("\t§6EssentialsX-GUI: §bWorldGuard found. WorldGuard support enabled.");
 		}
 	}

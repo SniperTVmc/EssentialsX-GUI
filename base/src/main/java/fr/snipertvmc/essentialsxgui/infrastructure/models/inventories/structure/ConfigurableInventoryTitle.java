@@ -1,7 +1,6 @@
 package fr.snipertvmc.essentialsxgui.infrastructure.models.inventories.structure;
 
 import fr.snipertvmc.essentialsxgui.Main;
-import me.clip.placeholderapi.PlaceholderAPI;
 import org.bukkit.entity.Player;
 
 import java.util.Map;
@@ -57,8 +56,8 @@ public class ConfigurableInventoryTitle {
 
 
 	private void applyPlaceholders(Player player) {
-		if (Main.getInstance().getHookManager().getPlaceholderAPIHook().isSupported()) {
-			title = PlaceholderAPI.setPlaceholders(player, title);
+		if (Main.getInstance().getHookManager().isPlaceholderAPISupported()) {
+			title = Main.getInstance().getHookManager().getPlaceholderAPIHook().setPlaceholders(player, title);
 		}
 	}
 

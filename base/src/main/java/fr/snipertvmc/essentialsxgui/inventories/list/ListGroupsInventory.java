@@ -60,7 +60,7 @@ public class ListGroupsInventory extends PaginatedFastInv {
 		for (String groupName : onlineGroupsName.stream().sorted(Comparator.naturalOrder()).toList()) {
 			int groupOnlineCount = (int) Bukkit.getOnlinePlayers().stream()
 					.map(p -> (Player) p)
-					.filter(p -> Main.getInstance().getHookManager().getVaultHook().isPlayerInGroup(p, groupName))
+					.filter(p -> Main.getInstance().getHookManager().isVaultSupported() && Main.getInstance().getHookManager().getVaultHook().isPlayerInGroup(p, groupName))
 					.filter(p -> Main.getInstance().getHookManager().getEssentialsHook().isPlayerVisible(player, p))
 					.count();
 			if (groupOnlineCount == 0) continue;

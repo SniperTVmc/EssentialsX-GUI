@@ -8,22 +8,22 @@ public class HookManager {
 	// -------------------------------------------------- //
 
 
-	private final EssentialsHook essentialsHook;
-	private final PlaceholderAPIHook placeholderAPIHook;
-	private final SkinsRestorerHook skinsRestorerHook;
-	private final VaultHook vaultHook;
-	private final WorldGuardHook  worldGuardHook;
+	private EssentialsHook essentialsHook = null;
+	private PlaceholderAPIHook placeholderAPIHook = null;
+	private SkinsRestorerHook skinsRestorerHook = null;
+	private VaultHook vaultHook = null;
+	private WorldGuardHook  worldGuardHook = null;
 
 
 	// -------------------------------------------------- //
 
 
 	public HookManager() {
-		essentialsHook = new EssentialsHook();
-		placeholderAPIHook = new PlaceholderAPIHook();
-		skinsRestorerHook = new SkinsRestorerHook();
-		vaultHook = new VaultHook();
-		worldGuardHook = new WorldGuardHook();
+		if (isEssentialsSupported()) essentialsHook = new EssentialsHook();
+		if (isPlaceholderAPISupported()) placeholderAPIHook = new PlaceholderAPIHook();
+		if (isSkinsRestorerSupported()) skinsRestorerHook = new SkinsRestorerHook();
+		if (isVaultSupported()) vaultHook = new VaultHook();
+		if (isWorldGuardSupported()) worldGuardHook = new WorldGuardHook();
 	}
 
 
@@ -44,6 +44,59 @@ public class HookManager {
 	}
 	public WorldGuardHook getWorldGuardHook() {
 		return worldGuardHook;
+	}
+
+
+	// -------------------------------------------------- //
+
+
+	public boolean isEssentialsSupported() {
+		try {
+			Class.forName("com.earth2me.essentials.Essentials");
+			return true;
+		} catch (ClassNotFoundException e) {
+			return false;
+		}
+	}
+
+
+	public boolean isPlaceholderAPISupported() {
+		try {
+			Class.forName("me.clip.placeholderapi.PlaceholderAPI");
+			return true;
+		} catch (ClassNotFoundException e) {
+			return false;
+		}
+	}
+
+
+	public boolean isSkinsRestorerSupported() {
+		try {
+			Class.forName("net.skinsrestorer.api.SkinsRestorer");
+			return true;
+		} catch (ClassNotFoundException e) {
+			return false;
+		}
+	}
+
+
+	public boolean isVaultSupported() {
+		try {
+			Class.forName("net.milkbowl.vault.permission.Permission");
+			return true;
+		} catch (ClassNotFoundException e) {
+			return false;
+		}
+	}
+
+
+	public boolean isWorldGuardSupported() {
+		try {
+			Class.forName("com.sk89q.worldguard.WorldGuard");
+			return true;
+		} catch (ClassNotFoundException e) {
+			return false;
+		}
 	}
 
 

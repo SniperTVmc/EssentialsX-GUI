@@ -16,22 +16,7 @@ public class SkinsRestorerHook {
 	// -------------------------------------------------- //
 
 
-	private SkinsRestorer skinsRestorer;
-
-
-	// -------------------------------------------------- //
-
-
-	public boolean isSupported() {
-		try {
-			Class.forName("net.skinsrestorer.api.SkinsRestorer");
-			skinsRestorer = SkinsRestorerProvider.get();
-			return true;
-
-		} catch (ClassNotFoundException e) {
-			return false;
-		}
-	}
+	private final SkinsRestorer skinsRestorer = SkinsRestorerProvider.get();
 
 
 	// -------------------------------------------------- //

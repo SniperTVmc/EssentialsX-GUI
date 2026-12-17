@@ -89,7 +89,7 @@ public class ListPlayersInventory extends PaginatedFastInv {
 
 		return Bukkit.getOnlinePlayers().stream()
 				.map(p -> (Player) p)
-				.filter(p -> groupName == null || vaultHook.isPlayerInGroup(p, groupName))
+				.filter(p -> groupName == null || (Main.getInstance().getHookManager().isVaultSupported() && vaultHook.isPlayerInGroup(p, groupName)))
 				.filter(p -> essentialsHook.isPlayerVisible(viewer, p))
 				.sorted(Comparator.comparing(Player::getName))
 				.toList();

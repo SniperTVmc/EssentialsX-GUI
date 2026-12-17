@@ -8,7 +8,6 @@ import fr.snipertvmc.essentialsxgui.Main;
 import fr.snipertvmc.essentialsxgui.libraries.exglib.Pair;
 import fr.snipertvmc.essentialsxgui.libraries.fastinv.ItemBuilder;
 import fr.snipertvmc.essentialsxgui.utilities.parsers.items.ConfigurableItemParser;
-import me.clip.placeholderapi.PlaceholderAPI;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
@@ -201,8 +200,8 @@ public class ConfigurableItem {
 
 	private void applyDisplayName(Player player, ItemBuilder itemBuilder) {
 		if (displayName != null) {
-			if (Main.getInstance().getHookManager().getPlaceholderAPIHook().isSupported()) {
-				itemBuilder.name(PlaceholderAPI.setPlaceholders(player, displayName));
+			if (Main.getInstance().getHookManager().isPlaceholderAPISupported()) {
+				itemBuilder.name(Main.getInstance().getHookManager().getPlaceholderAPIHook().setPlaceholders(player, displayName));
 			} else {
 				itemBuilder.name(displayName);
 			}
@@ -212,8 +211,8 @@ public class ConfigurableItem {
 
 	private void applyLore(Player player, ItemBuilder itemBuilder) {
 		if (lore != null) {
-			if (Main.getInstance().getHookManager().getPlaceholderAPIHook().isSupported()) {
-				itemBuilder.lore(new ArrayList<>(PlaceholderAPI.setPlaceholders(player, lore)));
+			if (Main.getInstance().getHookManager().isPlaceholderAPISupported()) {
+				itemBuilder.lore(new ArrayList<>(Main.getInstance().getHookManager().getPlaceholderAPIHook().setPlaceholders(player, lore)));
 			} else {
 				itemBuilder.lore(new ArrayList<>(lore));
 			}

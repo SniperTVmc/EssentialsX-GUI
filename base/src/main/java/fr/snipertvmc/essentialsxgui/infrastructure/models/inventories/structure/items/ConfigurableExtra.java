@@ -133,7 +133,7 @@ public class ConfigurableExtra {
 		if (skullOwner == null || skullOwner.isEmpty()) return;
 
 		itemBuilder.meta(SkullMeta.class, skullMeta -> {
-			if (Main.getInstance().getHookManager().getSkinsRestorerHook().isSupported() && Main.getInstance().getConfiguration().useSkinsRestorerForPlayerHeads()) {
+			if (Main.getInstance().getHookManager().isSkinsRestorerSupported() && Main.getInstance().getConfiguration().useSkinsRestorerForPlayerHeads()) {
 				Optional<SkinProperty> skinProperty = Main.getInstance().getHookManager().getSkinsRestorerHook().getSkinProperty(skullOwner);
 				if (skinProperty.isPresent()) {
 					applySkinProperty(skullMeta, skullOwner, skinProperty.get());
