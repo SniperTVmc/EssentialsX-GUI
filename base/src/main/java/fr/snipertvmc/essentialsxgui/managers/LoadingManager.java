@@ -67,7 +67,6 @@ public class LoadingManager {
 		checkForPlaceholderAPISupport();
 		checkForSkinsRestorerSupport();
 		checkForVaultSupport();
-		checkForWorldGuardSupport();
 		checkForUpdates(false);
 		if (detailedLoading) ConsoleLogger.console("\t§6EssentialsX-GUI: §7Server configuration analysis §fcompleted§7.");
 
@@ -473,13 +472,6 @@ public class LoadingManager {
 		} else {
 			ConsoleLogger.console("\t§6EssentialsX-GUI: §cVault not found. Some features will not be available.");
 			ConsoleLogger.console("\t§6EssentialsX-GUI: §cCheck wiki for more information about Vault and how to install it.");
-		}
-	}
-
-
-	public void checkForWorldGuardSupport() {
-		if (Main.getInstance().getHookManager().isWorldGuardSupported()) {
-			ConsoleLogger.console("\t§6EssentialsX-GUI: §bWorldGuard found. WorldGuard support enabled.");
 		}
 	}
 

@@ -110,14 +110,8 @@ public class JailsInventory extends PaginatedFastInv {
 			setItem(config.getCreateJailItem().getSlot(), config.getCreateJailItem()
 					.build(player), e -> {
 
-				if (Main.getInstance().getPlayerManager().getPlayer(player).canDo("setjail", "essentials.setjail")) {
-					createNewJail(player);
-					SoundsUtils.playSound(player, EXGSound.GUI_CLICK);
-					return;
-				}
-
-				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.NO_PERMISSION, null));
-				SoundsUtils.playSound(player, EXGSound.ACTION_FAILURE);
+				createNewJail(player);
+				SoundsUtils.playSound(player, EXGSound.GUI_CLICK);
 			});
 		}
 	}

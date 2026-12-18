@@ -1,6 +1,9 @@
 package fr.snipertvmc.essentialsxgui.managers;
 
-import fr.snipertvmc.essentialsxgui.hooks.*;
+import fr.snipertvmc.essentialsxgui.hooks.EssentialsHook;
+import fr.snipertvmc.essentialsxgui.hooks.PlaceholderAPIHook;
+import fr.snipertvmc.essentialsxgui.hooks.SkinsRestorerHook;
+import fr.snipertvmc.essentialsxgui.hooks.VaultHook;
 
 public class HookManager {
 
@@ -12,7 +15,6 @@ public class HookManager {
 	private PlaceholderAPIHook placeholderAPIHook = null;
 	private SkinsRestorerHook skinsRestorerHook = null;
 	private VaultHook vaultHook = null;
-	private WorldGuardHook  worldGuardHook = null;
 
 
 	// -------------------------------------------------- //
@@ -23,7 +25,6 @@ public class HookManager {
 		if (isPlaceholderAPISupported()) placeholderAPIHook = new PlaceholderAPIHook();
 		if (isSkinsRestorerSupported()) skinsRestorerHook = new SkinsRestorerHook();
 		if (isVaultSupported()) vaultHook = new VaultHook();
-		if (isWorldGuardSupported()) worldGuardHook = new WorldGuardHook();
 	}
 
 
@@ -41,9 +42,6 @@ public class HookManager {
 	}
 	public VaultHook getVaultHook() {
 		return vaultHook;
-	}
-	public WorldGuardHook getWorldGuardHook() {
-		return worldGuardHook;
 	}
 
 
@@ -83,16 +81,6 @@ public class HookManager {
 	public boolean isVaultSupported() {
 		try {
 			Class.forName("net.milkbowl.vault.permission.Permission");
-			return true;
-		} catch (ClassNotFoundException e) {
-			return false;
-		}
-	}
-
-
-	public boolean isWorldGuardSupported() {
-		try {
-			Class.forName("com.sk89q.worldguard.WorldGuard");
 			return true;
 		} catch (ClassNotFoundException e) {
 			return false;

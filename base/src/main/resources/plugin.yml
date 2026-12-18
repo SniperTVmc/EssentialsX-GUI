@@ -15,7 +15,6 @@ depend:
   - Essentials
 softdepend:
   - PlaceholderAPI
-  - WorldGuard
   - Vault
   - SkinsRestorer
 

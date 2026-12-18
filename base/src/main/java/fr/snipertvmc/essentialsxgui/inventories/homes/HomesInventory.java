@@ -132,14 +132,8 @@ public class HomesInventory extends PaginatedFastInv {
 			setItem(config.getCreateHomeItem().getSlot(), config.getCreateHomeItem()
 					.build(player), e -> {
 
-				if (Main.getInstance().getPlayerManager().getPlayer(player).canDo("sethome", "essentials.sethome")) {
-					createNewHome(player);
-					SoundsUtils.playSound(player, EXGSound.GUI_CLICK);
-					return;
-				}
-
-				TextUtils.sendMessageToCommandSender(player, MessagesUtils.getString(EXGMessage.NO_PERMISSION, null));
-				SoundsUtils.playSound(player, EXGSound.ACTION_FAILURE);
+				createNewHome(player);
+				SoundsUtils.playSound(player, EXGSound.GUI_CLICK);
 			});
 		}
 	}

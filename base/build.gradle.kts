@@ -44,9 +44,9 @@ repositories {
         url = uri("https://repo.faststats.dev/releases")
     }
 
-    // WorldGuard, VaultAPI
+    // VaultAPI
     maven {
-        url = uri("https://maven.enginehub.org/repo/")
+        url = uri("https://jitpack.io/")
     }
 
     // SkinsRestorer
@@ -68,7 +68,6 @@ dependencies {
     compileOnly("com.github.cryptomorin:XSeries:14.0.0")
     compileOnly("net.kyori:adventure-text-minimessage:4.26.1")
     compileOnly("net.kyori:adventure-platform-bukkit:4.4.1")
-    compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.17")
     compileOnly("com.github.MilkBowl:VaultAPI:1.7.1")
     compileOnly("net.skinsrestorer:skinsrestorer-api:15.9.3")
 
