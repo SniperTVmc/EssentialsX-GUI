@@ -1,0 +1,37 @@
+---
+title: "🌋 Bedrock support"
+description: Optional Bedrock support via GeyserMC and Floodgate.
+---
+
+## Introduction
+
+EssentialsX-GUI is a Java-based plugin for Bukkit/Spigot/Paper servers. It does not natively support Bedrock clients.
+However, it can be used with GeyserMC and Floodgate to allow Bedrock players to connect to the server.
+
+<Callout type="warning">
+The GUIs used are the same as those used for Java players.
+Some GUIs may not display correctly on Bedrock clients due to differences in how the two platforms handle inventory and GUI rendering.
+Support native Bedrock GUIs is not currently planned, but may be considered in the future.
+</Callout>
+
+## How to configure the plugin for Bedrock support
+
+Well, the plugin does not require any special configuration for Bedrock support.
+However, you may want to consider the following:
+
+1. You can set `general.skipDataEntryProcess` to `true` to skip the data entry process for Bedrock players.
+   This will allow Bedrock players to create home, kit, warp and jail without having to enter their data in the chat for example.
+   They will still be able to use the GUIs to edit their data, but they will not be prompted to enter their data in the chat
+   when they first create their home, kit, warp or jail.
+
+2. A few items has multiple actions depending on the click type (left, right, shift-left, shift-right).
+   Every bedrock client doesn't support all click types, so some actions may not be available to Bedrock players.
+
+3. Native bedrock GUIs are not supported, so some GUIs may not display correctly on Bedrock clients.
+   Support for native Bedrock GUIs is not currently planned, but may be considered in the future.
+
+## Troubleshooting
+
+If you encounter issues with Bedrock players not being able to use the plugin correctly,
+report them on the [Discord server](https://discord.gg/fSzK79TAYf) or by creating an
+issue on the [GitHub repository](https://github.com/SniperTVmc/EssentialsX-GUI/issues).
