@@ -35,7 +35,10 @@ homes:
       displayName: "&aCreate home"
 ```
 
-The shipped inventory format is `fileVersion: "2.0"`. Keep this value unless a release's bundled files explicitly require an update; changing it is not a way to opt into new settings. Each inventory's root key, such as `homes`, must match the key in the shipped file.
+The shipped inventory format is `fileVersion: "2.0"`.
+Keep this value unless a release's bundled files explicitly require an update.
+Changing it is not a way to opt into new settings.
+Each inventory's root key, such as `homes`, must match the key in the shipped file.
 
 ## Inventory-level settings
 
@@ -47,15 +50,20 @@ The shipped inventory format is `fileVersion: "2.0"`. Keep this value unless a r
 | `borderItem` | Optional item configuration repeated across the slot list in `borderItem.slot`. |
 | `items` | Named item configurations for controls and dynamic content. |
 
-Not every inventory uses `inventoryScheme`; some use fixed item slots instead. Inventory implementations may also ignore an item's `slot` when its content is dynamically placed in scheme slots. Check the comments in the specific shipped YAML before changing a slot or scheme.
+Not every inventory uses `inventoryScheme`; some use fixed item slots instead.
+Inventory implementations may also ignore an item's `slot` when its content is dynamically placed in scheme slots.
+Check the comments in the specific shipped YAML before changing a slot or scheme.
 
 ### Slot numbering
 
-Slots are zero-based, from `0` to `(rows × 9) - 1`. An item's `slot` accepts one number or a list of numbers. The `borderItem.slot` setting is a list of slots.
+Slots are zero-based, from `0` to `(rows × 9) - 1`.
+An item's `slot` accepts one number or a list of numbers.
+The `borderItem.slot` setting is a list of slots.
 
 ## Item settings
 
-Named items under `items` support the following properties. Some properties are optional or ignored for specific dynamic items; retain the structure of the matching shipped item.
+Named items under `items` support the following properties.
+Some properties are optional or ignored for specific dynamic items; retain the structure of the matching shipped item.
 
 | Property | Description |
 | --- | --- |

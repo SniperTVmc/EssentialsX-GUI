@@ -39,8 +39,8 @@ The Gradle build also configures a Paper run task and downloads EssentialsX 2.22
 No `src/test` sources are currently included in the repository scan. Use the smallest practical runtime verification:
 
 1. Build the JAR.
-2. Start a clean Paper 1.21.11 test server.
-3. Install EssentialsX 2.22.0.
+2. Start a clean Paper test server on latest Minecraft version.
+3. Install latest EssentialsX stable version.
 4. Place the built JAR in `plugins/`.
 5. Verify startup, database connection, `/essentialsxgui help`, and each changed GUI.
 
@@ -65,8 +65,6 @@ Keep command interception in `AbstractEssentialsCommand.tryExecute`: the module 
 4. Implement the Bukkit inventory class with fixed and dynamic item slots.
 5. Add pagination only when the data set can exceed one scheme page.
 6. Use `enabled`, `slot`, `material`, `displayName`, `lore`, and `extra.clickActions` consistently.
-
-📸 **Visual placeholder (Screenshot)**: Capture the new inventory in a local test server before submitting a theme or GUI change.
 
 ## Add an optional hook
 

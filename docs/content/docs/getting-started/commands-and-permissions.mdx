@@ -3,7 +3,8 @@ title: "🗣️ Commands and permissions"
 description: The plugin command, intercepted EssentialsX commands, aliases, and feature permissions.
 ---
 
-EssentialsX-GUI listens for supported EssentialsX commands and opens a GUI instead of running the normal EssentialsX text workflow when module and permissions match.
+EssentialsX-GUI listens for supported EssentialsX commands and opens a GUI
+instead of running the normal EssentialsX command.
 
 ## Plugin command
 
@@ -18,23 +19,28 @@ Aliases: `/essentialsxgui`, `/exg`, `/egui`, `/essentialsgui`.
 
 All subcommands first require `essentialsxgui.command.essentialsxgui`. The plugin permissions default to operators.
 
-## Intercepted EssentialsX commands
+## Supported EssentialsX features
 
-| Feature | Aliases registered by the plugin |
-| --- | --- |
-| Homes | `home`, `homes`, `ehome`, `ehomes` |
-| Kits | `kit`, `kits`, `ekit`, `ekits` |
-| Warps | `warp`, `warps`, `ewarp`, `ewarps` |
-| Whois | `whois`, `ewhois` |
-| Economy | `baltop`, `balancetop`, `ebaltop`, `ebalancetop`; `worth`, `price`, `eworth`, `eprice`; `eco`, `economy`, `eeco`, `eeconomy`; `pay`, `epay`; `sell`, `esell` |
-| Punishments | `kick`, `ekick`; `kickall`, `ekickall`; `ban`, `eban`; `tempban`, `etempban`; `banip`, `ebanip`, `tempbanip`, `etempbanip`; `mute`, `emute`; `jail`, `ejail`, `jails`, `ejails`, `togglejail`, `etogglejail`, `tjail`, `etjail`; `jailedplayers`, `ejailedplayers`, `ejp`, `ejailed`, `unjail`, `eunjail` |
-| Other | `condense`, `econdense`; list aliases when Vault is available |
+| Feature | Default commands | Note |
+| --- | --- | --- |
+| Homes | `home`, `homes` | Opens the homes GUI |
+| Kits | `kit`, `kits` | Opens the kits GUI |
+| Warps | `warp`, `warps` | Opens the warps GUI |
+| Whois | `whois`, `ewhois` | Opens the whois GUI |
+| Economy | `baltop`, `balancetop`, `worth`, `price`, `eco`, `economy`, `pay`, `sell` | Opens the economy GUIs |
+| Punishments | `kick`, `kickall`, `ban`, `tempban`, `banip`, `tempbanip`, `mute`, `jail`, `jails`, `jailedplayers` | Opens the punishments GUI |
+| Condense | `condense` | Open the condense GUI |
+| Condense | `list` | Open the list GUI (Vault is required) |
 
-List aliases include `list`, `elist`, `who`, `ewho`, `plist`, `eplist`, `playerlist`, `eplayerlist`, `online`, and `eonline`.
+Aliases of EssentialsX commands are also supported. Check the [EssentialsX documentation](https://essentialsx.net/commands) for a full list of commands and aliases.
 
 ## Permission behavior
 
-For intercepted EssentialsX commands, the player must have the corresponding EssentialsX permission. Examples include `essentials.home`, `essentials.kit`, `essentials.warp`, `essentials.whois`, `essentials.balancetop`, `essentials.sell`, `essentials.ban`, and `essentials.togglejail`.
+To use EssentialsX commands, the player must have the corresponding EssentialsX permission.
+Examples include `essentials.home`, `essentials.kit`, `essentials.warp`, `essentials.whois`, `essentials.balancetop`,
+`essentials.sell`, `essentials.ban`, and `essentials.togglejail`.
+
+Check the [EssentialsX permissions documentation](https://essentialsx.net/permissions) for a full list of permissions.
 
 Additional plugin permissions:
 
@@ -47,4 +53,4 @@ Additional plugin permissions:
 | `essentialsxgui.kits.admin` | OP | Manage kits in admin mode |
 | `essentialsxgui.warps.admin` | OP | Manage warps in admin mode |
 
-The plugin also respects EssentialsX permissions such as offline-target permissions and exemption checks. See [Modules](/docs/configuration/modules).
+The plugin also respects EssentialsX permissions such as offline-target permissions, exemption checks or limits.

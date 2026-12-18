@@ -8,7 +8,7 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 <Steps>
   <Step>
     ### Stop the server
-    Back up the server and stop it cleanly before adding or replacing plugin JARs.
+    Stop the server before adding or replacing the plugin JAR.
   </Step>
   <Step>
     ### Install EssentialsX
@@ -24,21 +24,25 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
   </Step>
   <Step>
     ### Verify
-    Run `/essentialsxgui help` and check startup for EssentialsX, database, and theme status.
+    Check the console in case of any startup errors.
   </Step>
 </Steps>
 
-## First startup
+## On startup
 
-The plugin creates missing configuration, language, theme, inventory, and database files. It validates file versions and keeps a timestamped copy in the original directory when a YAML file must be upgraded.
+The plugin check for missing configuration, language, theme, inventory, and database files and creates them if they are not found.
+Then if a file version is outdated, the plugin creates a backup of the file and restores the default version.
 
 <Callout type="warn">
-Do not edit a backup file in place. Edit the restored/default file after the backup has been created.
+Do not edit a backup file. Edit the restored/default file after the backup has been created.
+The backup file is only for reference, to avoid losing your previous configuration.
+You can safely delete the backup files after you have confirmed that the restored/default files are working as expected.
 </Callout>
 
 ## Reload vs restart
 
-Use `/essentialsxgui reload` to reload YAML files, database configuration, tasks, and data. The reload permission is required.
+Use `/essentialsxgui reload` to reload YAML files, database configuration, tasks, and data.
+The reload permission is required.
 
 Use a full server restart after:
 

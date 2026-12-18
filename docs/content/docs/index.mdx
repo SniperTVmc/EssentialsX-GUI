@@ -3,12 +3,15 @@ title: "💠 EssentialsX-GUI"
 description: EssentialsX addon for reimagined commands as customizable inventory GUIs for Spigot & Paper (1.8+).
 ---
 
-EssentialsX-GUI is an unofficial addon that replaces supported EssentialsX commands with inventory-based interfaces. It covers homes, kits, warps, economy actions, player information, punishments, list groups, and condensing items.
+EssentialsX-GUI is an unofficial addon that replaces supported EssentialsX commands with inventory-based interfaces.
+It covers homes, kits, warps, economy actions, player information, punishments, list, and condensing items.
+More features are planned, and suggestions are welcome.
 
 If you have any questions, please check the [FAQ](/docs/guides/faq) or ask in the [Discord](https://discord.gg/fSzK79TAYf).
 
 <Callout type="info">
-EssentialsX-GUI requires EssentialsX. It does not replace EssentialsX or provide the underlying player data, permissions, homes, kits, warps, economy, or punishments.
+EssentialsX-GUI requires EssentialsX. It does not replace EssentialsX and will not work without it.
+Please ensure you have EssentialsX installed and working before using EssentialsX-GUI.
 </Callout>
 
 ## Choose a guide
@@ -24,18 +27,19 @@ EssentialsX-GUI requires EssentialsX. It does not replace EssentialsX or provide
     Customize inventory layouts, items, actions, and pagination.
   </Card>
   <Card title="Developers" href="/docs/developers/architecture">
-    Understand modules, lifecycle, hooks, and EssentialsX version isolation.
+    Understand modules, lifecycle, hooks, and EssentialsX version compatibility.
   </Card>
 </Cards>
 
-## Supported workflows
+## Supported features
 
 - Manage homes, kits, and warps through paginated inventories.
 - Preview and receive kits, edit kit contents, and give kits to players.
-- Use balance top, worth, sell, pay, and economy administration interfaces.
-- Display player details with `/whois`.
+- Use balance top, worth, sell, pay, and economy administration commands through GUIs.
+- Better view for player details using `/whois`.
 - Ban, mute, kick, and jail players through confirmation and selection GUIs.
-- List players and groups and condense items.
+- List players and their groups.
+- Condense items by using an inventory.
 - And more! See the [Player Guide](/docs/guides/player-guide) for a complete list of supported commands.
 
 ## Quick start
@@ -47,3 +51,13 @@ EssentialsX-GUI requires EssentialsX. It does not replace EssentialsX or provide
 5. Run `/essentialsxgui help`.
 
 Continue with [Prerequisites and compatibility](/docs/getting-started/prerequisites-and-compatibility).
+
+## AI Usage Disclosure
+
+The core codebase of EssentialsX-GUI was written by hand, without relying on AI generation.
+AI tools were only used sparingly as an assistant for code completion, refactoring, technical research, documentation,
+translations, and adapting snippets of the original EssentialsX code to ensure compatibility.
+
+This project does not depend on AI and can be fully maintained and developed without it.
+Under no circumstances should it be considered a "vibecoded" project.
+Making this distinction clear is very important to me, please respect that.

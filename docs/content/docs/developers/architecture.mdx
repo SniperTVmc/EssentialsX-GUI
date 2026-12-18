@@ -70,8 +70,11 @@ Important runtime managers include:
 
 ## Files and registries
 
-Commands in `fr.snipertvmc.essentialsxgui.commands` can use `@EssentialsXGUICommand`. `RegisterUtils` scans the plugin JAR, assigns the Bukkit command executor, and reports missing `plugin.yml` entries.
+Commands in `fr.snipertvmc.essentialsxgui.commands` can use `@EssentialsXGUICommand`.
+`RegisterUtils` scans the plugin JAR, assigns the Bukkit command executor, and reports missing `plugin.yml` entries.
 
-Events implement Bukkit `Listener`; `RegisterUtils` registers listeners found in the events package.
+Events implement Bukkit `Listener`.
+`RegisterUtils` registers listeners found in the events package.
 
-EssentialsX subcommands are registered in `CommandManager` by alias. They are intercepted through `EssentialsCommandListener` before normal command execution.
+EssentialsX subcommands are registered in `CommandManager` by alias.
+They are intercepted through `EssentialsCommandListener` before normal command execution.

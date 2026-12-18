@@ -11,29 +11,13 @@ EssentialsX-GUI must run alongside EssentialsX on a Bukkit-compatible server.
 | --- | --- |
 | Java | 21 or newer |
 | Server | Bukkit, Spigot, Paper, Purpur, Leaf, or another compatible server |
+| Minecraft | 1.8 or newer |
 | EssentialsX | 2.22.0 or newer |
-| Version module | `v2_22_0` for EssentialsX 2.22.0 and later |
-
-The plugin build targets Java 21 and Paper API 1.21.11. The README lists Minecraft Java Edition 1.8.8 through 26.2+, but runtime compatibility depends on the server API and inventory features in use.
-
-<Callout type="warning">
-EssentialsX 2.22.0 is the minimum enforced by the plugin hook. The README previously mentioned 2.21.2, so follow the current plugin version check in `EssentialsHook` if those references differ.
-</Callout>
-
-## EssentialsX version isolation
-
-The plugin loads a version-specific `EssentialsManager` implementation at runtime:
-
-- `v2_22_0` contains the implementation currently included as a build module.
-- The hook selects version-specific code for EssentialsX APIs.
-
-Older or future EssentialsX releases may expose different APIs. Do not report a server as compatible unless it starts successfully and passes the startup checks.
 
 ## Optional integrations
 
-- PlaceholderAPI: message placeholders
-- Vault: list and permission group support
-- WorldGuard: blocked-command region checks
+- PlaceholderAPI: allow use of placeholders in messages
+- Vault: required for the `/list` command
 - SkinsRestorer: optional player-head skins
 
 EssentialsX and the plugin JAR are required. Optional hooks only add their listed behavior. See [Integrations](/docs/guides/integrations).
