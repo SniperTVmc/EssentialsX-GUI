@@ -12,9 +12,11 @@ general:
 
 ## Theme folder
 
-Start with the shipped `themes/default/` folder and copy it to a new folder name. Keep the directory structure and filenames intact; the plugin loads known inventory paths rather than discovering arbitrary YAML files.
+Start with `themes/default/` folder and copy it to a new folder name.
+Keep the directory structure and filenames intact.
 
-The theme contains `theme.yml` plus inventory configuration files. You can change only the inventory files you need, keeping all other defaults.
+The theme contains `theme.yml` and inventory configuration files.
+You can change only the inventory files you need, keeping all other defaults.
 
 ## `theme.yml`
 
@@ -22,7 +24,7 @@ The theme metadata file contains:
 
 | Key | Purpose |
 | --- | --- |
-| `fileVersion` | Theme metadata format version. Leave at the shipped value. |
+| `fileVersion` | Theme metadata format version. Leave at the default unless a release's bundled files explicitly require an update. |
 | `name` | Human-readable theme name |
 | `description` | Short theme description |
 | `authors` | YAML list of theme authors |
@@ -38,7 +40,8 @@ authors: [ServerTeam]
 pluginVersion: "2.0.0"
 ```
 
-The plugin logs a compatibility warning when `pluginVersion` differs from the running plugin version. Check the console after changing plugin releases and compare your custom YAML files with the new shipped defaults; a warning does not automatically migrate custom layout choices.
+The plugin logs a compatibility warning when `pluginVersion` differs from the running plugin version.
+Check the console after changing plugin releases and compare your custom YAML files with the new defaults to ensure your theme is still compatible.
 
 ## Select and test a theme
 
@@ -51,4 +54,13 @@ The plugin logs a compatibility warning when `pluginVersion` differs from the ru
 
 See [Inventory configuration](/docs/customization/inventories) for the YAML fields and [Troubleshooting](/docs/guides/troubleshooting) if the selected theme does not load.
 
-📸 **Visual placeholder (Screenshot)**: Show the default and custom theme side by side in the same GUI.
+### Before and after examples
+
+<div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+  <a href="/not_modified_theme.png">
+    <img src="/not_modified_theme.png" alt="Not modified theme" />
+  </a>
+  <a href="/modified_theme.png">
+    <img src="/modified_theme.png" alt="Modified theme" />
+  </a>
+</div>

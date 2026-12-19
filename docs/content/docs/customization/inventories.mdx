@@ -35,10 +35,10 @@ homes:
       displayName: "&aCreate home"
 ```
 
-The shipped inventory format is `fileVersion: "2.0"`.
+The `fileVersion` is the inventory configuration format version.
 Keep this value unless a release's bundled files explicitly require an update.
 Changing it is not a way to opt into new settings.
-Each inventory's root key, such as `homes`, must match the key in the shipped file.
+Each inventory's root key, such as `homes`, must match the key in the file.
 
 ## Inventory-level settings
 
@@ -52,7 +52,7 @@ Each inventory's root key, such as `homes`, must match the key in the shipped fi
 
 Not every inventory uses `inventoryScheme`; some use fixed item slots instead.
 Inventory implementations may also ignore an item's `slot` when its content is dynamically placed in scheme slots.
-Check the comments in the specific shipped YAML before changing a slot or scheme.
+Check the comments in the specific YAML file before changing a slot or scheme.
 
 ### Slot numbering
 
@@ -63,7 +63,8 @@ The `borderItem.slot` setting is a list of slots.
 ## Item settings
 
 Named items under `items` support the following properties.
-Some properties are optional or ignored for specific dynamic items; retain the structure of the matching shipped item.
+Some properties are optional or ignored for specific dynamic items.
+Check the comments in the specific YAML file before changing a property.
 
 | Property | Description |
 | --- | --- |
@@ -88,13 +89,17 @@ Some properties are optional or ignored for specific dynamic items; retain the s
 | `updateItemInterval` | Non-negative update interval used by supported dynamic items. A value of `0` does not enable periodic updates. |
 | `amountValue` | Positive numeric value used by supported amount/duration controls. It can be a number or a list corresponding to a list of slots. |
 
-Some dynamic items require specific `extra` properties. For example, kit items require `clickActions` and an update interval, while amount/duration selector items require `amountValue`. Use the shipped file as the schema for each item rather than copying extras between unrelated inventories.
+Some dynamic items require specific `extra` properties.
+For example, kit items require `clickActions` and an update interval, while amount/duration selector items require `amountValue`.
+Use the default file as the schema for each item rather than copying extras between unrelated inventories.
 
 ## Dynamic content and pagination
 
 For scheme-aware inventories, the `1` characters identify slots used to display repeated or paginated content. Dynamic item definitions often have their `slot` ignored and are laid out in those positions. Fixed controls (search, close, back, and page buttons) normally use explicit slots.
 
-Where provided by a file, page controls use item definitions named `previousPageItem`, `nextPageItem`, and `currentPageItem`. The shipped examples use placeholders such as `{currentPage}`, `{previousPage}`, `{nextPage}`, and `{totalPages}`. These placeholders are not universal; use only the placeholders documented in that inventory's comments.
+Where provided by a file, page controls use item definitions named `previousPageItem`, `nextPageItem`, and `currentPageItem`.
+The default examples use placeholders such as `{currentPage}`, `{previousPage}`, `{nextPage}`, and `{totalPages}`.
+These placeholders are not universal, use only the placeholders documented in that inventory's comments.
 
 ## Special inventory settings
 
@@ -106,7 +111,8 @@ In `homes/homes.yml`, `bedHomeIcons` defines the materials and display labels us
 
 ### Whois placeholders
 
-`whois/whoisView.yml` has a top-level `onlyUsePlaceholderAPI` boolean. When enabled, the view uses PlaceholderAPI placeholders rather than EssentialsX-GUI's built-in placeholders. PlaceholderAPI must be installed for those placeholders to resolve; the shipped file warns that this can be less performant.
+`whois/whoisView.yml` has a top-level `onlyUsePlaceholderAPI` boolean. When enabled, the view uses PlaceholderAPI placeholders rather than EssentialsX-GUI's built-in placeholders.
+PlaceholderAPI must be installed for those placeholders to resolve, the file warns that this can be less performant.
 
 ### Balance-top ranking
 
@@ -132,12 +138,12 @@ The corresponding `*Reasons` inventory displays these values using `{reasonMater
 2. Copy the structure of the relevant file from `themes/default/`.
 3. Keep the root key, item names, file path, and `fileVersion` unchanged.
 4. Validate row count, scheme row lengths, allowed scheme characters, and slot bounds.
-5. Keep each item's supported placeholders and click action names from the shipped comments.
+5. Keep each item's supported placeholders and click action names from the default file.
 6. Start the server and inspect the console, then test each changed GUI and click path in-game.
 
 ## Configuration reference
 
-[![EssentialsX-GUI inventory configuration](../assets/inventory_example.png)](../assets/inventory_example.png)
+[![EssentialsX-GUI inventory configuration](/inventory_example.png)](/inventory_example.png)
 
 | Number | YAML Path | Description |
 | --- | --- | --- |
