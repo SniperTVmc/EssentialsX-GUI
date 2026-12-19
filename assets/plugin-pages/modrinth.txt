@@ -1,0 +1,154 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SniperTVmc/EssentialsX-GUI/refs/heads/Main/assets/essentialsx-gui.png" width="800" alt="EssentialsX-GUI logo">
+</p>
+
+# EssentialsX-GUI
+
+<p align="center">
+  <img src="https://img.shields.io/github/v/tag/SniperTVmc/EssentialsX-GUI?style=for-the-badge&label=Version&color=green" alt="Latest version">  <img src="https://img.shields.io/badge/Minecraft-1.8%2B-blue.svg?style=for-the-badge" alt="Minecraft 1.8 and newer">
+  <img src="https://img.shields.io/badge/Database-MySQL_|_MariaDB_|_SQLite-blue.svg?style=for-the-badge" alt="Supported databases: MySQL, MariaDB, and SQLite">
+  <a href="https://github.com/SniperTVmc/EssentialsX-GUI"><img src="https://img.shields.io/github/stars/SniperTVmc/EssentialsX-GUI?style=for-the-badge&color=yellow" alt="GitHub stars"></a>
+</p>
+
+<p align="center">
+  <strong>EssentialsX-GUI</strong> is an unofficial addon that makes EssentialsX features easier to use. Manage homes, kits, warps, player information, economy, and moderation through customizable inventories.
+</p>
+
+<p align="center">
+  <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/PsiZOQfxLnE" title="Lanceur de vidéo YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</p>
+
+Join the [Discord](https://discord.gg/fSzK79TAYf) to get support and stay up to date.
+
+## 🚀 | Features
+
+### ✨ General
+
+- **Customizable permissions** for every action, alongside EssentialsX permission checks.
+- **Database support**: SQLite, MySQL, and MariaDB (preferred for remote storage).
+- **Customizable interfaces**: Edit inventory layouts, item names, icons, and actions with themes.
+- **Customizable messages and sounds**, with English and French translations and PlaceholderAPI support.
+- **Lightweight and high-performance**, with an update checker.
+- Compatible with Java Edition servers such as Spigot, Paper, Purpur, and Leaf.
+
+<details>
+<summary><b>🏠 Homes</b></summary>
+
+- Create, search, teleport to, edit, and delete homes in a GUI.
+- Customize home display names and icons using chat, an anvil, a GUI, or the item in hand.
+- Configure a unique bed-home item, including per-world icons.
+- Use the per-player home item editor and preview.
+- Browse any number of homes with pagination.
+- EssentialsX home limits are respected.
+</details>
+
+<details>
+<summary><b>📦 Kits</b></summary>
+
+- Browse, preview, and claim kits in the player view.
+- Manage kits in the admin view: create, delete, edit contents, and give kits to a selected player.
+- Customize kit display names and icons using chat, an anvil, a GUI, or the item in hand.
+- Search and browse any number of kits with pagination.
+- EssentialsX kit permissions and cooldowns are respected.
+</details>
+
+<details>
+<summary><b>📍 Warps</b></summary>
+
+- Browse, search, and teleport to warps that players can access.
+- Manage warps in the admin view: create, delete, and teleport a selected player.
+- Customize warp display names and icons using chat, an anvil, a GUI, or the item in hand.
+- Browse any number of warps with pagination.
+- EssentialsX warp permissions are respected.
+</details>
+
+<details>
+<summary><b>🔍 Whois</b></summary>
+
+- View player information in a GUI or choose a player when no target is specified.
+- Information is organized into categories: identification, statistics, world location, server status, and punishments.
+- Sensitive information such as IP addresses follows EssentialsX permission checks.
+</details>
+
+<details>
+<summary><b>💰 Economy</b></summary>
+
+- View balance rankings and search item worth.
+- Manage the economy, pay players, and sell items through dedicated GUIs.
+- EssentialsX permissions and transaction rules are respected.
+</details>
+
+<details>
+<summary><b>👥 Player List</b></summary>
+
+- Browse online players with EssentialsX visibility rules, including vanished-player visibility.
+- Display primary permission groups when Vault and a permission provider are installed.
+</details>
+
+<details>
+<summary><b>🧱 Condense</b></summary>
+
+- Review and submit items for EssentialsX's condensing operation through a GUI.
+- EssentialsX handles item conversion and command costs.
+</details>
+
+<details>
+<summary><b>⚖️ Punishments</b></summary>
+
+- Use player selection, reason and duration selection, and confirmation GUIs for kick, ban, temporary ban, IP ban, mute, and jail workflows.
+- Manage jails and jailed players in-game.
+- EssentialsX executes punishments and enforces its permissions and configuration.
+</details>
+
+## ⌨️ | Commands & Permissions
+
+EssentialsX-GUI opens an inventory interface for supported EssentialsX commands. Players still need the corresponding EssentialsX permission.
+
+| Command | Description |
+| :--- | :--- |
+| `/home`, `/homes` | Browse, create, and manage homes |
+| `/kit`, `/kits` | Browse, preview, and claim kits |
+| `/warp`, `/warps` | Browse and use accessible warps |
+| `/whois` | View player information |
+| `/baltop`, `/worth`, `/eco`, `/pay`, `/sell` | Open economy interfaces |
+| `/list` | Browse online players and permission groups |
+| `/condense` | Open the condense interface |
+| `/kick`, `/ban`, `/tempban`, `/banip`, `/tempbanip`, `/mute`, `/jail`, `/jails`, `/jailedplayers` | Open punishment interfaces |
+| `/essentialsxgui help` | Display command help |
+| `/essentialsxgui about` | Display plugin information |
+| `/essentialsxgui reload` | Reload plugin files and data |
+| `/essentialsxgui debug` | Generate debug information |
+
+| Permission | Description |
+| :--- | :--- |
+| `essentialsxgui.command.essentialsxgui` | Use the base command and its subcommands |
+| `essentialsxgui.command.essentialsxgui.reload` | Reload the plugin |
+| `essentialsxgui.command.essentialsxgui.debug` | Generate debug information |
+| `essentialsxgui.kits.admin` | Manage kits in admin mode |
+| `essentialsxgui.warps.admin` | Manage warps in admin mode |
+| `essentialsxgui.admin.update` | Receive update notifications |
+
+Plugin permissions default to operators. See the [commands and permissions guide](https://essentialsxgui.mistivia.fr/docs/getting-started/commands-and-permissions) for details.
+
+## 🧩 | Requirements & Integrations
+
+- **Java 21+**
+- **Minecraft 1.8+** on a Bukkit-compatible server
+- **EssentialsX 2.22.0+**
+- **PlaceholderAPI** (optional): use placeholders in messages.
+- **Vault** (optional): required for permission groups in `/list`.
+- **SkinsRestorer** (optional): provide player-head skins for offline players.
+
+## ⁉️ | Support
+
+If you encounter any issues:
+
+1. **Check the Console**: It often provides clear hints about configuration mistakes.
+2. **Read the [Wiki](https://essentialsxgui.mistivia.fr/docs)**: Find setup and customization guides.
+3. **Join [Discord](https://discord.gg/fSzK79TAYf)**: Ask the community and staff for help.
+
+<p align="center">
+  <a href="https://github.com/SniperTVmc/EssentialsX-GUI">
+    <img src="https://img.shields.io/badge/GitHub-Source_Code-black?style=for-the-badge&logo=github" alt="View EssentialsX-GUI source code on GitHub">
+  </a>
+</p>

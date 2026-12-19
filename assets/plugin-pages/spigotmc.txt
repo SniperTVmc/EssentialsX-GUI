@@ -1,0 +1,223 @@
+[CENTER]
+[IMG]https://raw.githubusercontent.com/SniperTVmc/EssentialsX-GUI/refs/heads/Main/assets/essentialsx-gui.png[/IMG]
+
+[SIZE=6][B][COLOR=#00A8FF]EssentialsX-GUI[/COLOR][/B][/SIZE]
+[SIZE=4][I]The ultimate unofficial addon for EssentialsX that replaces commands with intuitive GUIs[/I][/SIZE]
+
+[IMG]https://img.shields.io/github/v/tag/SniperTVmc/EssentialsX-GUI?style=for-the-badge&label=Version&color=green[/IMG] [IMG]https://img.shields.io/badge/Minecraft-1.8%2B-blue.svg?style=for-the-badge[/IMG] [IMG]https://img.shields.io/badge/Database-MySQL_|_MariaDB_|_SQLite-blue.svg?style=for-the-badge[/IMG] [URL='https://github.com/SniperTVmc/EssentialsX-GUI'][IMG]https://img.shields.io/github/stars/SniperTVmc/EssentialsX-GUI?style=for-the-badge&color=yellow[/IMG][/URL]
+
+[COLOR=#707070][B]EssentialsX-GUI[/B] is an unofficial addon that makes EssentialsX features easier to use.
+Manage homes, kits, warps, player information, economy, and moderation through customizable inventories.[/COLOR]
+
+[MEDIA=youtube]PsiZOQfxLnE[/MEDIA]
+
+[QUOTE]Join the [URL='https://discord.gg/fSzK79TAYf'][B]Discord[/B][/URL] to get support and stay up to date![/QUOTE]
+[/CENTER]
+
+[CENTER]________________________________________________________________________________________________________________________[/CENTER]
+
+[SIZE=5][B]FEATURES[/B][/SIZE]
+
+[SPOILER="General Features"]
+[LIST]
+[*][B]Customizable permissions[/B] for every action, alongside EssentialsX permission checks.
+[*][B]Database support:[/B] SQLite, MySQL, and MariaDB (preferred for remote storage).
+[*][B]Customizable interfaces:[/B] Edit inventory layouts, item names, icons, and actions with themes.
+[*][B]Customizable messages and sounds[/B], with English and French translations and PlaceholderAPI support.
+[*][B]Lightweight and high-performance[/B], with an update checker.
+[*]Compatible with Java Edition servers such as [B]Spigot, Paper, Purpur, and Leaf[/B].
+[/LIST]
+[/SPOILER]
+
+[SPOILER="Homes System"]
+[LIST]
+[*]Create, search, teleport to, edit, and delete homes in a GUI.
+[*]Customize home display names and icons using [B]chat, an anvil, a GUI, or the item in hand[/B].
+[*]Configure a unique [B]bed-home item[/B], including per-world icons.
+[*]Use the per-player home item editor and preview.
+[*]Browse any number of homes with pagination.
+[*]EssentialsX home limits are respected.
+[/LIST]
+[/SPOILER]
+
+[SPOILER="Kits System"]
+[LIST]
+[*]Browse, preview, and claim kits in the player view.
+[*]Manage kits in the admin view: create, delete, edit contents, and give kits to a selected player.
+[*]Customize kit display names and icons using [B]chat, an anvil, a GUI, or the item in hand[/B].
+[*]Search and browse any number of kits with pagination.
+[*]EssentialsX kit permissions and cooldowns are respected.
+[/LIST]
+[/SPOILER]
+
+[SPOILER="Warps System"]
+[LIST]
+[*]Browse, search, and teleport to warps that players can access.
+[*]Manage warps in the admin view: create, delete, and teleport a selected player.
+[*]Customize warp display names and icons using [B]chat, an anvil, a GUI, or the item in hand[/B].
+[*]Browse any number of warps with pagination.
+[*]EssentialsX warp permissions are respected.
+[/LIST]
+[/SPOILER]
+
+[SPOILER="Whois"]
+[LIST]
+[*]View player information in a GUI or choose a player when no target is specified.
+[*]Information is organized into categories: identification, statistics, world location, server status, and punishments.
+[*]Sensitive information such as IP addresses follows EssentialsX permission checks.
+[/LIST]
+[/SPOILER]
+
+[SPOILER="Economy"]
+[LIST]
+[*]View balance rankings and search item worth.
+[*]Manage the economy, pay players, and sell items through dedicated GUIs.
+[*]EssentialsX permissions and transaction rules are respected.
+[/LIST]
+[/SPOILER]
+
+[SPOILER="Player List"]
+[LIST]
+[*]Browse online players with EssentialsX visibility rules, including vanished-player visibility.
+[*]Display primary permission groups when Vault and a permission provider are installed.
+[/LIST]
+[/SPOILER]
+
+[SPOILER="Condense"]
+[LIST]
+[*]Review and submit items for EssentialsX's condensing operation through a GUI.
+[*]EssentialsX handles item conversion and command costs.
+[/LIST]
+[/SPOILER]
+
+[SPOILER="Punishments"]
+[LIST]
+[*]Use player selection, reason and duration selection, and confirmation GUIs for kick, ban, temporary ban, IP ban, mute, and jail workflows.
+[*]Manage jails and jailed players in-game.
+[*]EssentialsX executes punishments and enforces its permissions and configuration.
+[/LIST]
+[/SPOILER]
+
+[CENTER]________________________________________________________________________________________________________________________[/CENTER]
+
+[SIZE=5][B]COMMANDS & PERMISSIONS[/B][/SIZE]
+
+EssentialsX-GUI opens an inventory interface for supported EssentialsX commands. Players still need the corresponding EssentialsX permission.
+
+[B]Commands[/B]
+[TABLE]
+[TR]
+[TD][B]Command[/B][/TD]
+[TD][B]Description[/B][/TD]
+[/TR]
+[TR]
+[TD]/home, /homes[/TD]
+[TD]Browse, create, and manage homes[/TD]
+[/TR]
+[TR]
+[TD]/kit, /kits[/TD]
+[TD]Browse, preview, and claim kits[/TD]
+[/TR]
+[TR]
+[TD]/warp, /warps[/TD]
+[TD]Browse and use accessible warps[/TD]
+[/TR]
+[TR]
+[TD]/whois[/TD]
+[TD]View player information[/TD]
+[/TR]
+[TR]
+[TD]/baltop, /worth, /eco, /pay, /sell[/TD]
+[TD]Open economy interfaces[/TD]
+[/TR]
+[TR]
+[TD]/list[/TD]
+[TD]Browse online players and permission groups[/TD]
+[/TR]
+[TR]
+[TD]/condense[/TD]
+[TD]Open the condense interface[/TD]
+[/TR]
+[TR]
+[TD]/kick, /ban, /tempban, /banip, /tempbanip, /mute, /jail, /jails, /jailedplayers[/TD]
+[TD]Open punishment interfaces[/TD]
+[/TR]
+[TR]
+[TD]/essentialsxgui help[/TD]
+[TD]Display command help[/TD]
+[/TR]
+[TR]
+[TD]/essentialsxgui about[/TD]
+[TD]Display plugin information[/TD]
+[/TR]
+[TR]
+[TD]/essentialsxgui reload[/TD]
+[TD]Reload plugin files and data[/TD]
+[/TR]
+[TR]
+[TD]/essentialsxgui debug[/TD]
+[TD]Generate debug information[/TD]
+[/TR]
+[/TABLE]
+
+[B]Permissions[/B]
+[TABLE]
+[TR]
+[TD][B]Permission[/B][/TD]
+[TD][B]Description[/B][/TD]
+[/TR]
+[TR]
+[TD][COLOR=#3399ff]essentialsxgui.command.essentialsxgui[/COLOR][/TD]
+[TD]Use the base command and its subcommands[/TD]
+[/TR]
+[TR]
+[TD][COLOR=#3399ff]essentialsxgui.command.essentialsxgui.reload[/COLOR][/TD]
+[TD]Reload the plugin[/TD]
+[/TR]
+[TR]
+[TD][COLOR=#3399ff]essentialsxgui.command.essentialsxgui.debug[/COLOR][/TD]
+[TD]Generate debug information[/TD]
+[/TR]
+[TR]
+[TD][COLOR=#3399ff]essentialsxgui.kits.admin[/COLOR][/TD]
+[TD]Manage kits in admin mode[/TD]
+[/TR]
+[TR]
+[TD][COLOR=#3399ff]essentialsxgui.warps.admin[/COLOR][/TD]
+[TD]Manage warps in admin mode[/TD]
+[/TR]
+[TR]
+[TD][COLOR=#3399ff]essentialsxgui.admin.update[/COLOR][/TD]
+[TD]Receive update notifications[/TD]
+[/TR]
+[/TABLE]
+
+Plugin permissions default to operators. See the [URL='https://essentialsxgui.mistivia.fr/docs/getting-started/commands-and-permissions'][B]commands and permissions guide[/B][/URL] for details.
+
+[CENTER]________________________________________________________________________________________________________________________[/CENTER]
+
+[SIZE=5][B]REQUIREMENTS & INTEGRATIONS[/B][/SIZE]
+
+[LIST]
+[*][B]Java 21+[/B]
+[*][B]Minecraft 1.8+[/B] on a Bukkit-compatible server
+[*][B]EssentialsX 2.22.0+[/B]
+[*][B]PlaceholderAPI[/B] (optional): use placeholders in messages.
+[*][B]Vault[/B] (optional): required for permission groups in [I]/list[/I].
+[*][B]SkinsRestorer[/B] (optional): provide player-head skins for offline players.
+[/LIST]
+
+[CENTER]________________________________________________________________________________________________________________________[/CENTER]
+
+[SIZE=5][B]SUPPORT[/B][/SIZE]
+
+If you encounter any issues:
+[LIST=1]
+[*][B]Check the Console:[/B] It often provides clear hints about configuration mistakes.
+[*][B]Read the [URL='https://essentialsxgui.mistivia.fr/docs']Wiki[/URL]:[/B] Find setup and customization guides.
+[*][B]Join [URL='https://discord.gg/fSzK79TAYf']Discord[/URL]:[/B] Ask the community and staff for help.
+[/LIST]
+
+[CENTER]
+[URL='https://github.com/SniperTVmc/EssentialsX-GUI'][IMG]https://img.shields.io/badge/GitHub-Source_Code-black?style=for-the-badge&logo=github[/IMG][/URL]
+[/CENTER]
