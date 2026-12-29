@@ -17,7 +17,7 @@ public class PlayerJoinListener implements Listener {
 	public void onPlayerJoin(PlayerJoinEvent event) {
 
 		Player player = event.getPlayer();
-		EXGPlayer exgPlayer = Main.getInstance().getPlayerManager().initialize(player);
+		EXGPlayer exgPlayer = Main.getInstance().getPlayerManager().getPlayer(player);
 
 		if (Main.getInstance().getEssentials().getUser(player.getName()) != null) {
 			Main.getInstance().getPlayerDataManager().updatePlayerHomes(exgPlayer);

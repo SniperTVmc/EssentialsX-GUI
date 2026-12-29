@@ -47,6 +47,9 @@ public class PlayerManager {
 		// HOMES SAVING
 		Map<String, Object> homesRaw = exgPlayer.getHomesRaw();
 		Main.getInstance().getDatabaseManager().getPlayerHomesTableManager().updateHomes(exgPlayer.getName(), homesRaw);
+
+
+		players.remove(exgPlayer);
 	}
 
 
@@ -66,11 +69,7 @@ public class PlayerManager {
 		return players.stream()
 				.filter(exgPlayer -> exgPlayer.getUuid().equals(player.getUniqueId()))
 				.findFirst()
-				.orElseGet(() -> {
-
-					initialize(player);
-					return getPlayer(player);
-				});
+				.orElseGet(() -> initialize(player));
 	}
 
 
